@@ -102,6 +102,12 @@ function showError(node, message) {
   node.hidden = !message;
 }
 
+/** Hides a panel's previous result and error, so a result is never shown beside inputs it was not computed from. */
+function clearPanel(resultId, errorId) {
+  document.getElementById(resultId).hidden = true;
+  showError(document.getElementById(errorId), "");
+}
+
 // ---------- Evidence check: verify, screen, state ----------
 
 const evidenceForm = document.getElementById("evidence-form");
@@ -113,6 +119,7 @@ document.querySelectorAll("[data-example]").forEach((button) => {
     const [source, quote] = EVIDENCE_EXAMPLES[button.dataset.example];
     evidenceSource.value = source;
     evidenceQuote.value = quote;
+    clearPanel("evidence-result", "evidence-error");
     evidenceQuote.focus();
   });
 });
@@ -122,6 +129,7 @@ evidenceForm.addEventListener("submit", async (event) => {
   const errorNode = document.getElementById("evidence-error");
   showError(errorNode, "");
   if (!evidenceQuote.value) {
+    document.getElementById("evidence-result").hidden = true;
     showError(errorNode, "Enter the quotation to check.");
     evidenceQuote.focus();
     return;
@@ -306,6 +314,7 @@ const quoteInput = document.getElementById("quote-text");
 document.getElementById("quote-example").addEventListener("click", () => {
   sourceInput.value = EXAMPLE_TEXT;
   quoteInput.value = EXAMPLE_QUOTE;
+  clearPanel("quote-result", "quote-error");
   quoteInput.focus();
 });
 
@@ -314,6 +323,7 @@ quoteForm.addEventListener("submit", async (event) => {
   const errorNode = document.getElementById("quote-error");
   showError(errorNode, "");
   if (!quoteInput.value) {
+    document.getElementById("quote-result").hidden = true;
     showError(errorNode, "Enter a passage to look for.");
     quoteInput.focus();
     return;
@@ -424,6 +434,7 @@ document.getElementById("bloom-example").addEventListener("click", () => {
   document.getElementById("fpr").value = "0.3";
   document.getElementById("capacity").value = "";
   document.getElementById("seed").value = "7";
+  clearPanel("bloom-result", "bloom-error");
 });
 
 bloomForm.addEventListener("submit", async (event) => {
@@ -432,6 +443,7 @@ bloomForm.addEventListener("submit", async (event) => {
   showError(errorNode, "");
   const probes = lines(probeInput.value);
   if (probes.length === 0) {
+    document.getElementById("bloom-result").hidden = true;
     showError(errorNode, "Enter at least one probe.");
     probeInput.focus();
     return;
@@ -575,8 +587,24 @@ const LINK_EXAMPLE = [
 ].join("\n");
 
 const linkForm = document.getElementById("link-form");
+// The same documents as data/samples/requests/14-links-broad-identifier.json: an insurer name shared by four
+// documents is flagged as broad.
+const LINK_BROAD_EXAMPLE = [
+  "a: INSURER-ACME",
+  "b: INSURER-ACME",
+  "c: INSURER-ACME",
+  "d: INSURER-ACME, POL-1",
+  "e: POL-1",
+  "f: OTHER",
+].join("\n");
+
 document.getElementById("link-example").addEventListener("click", () => {
   document.getElementById("link-docs").value = LINK_EXAMPLE;
+  clearPanel("link-result", "link-error");
+});
+document.getElementById("link-broad-example").addEventListener("click", () => {
+  document.getElementById("link-docs").value = LINK_BROAD_EXAMPLE;
+  clearPanel("link-result", "link-error");
 });
 
 function parseLinkInput(text) {
@@ -595,6 +623,7 @@ linkForm.addEventListener("submit", async (event) => {
   showError(errorNode, "");
   const documents = parseLinkInput(document.getElementById("link-docs").value);
   if (documents.length === 0) {
+    document.getElementById("link-result").hidden = true;
     showError(errorNode, "Enter at least one document.");
     return;
   }

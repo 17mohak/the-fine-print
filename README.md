@@ -66,6 +66,11 @@ cd the-fine-print
 
 Open **http://127.0.0.1:8090/**. Stop with `Ctrl+C`. The server listens on loopback only.
 
+On Windows, `powershell -ExecutionPolicy Bypass -File ops\scripts\start-demo.ps1` does the same in one step: it checks
+for JDK 21, picks a free port (8095 first), starts the server on 127.0.0.1, waits for it and opens the browser.
+`ops\scripts\verify-demo.ps1 -Port 8095` then checks the running app and replays the samples. The recording script is
+[docs/cia/VIDEO_RUNBOOK.md](docs/cia/VIDEO_RUNBOOK.md).
+
 ### Environment variables
 
 None are required and **no secrets are used** anywhere. Optional overrides (Spring Boot relaxed binding):

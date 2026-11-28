@@ -137,6 +137,9 @@ button { font: inherit; font-weight: 600; border-radius: 999px; padding: .6rem 1
 button[aria-busy="true"] { opacity: .7; cursor: progress; }
 
 .result { margin-top: 1.5rem; display: grid; gap: 1rem; }
+/* Grid items default to min-width: auto, so a wide table (the prefix function of a long quote) would stretch the
+   whole result past its panel. Letting items shrink keeps wide content inside its own scroll container. */
+.result > * { min-width: 0; }
 .verdict { display: flex; gap: .75rem; align-items: flex-start; padding: .9rem 1rem; border-radius: 8px;
            border: 1px solid; }
 .verdict .icon { font-size: 1.3rem; line-height: 1; }

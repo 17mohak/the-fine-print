@@ -3,6 +3,10 @@
 For the CIA demonstration of `cia-demo` (Track C, D-31). Everything shown is synthetic. Start with
 `./gradlew :cia:cia-demo:bootRun` and open http://127.0.0.1:8090/.
 
+For the recorded video, use [VIDEO_RUNBOOK.md](VIDEO_RUNBOOK.md) instead: it adds the disjoint-set (A3) scene,
+timestamps, expected outputs and a recording checklist. On Windows,
+`powershell -ExecutionPolicy Bypass -File ops\scripts\start-demo.ps1` starts the demo on port 8095 and opens it.
+
 ## 0:00 — The problem (1 minute)
 THE FINE PRINT helps people **understand** what their documents say. Any statement of the form "your policy says …"
 must be backed by text that really is in the document. The question on screen, *does the document really say
