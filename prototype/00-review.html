@@ -367,7 +367,7 @@ footer.ft{padding:var(--s5) clamp(16px,4vw,56px);font:500 11px/1.6 var(--mono);c
     <tr><td><a href="02-workspace.html">Previous workspace</a></td><td>The denser version, kept only for comparison.</td></tr>
   </tbody></table></div>
   <p class="eyebrow" style="margin-top:var(--s6)">Decisions so far</p>
-  <ul style="max-width:80ch"><li><b>Typography: pairing 3, chosen by the owner in session (2026-11-21).</b> Bodoni Moda (with Rozha One for Devanagari) for brand moments; the IBM Plex family for reading, interface, Hindi and metadata. It is the default everywhere. Source Sans 3 + Hind stays as the documented warm alternative. This is a stated preference, not a DECISION_LOG entry.</li><li><b>Desk:</b> light by default, dark as an option.</li><li><b>Open before implementation:</b> a native Hindi review, the ₹ glyph (drawn by the Devanagari companion), replacing ✓ with an SVG, font-licence review (Plex and Source reserve names), a reading test.</li></ul>
+  <ul style="max-width:80ch"><li><b>Typography: pairing 3, chosen on 2026-11-21.</b> Bodoni Moda (with Rozha One for Devanagari) for brand moments; the IBM Plex family for reading, interface, Hindi and metadata. It is the default everywhere. Source Sans 3 + Hind stays as the documented warm alternative. It has not been tested with readers.</li><li><b>Desk:</b> light by default, dark as an option.</li><li><b>Open before implementation:</b> a native Hindi review, the ₹ glyph (drawn by the Devanagari companion), replacing ✓ with an SVG, font-licence review (Plex and Source reserve names), a reading test.</li></ul>
 </section>
 
 <section class="sec" id="how">
@@ -384,7 +384,7 @@ footer.ft{padding:var(--s5) clamp(16px,4vw,56px);font:500 11px/1.6 var(--mono);c
     <li><b>Server:</b> <code>serve.mjs</code> has no dependencies, binds to 127.0.0.1, serves only this folder, and rewrites file names to clean routes. The files still open straight from disk.</li>
     <li><b>Build:</b> pages are assembled from <code>src/</code> by <code>build.mjs</code> so tokens, type presets and the preferences layer exist once.</li></ul>
   <h3 class="eyebrow" style="margin-top:var(--s5)">Run it</h3>
-  <pre>cd docs/design/refined
+  <pre>cd prototype
 node build.mjs     # only after editing src/
 node serve.mjs     # http://localhost:5173</pre>
 </section>
@@ -392,7 +392,7 @@ node serve.mjs     # http://localhost:5173</pre>
 <section class="sec">
   <p class="eyebrow">§ 4 · Honest limits</p>
   <div class="lim"><ul><li>Static demonstration on made-up documents. Nothing is analysed, uploaded, stored or sent. There is no backend and no production code.</li>
-    <li>Not the application: it lives under <code>docs/design/</code>, outside the Gradle build, and is not integrated. Integration needs the D-32 decision to be recorded.</li>
+    <li>Not the application: it lives under <code>prototype/</code>, outside the Gradle build, and is not integrated with any backend.</li>
     <li>Two scenarios are scripted by hand; the Hindi is a design sample; accessibility has not been audited; no readers have tested any of it.</li></ul></div>
 </section>
 </div>

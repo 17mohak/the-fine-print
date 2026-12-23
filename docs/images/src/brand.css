@@ -1,0 +1,12 @@
+/* Shared by the banner, social card and pillar graphic. Colours and faces come from prototype/. */
+@font-face{font-family:Bodoni;src:url(../../../prototype/fonts/bodoni-moda-latin-900-normal.woff2)}
+@font-face{font-family:Plex;src:url(../../../prototype/fonts/ibm-plex-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(../../../prototype/fonts/ibm-plex-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Mono;src:url(../../../prototype/fonts/ibm-plex-mono-latin-400-normal.woff2)}
+:root{--ivory:#f2f0e8;--paper:#faf8f2;--ink:#1a2023;--mute:#55605f;--red:#d93a16;--line:#cfcbbd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--ink);font-family:Plex,sans-serif;overflow:hidden}
+.mark{font-family:Bodoni,serif;letter-spacing:-.02em;line-height:1}
+.mark i{font-style:normal;color:var(--red)}
+.u{text-decoration:underline var(--red);text-decoration-thickness:.065em;text-underline-offset:.07em;text-decoration-skip-ink:none}
+.meta{font:400 15px Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
