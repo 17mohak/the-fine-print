@@ -1,0 +1,1066 @@
+[
+ {
+  "file": "archivo-narrow-latin-600-normal.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "bodoni-moda-latin-900-normal.woff2",
+  "glyphsMapped": 224,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "caveat-latin-400-normal.woff2",
+  "glyphsMapped": 226,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "gelasio-latin-400-italic.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "gelasio-latin-400-normal.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "hind-devanagari-400-normal.woff2",
+  "glyphsMapped": 106,
+  "devanagariCodepoints": 94,
+  "gsubScripts": [
+   "DFLT",
+   "dev2",
+   "deva"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts",
+   "haln"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 95,
+   "Devanagari vowels (U+0904–0914)": 82,
+   "Matras and signs (U+093E–094D)": 88,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 88,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "hind-devanagari-600-normal.woff2",
+  "glyphsMapped": 106,
+  "devanagariCodepoints": 94,
+  "gsubScripts": [
+   "DFLT",
+   "dev2",
+   "deva"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts",
+   "haln"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 95,
+   "Devanagari vowels (U+0904–0914)": 82,
+   "Matras and signs (U+093E–094D)": 88,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 88,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "ibm-plex-mono-latin-400-normal.woff2",
+  "glyphsMapped": 229,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "ibm-plex-sans-devanagari-devanagari-400-normal.woff2",
+  "glyphsMapped": 113,
+  "devanagariCodepoints": 102,
+  "gsubScripts": [
+   "DFLT",
+   "dev2",
+   "deva",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist",
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "ibm-plex-sans-devanagari-devanagari-600-normal.woff2",
+  "glyphsMapped": 113,
+  "devanagariCodepoints": 102,
+  "gsubScripts": [
+   "DFLT",
+   "dev2",
+   "deva",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist",
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "ibm-plex-sans-latin-400-italic.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "ibm-plex-sans-latin-400-normal.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "ibm-plex-sans-latin-600-normal.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "instrument-sans-latin-400-normal.woff2",
+  "glyphsMapped": 208,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "instrument-sans-latin-600-normal.woff2",
+  "glyphsMapped": 208,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "inter-latin-400-italic.woff2",
+  "glyphsMapped": 230,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "inter-latin-400-normal.woff2",
+  "glyphsMapped": 230,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "inter-latin-600-normal.woff2",
+  "glyphsMapped": 230,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "literata-latin-400-italic.woff2",
+  "glyphsMapped": 230,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "literata-latin-400-normal.woff2",
+  "glyphsMapped": 230,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "newsreader-latin-400-italic.woff2",
+  "glyphsMapped": 224,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "newsreader-latin-400-normal.woff2",
+  "glyphsMapped": 224,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "noto-sans-devanagari-devanagari-400-normal.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 128,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "dev2",
+   "deva",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "noto-sans-devanagari-devanagari-600-normal.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 128,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "dev2",
+   "deva",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "old-standard-tt-latin-700-normal.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "rozha-one-devanagari-400-normal.woff2",
+  "glyphsMapped": 114,
+  "devanagariCodepoints": 104,
+  "gsubScripts": [
+   "DFLT",
+   "deva"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts",
+   "haln"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 94,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "source-sans-3-latin-400-italic.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "source-sans-3-latin-400-normal.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "source-sans-3-latin-600-normal.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "tiro-devanagari-hindi-devanagari-400-italic.woff2",
+  "glyphsMapped": 153,
+  "devanagariCodepoints": 128,
+  "gsubScripts": [
+   "dev2",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "tiro-devanagari-hindi-devanagari-400-normal.woff2",
+  "glyphsMapped": 153,
+  "devanagariCodepoints": 128,
+  "gsubScripts": [
+   "dev2",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist",
+   "kern"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ }
+]

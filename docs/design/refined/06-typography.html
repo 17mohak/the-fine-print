@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE FINE PRINT — Refined direction · 06 Four typographic treatments (design exploration, synthetic)</title>
+<!-- STAGE 2c DESIGN EXPLORATION. Four live copies of the same workspace page; only the type system differs.
+     Fonts are served from ./fonts (SIL OFL 1.1; licence texts in ./fonts/licenses). Latin subsets only. -->
+<style>
+/* THE FINE PRINT — refined direction: tokens + provenance components (inlined into every page by build.mjs)
+   Exploration only. System fonts stand in for the production faces named in 03-system.html. */
+:root{
+  /* ---- colour: ivory / graphite / vermilion (+ two neutrals the provenance language needs) ---- */
+  --ivory:#f2f0e8; --ivory-2:#e8e4d6; --ivory-3:#d9d4c2; --paper:#faf8f1;
+  --graphite:#1a2023; --graphite-2:#4a545a; --graphite-3:#7d878c; --graphite-4:#b6bcbe;
+  --vermilion:#e2431b;            /* the platform's pen: marks, lines, attention (never body text) */
+  --pen:#a82d10;                  /* vermilion dark enough for text on ivory (6.0:1) */
+  --pen-wash:rgba(226,67,27,.10);
+  --clip:#dde3e2; --clip-edge:#9aa7a6;   /* "other paper": external sources */
+  /* ---- type ---- */
+  --display:"Bodoni MT Black","Bodoni 72 Black","Didot","Playfair Display",Georgia,serif;
+  --serif:"Sitka Text","Newsreader","Palatino Linotype",Georgia,serif;
+  --sans:"Bahnschrift","Barlow Semi Condensed","DIN Alternate","Segoe UI",Arial,sans-serif;
+  --mono:"Cascadia Mono","IBM Plex Mono",Consolas,ui-monospace,monospace;
+  --hand:"Segoe Script","Bradley Hand","Lucida Handwriting",cursive;
+  /* ---- space (4-pt base) ---- */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --hair:1px solid rgba(26,32,35,.22);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--graphite);font:17px/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+button{font:inherit;color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--graphite);color:var(--ivory);padding:8px 12px;z-index:99}.skip:focus{left:8px}
+.lbl{font:600 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.meta{font:500 11.5px/1.45 var(--mono);letter-spacing:.01em;color:var(--graphite-2)}
+.demo-flag{font:700 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--vermilion);color:var(--pen);padding:5px 8px;white-space:nowrap}
+
+/* ---- wordmark: Bodoni black + the insertion caret that says "something is missing here" ---- */
+.mark{display:inline-flex;align-items:baseline;gap:.28em;font:900 22px/1 var(--display);letter-spacing:-.01em;color:inherit;text-decoration:none;position:relative;white-space:nowrap}
+.mark i{position:absolute;left:calc(50% + .45em);bottom:-.38em;width:.36em;height:.36em;border-left:2.5px solid var(--vermilion);border-top:2.5px solid var(--vermilion);transform:rotate(45deg) translate(0,.02em);font-size:inherit}
+
+/* =====================  THE FIVE KINDS — "hands" and "stocks"  =====================
+   Never colour alone. Each kind differs in typeface, ground, rule and glyph; kinds are never mixed in one block.
+     says   PRINT      graphite roman on paper, solid left rule, bookmark-tab label
+     read   TYPED      mono tabular value on a label strip, anchor glyph
+     rule   CLIPPING   other paper stock (cool grey), perforated edge, DIN sans, seal slot (dashed = unverified)
+     view   PEN        italic serif in pen-red, vermilion tick rule, confidence ticks
+     told   PENCIL     grey serif in soft brackets, graphite wash
+     unk    WHITE-OUT  hatched ground, dashed outline, lacuna sign
+*/
+.st{position:relative;margin:0 0 var(--s3);padding:10px 14px 11px 16px;font-size:var(--fs-st,16px);line-height:1.5}
+.st .tag{display:inline-flex;align-items:center;gap:6px;font:var(--w-tag,700) var(--fs-tag,10px)/1 var(--sans);letter-spacing:var(--ls-tag,.14em);text-transform:var(--tt-tag,uppercase);margin:0 0 7px}
+.st .body{margin:0}
+.st .src{display:block;margin-top:7px;font:500 10.5px/1.4 var(--mono);color:var(--graphite-2);letter-spacing:.01em}
+.st .src b{font-weight:600;color:var(--graphite)}
+.st-says{border-left:3px solid var(--graphite);background:var(--paper)}
+.st-says .tag{background:var(--graphite);color:var(--ivory);padding:3px 7px 3px 6px}
+.st-says .body{font-style:normal}
+.st-says .body::before{content:"“";margin-right:1px}.st-says .body::after{content:"”"}
+.st-read{background:var(--ivory-2);border:1px solid var(--graphite-3);border-left:5px dotted var(--graphite)}
+.st-read .tag{border:1px solid var(--graphite);padding:2px 6px;font-family:var(--mono);font-weight:600;letter-spacing:.06em}
+.st-read .tag::before{content:"⌖";font-size:12px}
+.st-read .body{font:500 var(--fs-read,14px)/1.5 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.st-rule{--t:7px;background:var(--clip);border-top:3px double var(--graphite-2);padding:12px 14px calc(var(--t) + 12px) 16px;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--t)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--t)*2) var(--t) repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--t)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--t)*2) var(--t) repeat-x}
+.st-rule .tag{color:var(--graphite-2)}
+.st-rule .body{font:400 var(--fs-rule,14.5px)/1.45 var(--sans)}
+.st-rule .seal{position:absolute;right:10px;top:9px;display:flex;gap:6px;align-items:center;font:600 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--graphite-2)}
+.st-rule .seal svg{width:22px;height:22px}
+.st-view{border-left:2px solid var(--vermilion)}
+.st-view .tag{color:var(--pen)}
+.st-view .tag::before{content:"";width:7px;height:7px;border-left:2px solid var(--vermilion);border-top:2px solid var(--vermilion);transform:rotate(45deg) translate(1px,2px)}
+.st-view .body{font-style:italic;color:var(--pen)}
+.st-view .src{color:var(--pen)}
+.conf{display:inline-flex;gap:2px;margin-left:8px;vertical-align:1px}.conf i{width:12px;height:4px;background:transparent;border:1px solid var(--vermilion)}.conf i.f{background:var(--vermilion)}
+.st-told{background:rgba(26,32,35,.055);border-radius:3px;padding-left:20px}
+.st-told .tag{color:var(--graphite-2)}
+.st-told .body{color:var(--graphite-2)}
+.st-told .body::before{content:"(";font-size:1.5em;line-height:.6;margin-right:3px;color:var(--graphite-3);vertical-align:-1px}
+.st-told .body::after{content:")";font-size:1.5em;line-height:.6;margin-left:3px;color:var(--graphite-3);vertical-align:-1px}
+.st-unk{background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(26,32,35,.085) 6px 7px);border:1.5px dashed var(--graphite-2)}
+.st-unk .tag::before{content:"[ … ]";font:600 10px var(--mono);letter-spacing:0}
+.st-unk .body{font-style:italic}
+
+/* ---- line language for relationships (same everywhere) ---- */
+.ln{display:inline-block;width:38px;height:0;border-top:2.5px solid var(--graphite);vertical-align:middle}
+.ln.dash{border-top-style:dashed}.ln.dot{border-top-style:dotted;border-top-width:3px}
+.ln.gap{border-top:2.5px dotted var(--graphite-3)}
+.ln.gap::after{content:"";}
+.hatch{background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(26,32,35,.2) 5px 6px)}
+.vm{color:var(--pen)}
+
+/* ---- proof marks (CSS-only so they can be cloned into the loupe); activate with an ancestor .on ---- */
+.mk{position:relative}
+.mk.strike{background:linear-gradient(var(--vermilion),var(--vermilion)) 0 56%/0 2px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .5s var(--ease)}
+.on .mk.strike{background-size:100% 2px}
+.mk.ul{text-decoration:underline wavy transparent;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:text-decoration-color .4s}
+.on .mk.ul{text-decoration-color:var(--vermilion)}
+.mk.circ{display:inline-block;white-space:nowrap}
+.mk.circ::after{content:"";position:absolute;inset:3px -9px 3px -9px;border:2px solid var(--vermilion);border-radius:50%;clip-path:inset(-4px 100% -4px -4px);transition:clip-path .7s .1s var(--ease)}
+.on .mk.circ::after{clip-path:inset(-4px)}
+.mk .ins{position:absolute;left:0;bottom:100%;margin-bottom:.12em;white-space:nowrap;font:400 12px/1 var(--hand);color:var(--vermilion);opacity:0;transform:translateY(4px);transition:opacity .35s .3s,transform .35s .3s var(--ease)}
+.on .mk .ins{opacity:1;transform:none}
+.mk.caret{display:inline-block;width:0;vertical-align:baseline}
+.mk.caret::before{content:"";position:absolute;left:-4px;bottom:-1px;width:8px;height:8px;border-left:2px solid var(--vermilion);border-top:2px solid var(--vermilion);transform:rotate(45deg);opacity:0;transition:opacity .3s}
+.on .mk.caret::before{opacity:1}
+.mk .ins.r{left:auto;right:-10px}
+.on 
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Typography exploration: four treatments, one layout. Fonts are self-hosted from ./fonts (all SIL OFL 1.1; licence texts in ./fonts/licenses).
+   Latin subsets only: Devanagari is NOT rendered here (see 06-typography.html for coverage notes). */
+@font-face{font-family:"Bodoni Moda";font-weight:900;font-style:normal;font-display:swap;src:url(fonts/bodoni-moda-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/newsreader-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/newsreader-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/inter-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Gelasio";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/gelasio-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Gelasio";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/gelasio-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/old-standard-tt-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo Narrow";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/archivo-narrow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Caveat";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/caveat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/source-sans-3-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/literata-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/literata-latin-400-italic.woff2) format("woff2")}
+/* ---- Devanagari companions + IBM Plex Sans (added for the pairing study). Devanagari subsets only; Latin comes from the Latin faces above. */
+@font-face{font-family:"Rozha One";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/rozha-one-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:600;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Hind";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/hind-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hind";font-weight:600;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/hind-devanagari-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Devanagari";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/ibm-plex-sans-devanagari-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Devanagari";font-weight:600;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/ibm-plex-sans-devanagari-devanagari-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-style:normal;font-display:swap; src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-style:normal;font-display:swap; src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-style:italic;font-display:swap; src:url(fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Tiro Devanagari Hindi";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Tiro Devanagari Hindi";font-weight:400;font-style:italic;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/tiro-devanagari-hindi-devanagari-400-italic.woff2) format("woff2")}
+html{font-synthesis:none}
+/* A · Editorial / Literary */
+[data-type=a]{
+  --display:"Bodoni Moda","Bodoni MT Black",Didot,"Playfair Display",Georgia,serif;--w-disp:900;--ls-disp:-.015em;--fs-q:30px;--fs-title:40px;
+  --serif:"Newsreader","Sitka Text","Iowan Old Style",Georgia,serif;--fs-doc:18.5px;--lh-doc:1.7;--fs-st:16.5px;--fs-lens:29px;
+  --sans:"Instrument Sans","Segoe UI",system-ui,sans-serif;--w-ui:600;--fs-ui:11px;--ls-ui:.12em;--tt-ui:uppercase;--fs-btn:11.5px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11px;--fs-read:13.5px;--fs-rule:14.5px;
+  --hand:"Newsreader","Sitka Text",Georgia,serif;--fs-hand:14px;--fst-hand:italic;--w-tag:600;--fs-tag:10px;--ls-tag:.14em;--tt-tag:uppercase}
+/* B · Swiss / Modernist */
+[data-type=b]{
+  --display:"Inter","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--w-disp:600;--ls-disp:-.03em;--fs-q:27px;--fs-title:38px;
+  --serif:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--fs-doc:16.5px;--lh-doc:1.62;--fs-st:15.5px;--fs-lens:26px;
+  --sans:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--w-ui:600;--fs-ui:11px;--ls-ui:.07em;--tt-ui:uppercase;--fs-btn:11.5px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11px;--fs-read:13px;--fs-rule:14px;
+  --hand:"Inter","Segoe UI",system-ui,sans-serif;--fs-hand:13px;--fst-hand:italic;--w-tag:600;--fs-tag:9.5px;--ls-tag:.1em;--tt-tag:uppercase}
+/* C · Investigative / Newspaper */
+[data-type=c]{
+  --display:"Old Standard TT","Bodoni MT",Georgia,"Times New Roman",serif;--w-disp:700;--ls-disp:-.01em;--fs-q:29px;--fs-title:42px;
+  --serif:"Gelasio",Georgia,"Times New Roman",serif;--fs-doc:17.5px;--lh-doc:1.64;--fs-st:16px;--fs-lens:27px;
+  --sans:"Archivo Narrow","Arial Narrow","Franklin Gothic Medium Cond",sans-serif;--w-ui:600;--fs-ui:12.5px;--ls-ui:.08em;--tt-ui:uppercase;--fs-btn:12.5px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11px;--fs-read:13.5px;--fs-rule:15.5px;
+  --hand:"Caveat","Segoe Script","Bradley Hand",cursive;--fs-hand:19px;--fst-hand:normal;--w-tag:600;--fs-tag:11px;--ls-tag:.1em;--tt-tag:uppercase}
+/* D · Humanist / Contemporary */
+[data-type=d]{
+  --display:"Literata","Sitka Heading",Georgia,serif;--w-disp:400;--ls-disp:-.015em;--fs-q:28px;--fs-title:38px;
+  --serif:"Source Sans 3","Segoe UI",system-ui,sans-serif;--fs-doc:18px;--lh-doc:1.66;--fs-st:16.5px;--fs-lens:27px;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;--w-ui:600;--fs-ui:13px;--ls-ui:.02em;--tt-ui:none;--fs-btn:14px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11.5px;--fs-read:13.5px;--fs-rule:15px;
+  --hand:"Literata","Sitka Text",Georgia,serif;--fs-hand:14px;--fst-hand:italic;--w-tag:600;--fs-tag:12px;--ls-tag:.02em;--tt-tag:none}
+
+/* =========================================================================================================
+   PAIRINGS (brand/display + reading + interface + metadata, each with its Devanagari companion).
+   Display is shared: A's Bodoni Moda 900 for Latin, Rozha One for Devanagari. Roles:
+     --display  brand, hero, section intros, document title      --serif/--sans  reading + interface (one family)
+     --mono     metadata, references, ids                         --hand          annotation voice (italic where the script has one)
+   ========================================================================================================= */
+[data-type=p1],[data-type=p2],[data-type=p3]{
+  --display:"Bodoni Moda","Rozha One","Bodoni MT Black",Didot,Georgia,serif;--w-disp:900;--ls-disp:-.015em;--fs-title:40px;
+  --f-q:var(--sans);--w-q:600;--ls-q:-.012em;--fs-q:27px;--lh-q:1.22;
+  --w-ui:600;--fs-ui:11px;--ls-ui:.09em;--tt-ui:uppercase;--fs-btn:11.5px;--w-tag:600;--fs-tag:10px;--ls-tag:.1em;--tt-tag:uppercase;--fs-meta:11px;--fs-read:13.5px;--fs-rule:14.5px;--fst-hand:italic}
+/* P1 · A + B  — Inter reading, Noto Sans Devanagari */
+[data-type=p1]{
+  --serif:"Inter","Noto Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-doc:16.5px;--lh-doc:1.7;--fs-st:15.5px;--fs-lens:26px;
+  --sans:"Inter","Noto Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans Devanagari","Nirmala UI","Cascadia Mono",Consolas,monospace;
+  --hand:"Inter","Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;--fs-hand:13px}
+/* P2 · A + D — Source Sans 3 reading + Hind; Literata with Tiro Devanagari Hindi as the warm accent voice */
+[data-type=p2]{
+  --serif:"Source Sans 3","Hind","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-doc:18px;--lh-doc:1.7;--fs-st:16.5px;--fs-lens:27px;
+  --sans:"Source Sans 3","Hind","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-ui:12px;--ls-ui:.07em;--fs-btn:12.5px;--fs-tag:11px;
+  --mono:"IBM Plex Mono","Hind","Nirmala UI","Cascadia Mono",Consolas,monospace;
+  --accent:"Literata","Tiro Devanagari Hindi","Sitka Text",Georgia,serif;
+  --hand:"Literata","Tiro Devanagari Hindi","Sitka Text",Georgia,serif;--fs-hand:14px}
+/* P3 · A + hybrid — IBM Plex Sans + IBM Plex Sans Devanagari + IBM Plex Mono (one engineered family across scripts and roles) */
+[data-type=p3]{
+  --serif:"IBM Plex Sans","IBM Plex Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-doc:17px;--lh-doc:1.7;--fs-st:16px;--fs-lens:26px;
+  --sans:"IBM Plex Sans","IBM Plex Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans Devanagari","Nirmala UI","Cascadia Mono",Consolas,monospace;
+  --hand:"IBM Plex Sans","IBM Plex Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;--fs-hand:13px}
+
+.bar{display:flex;align-items:center;gap:var(--s5);padding:14px clamp(16px,4vw,56px);border-bottom:2px solid var(--graphite);flex-wrap:wrap}
+.bar nav{display:flex;gap:var(--s4);margin-left:auto;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;flex-wrap:wrap}
+.bar nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}.bar nav a:hover{border-color:var(--vermilion)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+header.top{padding:clamp(32px,5vw,64px) 0 var(--s6)}
+h1{font:900 clamp(40px,6vw,96px)/.9 var(--display);letter-spacing:-.035em;margin:0 0 var(--s4);max-width:20ch}
+.lede{font-size:20px;max-width:60ch;margin:0}
+section{padding:var(--s7) 0;border-top:3px double var(--graphite)}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pen);margin:0 0 var(--s3)}
+h2{font:900 clamp(30px,4vw,56px)/.95 var(--display);letter-spacing:-.03em;margin:0 0 var(--s5);max-width:22ch}
+h3{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:var(--s6) 0 var(--s3);border-bottom:1.5px solid var(--graphite);padding-bottom:6px}
+p.t{max-width:70ch;margin:0 0 var(--s4)}
+.states{display:flex;gap:var(--s2);flex-wrap:wrap;margin:0 0 var(--s4)}
+.states button{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--graphite);background:none;padding:9px 12px;cursor:pointer;color:var(--graphite)}
+.states button[aria-pressed=true]{background:var(--graphite);color:var(--ivory)}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
+@media (max-width:900px){.quad{grid-template-columns:1fr}}
+.fr .lbl2{display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.fr .lbl2 span span{font:500 11px var(--mono);letter-spacing:0;text-transform:none;color:var(--graphite-2);margin-left:8px}
+.fr .lbl2 a{font:500 11px var(--mono);letter-spacing:0;text-transform:none;color:var(--pen)}
+.stage{position:relative;border:1.5px solid var(--graphite);overflow:hidden;background:#444}
+.stage iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;background:var(--ivory)}
+table{border-collapse:collapse;width:100%;font:500 12.5px/1.45 var(--mono)}
+th{font:700 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-align:left;border-bottom:1.5px solid var(--graphite);padding:7px 12px 7px 0;color:var(--graphite-2)}
+td{border-bottom:1px solid var(--graphite-4);padding:9px 12px 9px 0;vertical-align:top}
+td:first-child{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;width:15%}
+.wide{overflow-x:auto}
+.spec4{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s5)}
+.dcard{border:1px solid var(--graphite);background:var(--paper);padding:16px 18px}
+.dcard h4{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;color:var(--pen)}
+.dcard dl{margin:0;font:500 12px/1.5 var(--mono)}.dcard dt{font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--graphite-2);margin-top:10px}.dcard dd{margin:2px 0 0}
+.dcard .sp{margin-top:12px;padding-top:10px;border-top:1px dashed var(--graphite-4)}
+.good{color:#1f6b3d}.bad{color:var(--pen)}
+.rec{background:var(--graphite);color:var(--ivory);padding:var(--s6);margin-top:var(--s5)}
+.rec h3{border-color:#59646a;color:var(--ivory);margin-top:0}.rec p,.rec li{font-size:17px;max-width:72ch}.rec ul{padding-left:20px}.rec .vm2{color:#ffb39e}
+footer{padding:var(--s5) clamp(16px,4vw,56px);font:500 11px/1.6 var(--mono);color:var(--graphite-2);border-top:3px double var(--graphite);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
+</style>
+<script>
+/* THE FINE PRINT — exploration preferences shared by every page (inlined by build.mjs into each file's <head>).
+   Pairing (typography), language sample and desk colour are stored in localStorage and applied before first paint,
+   so the landing page, the workspace and the review pages always agree. URL hash parameters (#type=…&lang=…&theme=…)
+   override for that page load only and are never stored; the comparison frames rely on that.  No network. */
+(function () {
+  var KEY = 'fp.prefs', D = { type: 'p3', theme: 'light', lang: 'en' };
+  function hp(k) { var m = location.hash.match(new RegExp('[#&]' + k + '=([^&]+)')); return m && m[1]; }
+  var P = {}; for (var k in D) P[k] = D[k];
+  try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var k2 in s) if (k2 in D) P[k2] = s[k2]; } catch (e) {}
+  var HT = hp('type'), HTH = hp('theme'), HL = hp('lang');
+  var E = {
+    type: /^(a|b|c|d|p1|p2|p3)$/.test(HT || '') ? HT : P.type,
+    theme: HTH === 'dark' || HTH === 'light' ? HTH : P.theme,
+    lang: HL === 'hi' || HL === 'en' ? HL : P.lang
+  };
+  var chromeOff = hp('chrome') === '0';
+  var http = location.protocol.indexOf('http') === 0;
+  var ROUTES = [['Publication', '/', '01-public.html'], ['Workspace', '/app', '04-workspace-calm.html'], ['Visual system', '/review/system', '03-system.html'], ['Before / after', '/review/before-after', '05-compare.html'], ['Pairings', '/review/pairings', '07-pairings.html'], ['India-first checks', '/review/india', '08-india-typography.html'], ['Review hub', '/review', '00-review.html']];
+
+  function i18n(lang) {
+    var dict = window.FP_I18N || {};
+    [].forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+      var d = dict[el.dataset.i18n];
+      el.innerHTML = lang === 'hi' && d ? d : el.dataset.en;
+      if (lang === 'hi' && d) el.setAttribute('lang', 'hi'); else el.removeAttribute('lang');
+    });
+  }
+  function apply(p, silent) {
+    var r = document.documentElement;
+    if (!r.hasAttribute('data-fixed-type')) r.setAttribute('data-type', p.type);
+    r.setAttribute('data-theme', p.theme);
+    r.setAttribute('lang', p.lang === 'hi' ? 'hi' : 'en');
+    i18n(p.lang);
+    markButtons(p);
+    if (!silent) document.dispatchEvent(new CustomEvent('fp:prefs', { detail: p }));
+  }
+  function save(patch) {
+    for (var k in patch) { P[k] = patch[k]; E[k] = patch[k]; }
+    try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
+    apply(E);
+  }
+  function markButtons(p) {
+    [].forEach.call(document.querySelectorAll('#fp-prefs [data-pref]'), function (b) { b.setAttribute('aria-pressed', String(p[b.dataset.pref] === b.dataset.val)); });
+  }
+  window.FP = { prefs: function () { return E; }, set: save, i18n: function () { i18n(E.lang); } };
+  apply(E, true);
+
+  var css = '#fp-prefs{position:fixed;left:14px;bottom:14px;z-index:9999;font:500 12px/1.4 "IBM Plex Mono",Consolas,monospace;color:#f2f0e8}' +
+    '#fp-prefs .t{width:42px;height:42px;border-radius:50%;border:1.5px solid #f2f0e8;background:#1a2023;color:#f2f0e8;cursor:pointer;font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 0 0 3px rgba(242,240,232,.9)}' +
+    '#fp-prefs .t:hover{background:#a82d10}' +
+    '#fp-prefs .p{position:absolute;left:0;bottom:54px;width:300px;background:#1a2023;border:1px solid #6d777b;padding:14px 14px 12px}' +
+    '#fp-prefs .p[hidden]{display:none}' +
+    '#fp-prefs b{display:block;font:600 10px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9bdb9;margin:12px 0 6px}#fp-prefs b:first-child{margin-top:0}' +
+    '#fp-prefs .row{display:flex;gap:6px;flex-wrap:wrap}' +
+    '#fp-prefs button.o{background:none;border:1px solid #6d777b;color:inherit;font:inherit;padding:6px 8px;cursor:pointer}#fp-prefs button.o[aria-pressed=true]{background:#f2f0e8;color:#1a2023;border-color:#f2f0e8}' +
+    '#fp-prefs .nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}#fp-prefs .nav a{color:#ffb39e;text-decoration:none;border-bottom:1px solid transparent}#fp-prefs .nav a:hover{border-color:#ffb39e}' +
+    '#fp-prefs small{display:block;margin-top:10px;color:#9aa3a7;font-size:10.5px}' +
+    '@media (max-width:1000px){#fp-prefs{left:auto;right:12px;bottom:auto;top:64px}#fp-prefs .p{left:auto;right:0;bottom:auto;top:52px}}' +
+    '@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}';
+  function build() {
+    if (document.getElementById('fp-prefs')) return;
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    i18n(E.lang);
+    if (chromeOff) return;
+    var d = document.createElement('div'); d.id = 'fp-prefs';
+    function opt(pref, val, label, lang) { return '<button class="o" data-pref="' + pref + '" data-val="' + val + '"' + (lang ? ' lang="' + lang + '"' : '') + ' aria-pressed="false">' + label + '</button>'; }
+    d.innerHTML = '<button class="t" aria-expanded="false" aria-controls="fp-p" title="Reading preferences (exploration)">Aa</button><div class="p" id="fp-p" hidden role="group" aria-label="Reading preferences">' +
+      '<b>Typography pairing</b><div class="row">' + opt('type', 'p1', '1 · A+B') + opt('type', 'p2', '2 · A+D') + opt('type', 'p3', '3 · A+hybrid') + '</div>' +
+      '<b>Language sample</b><div class="row">' + opt('lang', 'en', 'English') + opt('lang', 'hi', 'हिन्दी', 'hi') + '</div>' +
+      '<b>Desk behind the page</b><div class="row">' + opt('theme', 'light', 'Light') + opt('theme', 'dark', 'Dark') + '</div>' +
+      '<b>Go to</b><div class="nav">' + ROUTES.map(function (r) { return '<a href="' + (http ? r[1] : r[2]) + '">' + r[0] + '</a>'; }).join('') + '</div>' +
+      '<small>Exploration control, not part of the product design. Saved in this browser only.</small></div>';
+    document.body.appendChild(d);
+    var t = d.querySelector('.t'), p = d.querySelector('.p');
+    t.addEventListener('click', function () { var o = p.hidden; p.hidden = !o; t.setAttribute('aria-expanded', String(o)); });
+    d.addEventListener('click', function (e) { var b = e.target.closest('[data-pref]'); if (b) { var patch = {}; patch[b.dataset.pref] = b.dataset.val; save(patch); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) { p.hidden = true; t.setAttribute('aria-expanded', 'false'); t.focus(); } });
+    markButtons(E);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  addEventListener('storage', function (e) { if (e.key === KEY && e.newValue) { try { var n = JSON.parse(e.newValue); for (var k in D) if (n[k]) { P[k] = n[k]; E[k] = n[k]; } apply(E); } catch (x) {} } });
+})();
+
+</script>
+</head>
+<body>
+<div class="bar"><a class="mark" href="01-public.html" aria-label="The Fine Print">The Fine<span> Print</span><i aria-hidden="true"></i></a>
+  <nav aria-label="Sections"><a href="#see">See them</a><a href="#fonts">Fonts &amp; licences</a><a href="#compare">Compare</a><a href="#rec">Recommendation</a><a href="04-workspace-calm.html">Calm workspace</a><a href="05-compare.html">Before / after</a></nav>
+  <span class="demo-flag">Design exploration · synthetic</span></div>
+<div class="wrap">
+<header class="top"><p class="eyebrow">Refined direction · 06 · Typography</p>
+  <h1>Same workspace. Four ways of setting it.</h1>
+  <p class="lede">Every frame below is the same page: same layout, content, colours, spacing and interactions. Only the type system changes. Sizes are tuned per face so the x-height looks the same, because the typeface (not the point size) is what we are judging. The document wording is untouched.</p></header>
+
+<section id="see">
+  <p class="eyebrow">§ 1 · Rendered, not described</p>
+  <div class="states" role="group" aria-label="Which moment to compare"><button data-s="read" aria-pressed="true">Reading a passage</button><button data-s="thread" aria-pressed="false">Following the thread</button><button data-s="lens" aria-pressed="false">Read closely: our reading</button><button data-s="case" aria-pressed="false">Room-rent case, calculator</button></div>
+  <div class="quad">
+    <div class="fr"><p class="lbl2"><span>A · Editorial / Literary</span><a data-link="a" href="#">open full size →</a></p><div class="stage" data-t="a"></div></div>
+    <div class="fr"><p class="lbl2"><span>B · Swiss / Modernist</span><a data-link="b" href="#">open full size →</a></p><div class="stage" data-t="b"></div></div>
+    <div class="fr"><p class="lbl2"><span>C · Investigative / Newspaper</span><a data-link="c" href="#">open full size →</a></p><div class="stage" data-t="c"></div></div>
+    <div class="fr"><p class="lbl2"><span>D · Humanist / Contemporary</span><a data-link="d" href="#">open full size →</a></p><div class="stage" data-t="d"></div></div>
+  </div>
+  <p class="t" style="margin-top:var(--s4);font-size:15px;color:var(--graphite-2)">Open any frame full size to read at true scale; the workspace also has a small “Type A B C D” control, which is an exploration aid and not part of the product design.</p>
+</section>
+
+<section id="fonts">
+  <p class="eyebrow">§ 2 · Candidates, licences, coverage, fallbacks</p>
+  <h2>What each treatment is made of.</h2>
+  <div class="spec4">
+    <div class="dcard"><h4>A · Editorial / Literary</h4><dl>
+      <dt>Display</dt><dd>Bodoni Moda 900 · questions, titles</dd>
+      <dt>Document text</dt><dd>Newsreader 400 + italic · 18.5px / 1.7</dd>
+      <dt>Interface</dt><dd>Instrument Sans 600 · caps, tracked</dd>
+      <dt>Metadata</dt><dd>IBM Plex Mono 400</dd>
+      <dt>Annotation voice</dt><dd>Newsreader italic</dd></dl>
+      <div class="sp"><dl><dt>Fallback stacks</dt><dd>Display: “Bodoni Moda”, “Bodoni MT Black”, Didot, “Playfair Display”, Georgia, serif<br>Text: “Newsreader”, “Sitka Text”, “Iowan Old Style”, Georgia, serif<br>UI: “Instrument Sans”, “Segoe UI”, system-ui, sans-serif</dd></dl></div></div>
+    <div class="dcard"><h4>B · Swiss / Modernist</h4><dl>
+      <dt>Display, text, interface</dt><dd>Inter 400 / 600 + italic · one family, 16.5px / 1.62</dd>
+      <dt>Metadata</dt><dd>IBM Plex Mono 400</dd>
+      <dt>Annotation voice</dt><dd>Inter italic</dd></dl>
+      <div class="sp"><dl><dt>Fallback stacks</dt><dd>“Inter”, “Segoe UI Variable Text”, “Segoe UI”, system-ui, sans-serif</dd></dl></div></div>
+    <div class="dcard"><h4>C · Investigative / Newspaper</h4><dl>
+      <dt>Display</dt><dd>Old Standard TT 700 · questions, titles</dd>
+      <dt>Document text</dt><dd>Gelasio 400 + italic · 17.5px / 1.64</dd>
+      <dt>Compact metadata sans</dt><dd>Archivo Narrow 600 · caps</dd>
+      <dt>Values</dt><dd>IBM Plex Mono 400</dd>
+      <dt>Annotation voice</dt><dd>Caveat 400 (marginal hand)</dd></dl>
+      <div class="sp"><dl><dt>Fallback stacks</dt><dd>Text: “Gelasio”, Georgia, “Times New Roman”, serif<br>UI: “Archivo Narrow”, “Arial Narrow”, “Franklin Gothic Medium Cond”, sans-serif<br>Hand: “Caveat”, “Segoe Script”, “Bradley Hand”, cursive</dd></dl></div></div>
+    <div class="dcard"><h4>D · Humanist / Contemporary</h4><dl>
+      <dt>Text and interface</dt><dd>Source Sans 3 400 / 600 + italic · 18px / 1.66</dd>
+      <dt>Warm serif accents</dt><dd>Literata 400 + italic · questions, titles, annotations</dd>
+      <dt>Metadata</dt><dd>IBM Plex Mono 400</dd></dl>
+      <div class="sp"><dl><dt>Fallback stacks</dt><dd>Text/UI: “Source Sans 3”, “Segoe UI”, system-ui, sans-serif<br>Accent: “Literata”, “Sitka Heading”, Georgia, serif</dd></dl></div></div>
+  </div>
+  <h3>Licensing, as verified</h3>
+  <div class="wide"><table><thead><tr><th>Family</th><th>Used in</th><th>Licence</th><th>How it was verified (2026-11-20)</th><th>Coverage in the files used</th></tr></thead><tbody>
+    <tr><td>Bodoni Moda</td><td>A</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream repository licence file (indestructible-type/Bodoni)</td><td>Latin, Latin Ext, math, symbols</td></tr>
+    <tr><td>Newsreader</td><td>A</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (productiontype/Newsreader)</td><td>Latin, Latin Ext, Vietnamese</td></tr>
+    <tr><td>Instrument Sans</td><td>A</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (Instrument/instrument-sans)</td><td>Latin, Latin Ext</td></tr>
+    <tr><td>IBM Plex Mono</td><td>A B C D</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (IBM/plex)</td><td>Latin, Latin Ext, Cyrillic, Vietnamese</td></tr>
+    <tr><td>Inter</td><td>B</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (rsms/inter)</td><td>Latin, Latin Ext, Cyrillic, Greek, Vietnamese</td></tr>
+    <tr><td>Gelasio</td><td>C</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (SorkinType/Gelasio)</td><td>Latin, Latin Ext, Vietnamese</td></tr>
+    <tr><td>Old Standard TT</td><td>C</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream OFL.txt read directly (GitHub did not auto-classify it, but the file states OFL 1.1)</td><td>Latin, Latin Ext, Cyrillic, Vietnamese</td></tr>
+    <tr><td>Archivo Narrow</td><td>C</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (Omnibus-Type/ArchivoNarrow)</td><td>Latin, Latin Ext, Vietnamese</td></tr>
+    <tr><td>Caveat</td><td>C</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (googlefonts/caveat)</td><td>Latin, Latin Ext, Cyrillic</td></tr>
+    <tr><td>Source Sans 3</td><td>D</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (adobe-fonts/source-sans)</td><td>Latin, Latin Ext, Cyrillic, Greek, Vietnamese</td></tr>
+    <tr><td>Literata</td><td>D</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (googlefonts/literata)</td><td>Latin, Latin Ext, Cyrillic, Greek, Vietnamese</td></tr>
+  </tbody></table></div>
+  <p class="t" style="margin-top:var(--s4)"><b>What this does and doesn’t establish.</b> Two independent sources agree each family is under the SIL Open Font License 1.1, and the licence texts are kept in <code>fonts/licenses/</code>. It does not replace a proper review before shipping: the OFL requires the licence text to travel with the fonts, forbids selling the fonts on their own, and lets authors reserve font names (modified or subset builds may need a different name). The files here are the Latin subsets Fontsource builds; a production build should use the official release files, or confirm that subsetting is permitted for each family.</p>
+  <p class="t"><b>Language coverage, honestly.</b> <span class="bad">None of these files covers Devanagari.</span> The product is India-first, so every treatment needs a Devanagari companion with matched x-height and line-height (for example from the Noto family, or a Latin–Devanagari pair such as Hind or Mukta). Those were <i>not</i> verified, downloaded or rendered here. Until they are, the fallback for Devanagari text is whatever the system provides.</p>
+</section>
+
+<section id="compare">
+  <p class="eyebrow">§ 3 · Trade-offs</p>
+  <h2>Identity, readability, accessibility, long sessions.</h2>
+  <div class="wide"><table><thead><tr><th></th><th>A · Editorial</th><th>B · Swiss</th><th>C · Newspaper</th><th>D · Humanist</th></tr></thead><tbody>
+    <tr><td>Identity</td><td class="good">Closest to the landing page; most distinctive; premium and intelligent.</td><td>Clean, contemporary, but reads as a generic web app. The document stops looking like a document.</td><td class="good">Strongest investigative character. A different voice from the landing page’s Bodoni.</td><td>Friendly, approachable; least “publication”.</td></tr>
+    <tr><td>Reading the document</td><td>Newsreader is built for long text; fine texture. Slightly light at small sizes.</td><td>Very legible, high x-height, but long lines of sans fatigue sooner for many readers.</td><td class="good">Gelasio is Georgia-like: sturdy, open, proven on screens.</td><td class="good">Source Sans 3 is highly legible; Literata accents are warm.</td></tr>
+    <tr><td>Telling the five kinds apart</td><td class="good">Serif, sans and mono all differ, so type reinforces the kinds.</td><td class="bad">One sans for everything removes a signal; the kinds lean on ground and border alone.</td><td class="good">Serif, narrow sans, mono and a hand all differ.</td><td class="bad">Sans for text and sans for the clipping kind differ little; serif accents help only a little.</td></tr>
+    <tr><td>Accessibility</td><td>Italic carries “our reading” and “we can’t tell”: fine at body size, harder in long italic runs. Bodoni 900 is heavy but only used large.</td><td class="good">Italic is rarer and sans is easiest for many dyslexic readers.</td><td>Narrow caps at 12.5px are the tightest text; Caveat is decorative and kept to a few words.</td><td class="good">Humanist forms and open apertures help; sentence-case labels read fastest.</td></tr>
+    <tr><td>Long-session comfort</td><td>Good, with a larger size or looser leading option.</td><td>Good for scanning, tiring for long passages.</td><td class="good">Good; the strongest for sustained reading of a serif page.</td><td class="good">Good, the calmest.</td></tr>
+    <tr><td>India-first fit</td><td>Needs a Devanagari serif companion.</td><td>Easiest to pair (Noto Sans Devanagari).</td><td>Needs a Devanagari serif companion.</td><td>Easiest to pair; Hind and Mukta are designed Latin + Devanagari.</td></tr>
+    <tr><td>Weight of files (latin subset)</td><td>about 108 KB (6 files)</td><td>about 86 KB (4 files)</td><td>about 138 KB (6 files)</td><td>about 101 KB (6 files)</td></tr>
+  </tbody></table></div>
+  <p class="t" style="margin-top:var(--s3);font-size:15px;color:var(--graphite-2)">File weights are the sizes of the WOFF2 files used, with the shared mono counted in each. Judgements on legibility and fatigue are reasoned from the rendered frames, not measured on readers.</p>
+</section>
+
+<section id="rec">
+  <div class="rec"><h3>Recommendation</h3>
+    <p><b>Choose A (Editorial / Literary) for the product, with one deliberate borrowing from D and one fallback from C.</b></p>
+    <ul>
+      <li><b>Why A.</b> It is the only treatment that carries the landing page’s identity straight into the workspace, and it keeps serif, sans and mono distinct, which is what the five-kind language relies on. Newsreader reads well at length.</li>
+      <li><b>Borrow from D: comfort.</b> Offer a reading-comfort setting (larger size, looser leading, and optionally a sans body à la Source Sans 3) rather than making the default plainer. Many readers will want it and it costs the identity nothing.</li>
+      <li><b>Fallback from C.</b> If testing shows Newsreader’s lighter colour tiring, swap the body to Gelasio and keep everything else. It is the sturdiest serif here and is a one-variable change.</li>
+      <li><b>Not B for the document.</b> Inter is excellent for interface text, but a sans document loses the sense of reading a document and flattens the type signal behind the five kinds. Keep it in mind for UI-only surfaces.</li>
+      <li><b>Before shipping:</b> pair a Devanagari companion with matched metrics, check Bodoni Moda 900 at small sizes, and review the OFL reserved-name and subsetting terms.</li>
+      <li class="vm2">Honest limit: this is a recommendation from rendered comparison and reasoning. It needs a reading test: the same five tasks per treatment, 20 minutes each, comparing time-to-find, errors and fatigue.</li></ul></div>
+</section>
+</div>
+<footer><span>THE FINE PRINT · refined direction · 06 typography</span><span>Fonts: SIL OFL 1.1 (see fonts/licenses) · Synthetic content only · <a href="04-workspace-calm.html">calm workspace</a> · <a href="05-compare.html">before / after</a></span></footer>
+<script>
+(function(){
+  var STATES={read:'open=1',thread:'open=1&q=1&d=investigate&hops=2',lens:'open=1&lens=plain',case:'open=1&case=8.1&q=3&d=investigate'};
+  var cur='read';
+  function url(t,s){return '04-workspace-calm.html#'+STATES[s]+'&type='+t+'&chrome=0'}
+  function render(){[].forEach.call(document.querySelectorAll('.stage'),function(st){var k=st.clientWidth/1440;st.style.height=(900*k)+'px';var f=st.querySelector('iframe');
+      if(!f){f=document.createElement('iframe');f.title='Workspace in typography '+st.dataset.t.toUpperCase();f.setAttribute('loading','lazy');st.appendChild(f)}
+      f.style.transform='scale('+k+')';var u=url(st.dataset.t,cur);if(f.dataset.u!==u){f.dataset.u=u;f.src=u;if(f.contentWindow&&f.contentWindow.location&&f.contentWindow.location.pathname.indexOf('04-workspace')>-1){try{f.contentWindow.location.reload()}catch(e){}}}});
+    [].forEach.call(document.querySelectorAll('[data-link]'),function(a){a.href='04-workspace-calm.html#'+STATES[cur]+'&type='+a.dataset.link})}
+  render();addEventListener('resize',render);
+  [].forEach.call(document.querySelectorAll('.states button'),function(b){b.addEventListener('click',function(){cur=b.dataset.s;[].forEach.call(document.querySelectorAll('.states button'),function(o){o.setAttribute('aria-pressed',o===b)});render()})});
+})();
+</script>
+</body>
+</html>

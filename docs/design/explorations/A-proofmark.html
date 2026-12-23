@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE FINE PRINT — Exploration A · Proofmark (design exploration, synthetic)</title>
+<!--
+  STAGE 2 DESIGN EXPLORATION — not the product. Self-contained, no dependencies, no network.
+  Fonts are system fonts so the file stays dependency-free; the real build would self-host chosen faces.
+  All people, insurers, policy text and figures are SYNTHETIC. No rule or regulatory text is cited.
+-->
+<style>
+:root{
+  --news:#efe6d2; --news-2:#e6dcc4; --ink:#16120f; --ink-2:#4a4239;
+  --red:#cf2417;           /* proofreader's red: rebellion + attention */
+  --hl:#ffd34d;            /* highlighter: evidence only */
+  --rule:#16120f;
+  --display:"Bodoni MT Black","Bodoni 72 Black","Didot","Playfair Display",Georgia,serif;
+  --body:"Sitka Text","Palatino Linotype","Iowan Old Style",Georgia,serif;
+  --hand:"Segoe Script","Bradley Hand","Lucida Handwriting",cursive;
+  --mono:"Cascadia Mono",Consolas,ui-monospace,monospace;
+  --sans:"Franklin Gothic Medium","Franklin Gothic Book","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--news);color:var(--ink);font:17px/1.55 var(--body);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--ink);color:#fff;padding:8px 12px;z-index:99}
+
+/* ---------- masthead ---------- */
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px clamp(16px,4vw,56px);
+  border-bottom:3px double var(--rule);font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.mast b{font-family:var(--display);font-size:20px;letter-spacing:.02em;text-transform:none;font-weight:900}
+.mast .tag{border:1.5px solid var(--red);color:var(--red);padding:4px 8px;transform:rotate(-1.5deg)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(28px,5vw,64px) clamp(16px,4vw,56px) 0;position:relative;overflow:hidden}
+.kicker{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+h1{margin:0;font:900 clamp(56px,12.4vw,210px)/.84 var(--display);letter-spacing:-.035em}
+h1 .l2{display:block;margin-left:clamp(0px,6vw,110px)}
+h1 em{font-style:normal;position:relative;white-space:nowrap}
+.fp-wrap{position:relative;margin:clamp(18px,3vw,36px) 0 0;max-width:1180px}
+.fp{position:relative;overflow:hidden;cursor:none;touch-action:pan-y;border-top:1.5px solid var(--ink);padding-top:14px}
+.fp-text{font-family:var(--body);color:var(--ink);width:100%;margin:0}
+.fp-text p{margin:0;font-weight:500}
+.fp-text .s1{font-size:clamp(24px,3.4vw,46px);line-height:1.08;font-weight:700}
+.fp-text .s2{font-size:clamp(17px,2.2vw,29px);line-height:1.12}
+.fp-text .s3{font-size:clamp(12px,1.4vw,18px);line-height:1.15}
+.fp-text .s4{font-size:clamp(8.5px,.9vw,11.5px);line-height:1.2}
+.fp-text .s5{font-size:clamp(5.5px,.6vw,7.5px);line-height:1.25;color:var(--ink-2)}
+.fp-text .s6{font-size:3.6px;line-height:1.3;color:var(--ink-2);letter-spacing:.02em;margin-top:2px}
+.ring{position:relative;display:inline-block}
+.ring svg{position:absolute;left:-10%;top:-26%;width:120%;height:152%;overflow:visible;pointer-events:none}
+.ring path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.1s .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lens{position:absolute;width:210px;height:210px;border-radius:50%;pointer-events:none;overflow:hidden;
+  border:3px solid var(--ink);background:var(--news);box-shadow:0 0 0 2px var(--news),0 10px 0 -4px rgba(22,18,15,.18);
+  opacity:0;transform:scale(.7);transition:opacity .18s,transform .18s;z-index:5}
+.lens.on{opacity:1;transform:scale(1)}
+.lens .in{position:absolute;transform-origin:0 0;padding-top:14px;border-top:1.5px solid transparent}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 30px rgba(22,18,15,.12)}
+.fp-hint{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:8px 0 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fp-hint button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1.5px solid var(--red);color:var(--red);padding:5px 9px;cursor:pointer}
+.fp-hint button[aria-pressed=true]{background:var(--red);color:#fff}
+.read-large .fp-text .s4{font-size:15px}.read-large .fp-text .s5{font-size:12px}.read-large .fp-text .s6{font-size:10px}
+.margin-hand{position:absolute;right:clamp(0px,2vw,32px);top:clamp(24px,3vw,44px);width:min(270px,30%);
+  font:400 clamp(15px,1.6vw,22px)/1.25 var(--hand);color:var(--red);transform:rotate(-4deg)}
+.margin-hand svg{display:block;margin:4px 0 0 18px}
+.reply{margin:clamp(30px,5vw,70px) 0 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.reply h2{margin:0;font:900 clamp(40px,7vw,112px)/.88 var(--display);letter-spacing:-.03em}
+.reply h2 span{background:linear-gradient(transparent 62%,var(--red) 62% 88%,transparent 88%);padding:0 .06em;color:var(--ink)}
+.reply p{margin:0;font-size:clamp(17px,1.5vw,21px);max-width:34ch}
+.cta{display:inline-flex;gap:12px;align-items:center;margin-top:18px;font:700 14px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  background:var(--ink);color:var(--news);padding:15px 20px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--red);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--red)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px double var(--rule);margin-top:clamp(34px,5vw,70px)}
+.pillars div{padding:18px clamp(12px,2vw,28px) 22px;border-right:1.5px solid var(--rule)}.pillars div:last-child{border:0}
+.pillars b{display:block;font:900 clamp(22px,2.6vw,38px)/1 var(--display);letter-spacing:.01em}
+.pillars span{font-size:15px;color:var(--ink-2)}
+.pillars i{font:600 11px var(--mono);letter-spacing:.14em;color:var(--red);font-style:normal}
+
+/* ---------- desk (workspace) ---------- */
+.desk{margin-top:0;background:var(--ink);color:var(--news);padding:clamp(26px,4vw,52px) clamp(16px,4vw,56px) clamp(40px,5vw,72px)}
+.desk-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;align-items:end;border-bottom:1.5px solid #5d5346;padding-bottom:14px;margin-bottom:22px}
+.desk-head h2{margin:0;font:900 clamp(30px,4vw,56px)/1 var(--display)}
+.desk-head p{margin:4px 0 0;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#cdbfa3}
+.tabs{display:flex;gap:0;border:1.5px solid var(--news)}
+.tabs button{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:none;color:var(--news);border:0;border-right:1.5px solid var(--news);padding:11px 16px;cursor:pointer}
+.tabs button:last-child{border:0}
+.tabs button[aria-selected=true]{background:var(--news);color:var(--ink)}
+.demo-flag{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--hl);color:var(--ink);padding:6px 10px;display:inline-block}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(26px,5vw,84px);align-items:start}
+.page{background:var(--news);color:var(--ink);padding:clamp(18px,3vw,38px);position:relative;box-shadow:10px 10px 0 rgba(207,36,23,.9)}
+.page-meta{display:flex;justify-content:space-between;font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+.page h3{font:900 24px/1.1 var(--display);margin:0 0 4px}
+.clause{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;font:inherit;color:inherit;padding:9px 10px 9px 14px;margin:2px 0;cursor:pointer;position:relative}
+.clause:hover{background:rgba(22,18,15,.05)}
+.clause[aria-current=true]{border-left-color:var(--red);background:rgba(207,36,23,.07)}
+.clause .n{font:700 12px var(--mono);color:var(--red);margin-right:8px}
+.clause .t{font-weight:700}
+.clause .x{display:block;font-size:15.5px;color:var(--ink);margin-top:2px}
+.clause:not([aria-current=true]) .x{color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.clause .rel{position:absolute;right:8px;top:8px;font:700 10.5px var(--mono);color:var(--red);border:1.5px solid var(--red);padding:1px 5px;opacity:0;transform:translateX(6px);transition:.2s}
+.clause.related .rel{opacity:1;transform:none}
+mark{background:linear-gradient(transparent 6%,var(--hl) 6%,var(--hl) 96%,transparent 96%);color:inherit;padding:0 1px;cursor:pointer;transition:box-shadow .2s}
+mark.live{box-shadow:0 0 0 3px var(--red)}
+.notes{display:grid;gap:14px;position:relative}
+.note{background:var(--news);color:var(--ink);padding:14px 16px 15px;position:relative;cursor:pointer;border:2px solid transparent;animation:rise .35s both}
+.note:hover{border-color:var(--red)}
+.note.live{border-color:var(--red)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.kind{display:inline-flex;align-items:center;gap:7px;font:700 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.kind svg{width:14px;height:14px}
+.k-says .kind{background:var(--ink);color:var(--news);padding:3px 7px}
+.k-says blockquote{margin:0;font-size:16px;border-left:3px solid var(--ink);padding-left:10px}
+.k-read .kind{border:1.5px dashed var(--ink);padding:2px 6px}
+.k-rule{border:2px solid var(--ink);outline:2px solid var(--ink);outline-offset:-7px;padding:20px 22px 21px;background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(22,18,15,.04) 9px 10px),var(--news)}
+.k-rule .kind{background:var(--news);padding:0 6px;margin-left:-6px}
+.k-view .kind{font-family:var(--body);font-style:italic;font-weight:700;text-transform:none;letter-spacing:0;font-size:14px;border-bottom:2px dotted var(--ink);padding-bottom:1px}
+.k-view p{font-style:italic}
+.k-unk{background:repeating-linear-gradient(-45deg,var(--news) 0 7px,#d9cdb0 7px 8px);border:2px dashed var(--ink)}
+.k-unk .kind{background:var(--news);padding:2px 6px;color:var(--red)}
+.k-told{border:2px solid var(--ink);border-radius:999px;padding:8px 18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.k-told .kind{margin:0}.k-told p{margin:0;font-size:15px}
+.note p{margin:0}
+.src{display:block;margin-top:7px;font:600 10.5px var(--mono);letter-spacing:.06em;color:var(--ink-2)}
+.conf{display:inline-flex;gap:3px;vertical-align:middle;margin-left:6px}.conf i{width:9px;height:9px;border:1.5px solid var(--ink);display:block}.conf i.f{background:var(--ink)}
+.badge{font:700 10px var(--mono);letter-spacing:.1em;border:1.5px solid var(--red);color:var(--red);padding:1px 5px;margin-left:6px;text-transform:uppercase}
+#thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:4}
+#thread path{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 0}
+#thread circle{fill:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#cdbfa3}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;vertical-align:-1px;border:1.5px solid var(--news)}
+.legend .a::before{background:var(--news)}.legend .b::before{border-style:dashed}.legend .c::before{outline:1.5px solid var(--news);outline-offset:-4px}.legend .d::before{border-bottom:2px dotted var(--news)}.legend .e::before{background:repeating-linear-gradient(-45deg,transparent 0 2px,var(--news) 2px 3px)}.legend .f::before{border-radius:50%}
+
+/* protect + act mini panels */
+.panel[hidden]{display:none}
+.ledger{background:var(--news);color:var(--ink);padding:clamp(18px,3vw,36px);box-shadow:10px 10px 0 rgba(207,36,23,.9)}
+.ledger ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink)}
+.ledger li{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;padding:12px 0 12px 22px;position:relative;border-bottom:1px solid rgba(22,18,15,.25)}
+.ledger li::before{content:"";position:absolute;left:-8px;top:18px;width:14px;height:14px;background:var(--news);border:2.5px solid var(--ink)}
+.ledger li.unsure::before{border-style:dashed;border-color:var(--red)}
+.ledger time{font:700 13px var(--mono)}
+.ledger b{display:block}
+.ledger .why{font-size:15px;color:var(--ink-2)}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.act-grid .note{cursor:default}
+.checks{list-style:none;padding:0;margin:8px 0 0}.checks li{padding:5px 0 5px 28px;position:relative;font-size:15.5px}
+.checks li::before{content:"";position:absolute;left:0;top:9px;width:15px;height:15px;border:2px solid var(--ink)}
+.checks li.have::before{background:var(--ink)}.checks li.have::after{content:"✓";position:absolute;left:2px;top:4px;color:var(--news);font:700 12px var(--mono)}
+.foot{padding:22px clamp(16px,4vw,56px);font:500 12px/1.5 var(--mono);letter-spacing:.04em;border-top:3px double var(--rule);display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr}
+  #thread{display:none}
+  .reply{grid-template-columns:1fr}
+  .margin-hand{display:none}
+  .pillars{grid-template-columns:1fr}.pillars div{border-right:0;border-bottom:1.5px solid var(--rule)}
+  .ledger li{grid-template-columns:1fr}
+  .fp{cursor:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ring path{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the workspace fragment</a>
+
+<div class="mast">
+  <b>The Fine Print</b>
+  <span>A consumer's record · Exploration A — “Proofmark”</span>
+  <span class="tag">Design exploration · synthetic data</span>
+</div>
+
+<header class="hero">
+  <p class="kicker">Page 14 of a 42-page health policy · nobody read it</p>
+  <h1>They wrote <span class="l2">the <em>fine print.</em></span></h1>
+
+  <div class="fp-wrap" id="fpWrap">
+    <div class="fp" id="fp">
+      <div class="fp-text" id="fpText">
+        <p class="s1">Claims arising from a Pre-existing Disease</p>
+        <p class="s2">are not payable until <span class="ring">thirty-six (36) continuous months<svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 34 C 10 6, 120 2, 200 6 S 296 20, 290 40 S 150 62, 60 52 S 4 40, 14 26"/></svg></span> of coverage</p>
+        <p class="s3">have elapsed from the Policy Start Date, calculated in accordance with Clause 11.2, and subject always to the disclosures made in the Proposal Form under Clause 9.1, the</p>
+        <p class="s4">definitions in Clause 2.7 and the Schedule of Benefits. Where the Insured occupies a room of a category higher than eligible under Clause 3.4, all associated medical expenses will be reduced in the same proportion as the room rent bears to the eligible room rent, and no part of such reduction shall be payable by the Insurer under any other head of cover or by way of any endorsement.</p>
+        <p class="s5">In an emergency admission the Insurer must be informed within forty-eight (48) hours of admission; planned admissions must be notified at least three (3) days before admission. Renewal premium must be received within thirty (30) days after the due date, failing which continuity of coverage benefits, including waiting periods already served, will cease. This clause is to be read together with the Schedule, the Proposal Form, any endorsement and the policy wording as a whole.</p>
+        <p class="s6">SYNTHETIC SPECIMEN TEXT — written for this design exploration; it is not from any real policy and cites no real rule. The Insurer's discretion to determine whether a condition is pre-existing shall be exercised in good faith. Definitions apply throughout. The Insured is advised to read the entire policy wording and the Schedule of Benefits carefully, and to seek clarification from the Insurer before purchase on any term that is not understood. Headings are for convenience only.</p>
+      </div>
+      <div class="lens" id="lens" aria-hidden="true"><div class="in" id="lensIn"></div></div>
+    </div>
+    <p class="fp-hint"><span>Hover (or drag) over the text with the loupe →</span> <button id="readBtn" aria-pressed="false">Read it all at readable size</button></p>
+    <div class="margin-hand" aria-hidden="true">page 14, clause 4.2.<br>You signed it. Nobody explained it.
+      <svg width="70" height="46" viewBox="0 0 70 46"><path d="M60 4 C 40 6, 22 14, 10 38 M10 38 L 8 24 M10 38 L 23 33" fill="none" stroke="#cf2417" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+  </div>
+
+  <div class="reply">
+    <h2>We read <span>between the lines.</span></h2>
+    <div>
+      <p>Bring us the contract, the policy, the terms. We show you what each clause says, what it connects to, and what you can do about it — and we mark clearly where we are guessing.</p>
+      <a class="cta" href="#desk">Open a synthetic case file <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <div><i>01</i><b>Understand</b><span>See what it says, line by line, in plain words.</span></div>
+    <div><i>02</i><b>Protect</b><span>Dates, conditions and exposure — before they bite.</span></div>
+    <div><i>03</i><b>Act</b><span>Evidence in order. Your move, through official channels.</span></div>
+  </div>
+</header>
+
+<main class="desk" id="desk" aria-labelledby="deskTitle">
+  <div class="desk-head">
+    <div>
+      <h2 id="deskTitle">The Desk</h2>
+      <p>Workspace fragment · Kaveri Assure “Aarogya Select” · policy holder: Asha Rao (synthetic)</p>
+    </div>
+    <span class="demo-flag">Demonstration · static example, not live analysis</span>
+    <div class="tabs" role="tablist" aria-label="Workspace stage">
+      <button role="tab" aria-selected="true" aria-controls="p-understand" id="t-understand">Understand</button>
+      <button role="tab" aria-selected="false" aria-controls="p-protect" id="t-protect">Protect</button>
+      <button role="tab" aria-selected="false" aria-controls="p-act" id="t-act">Act</button>
+    </div>
+  </div>
+
+  <section class="panel" id="p-understand" role="tabpanel" aria-labelledby="t-understand">
+    <div class="stage" id="stage">
+      <svg id="thread" aria-hidden="true"></svg>
+      <div class="page" id="page"><div class="page-meta"><span>Policy wording · p.14</span><span>Synthetic document</span></div><h3>Section 4 — and what it leans on</h3><div id="clauses"></div></div>
+      <div class="notes" id="notes" aria-live="polite"></div>
+    </div>
+    <div class="legend" aria-label="Statement kinds"><span class="a">Document says</span><span class="b">Read from document</span><span class="c">Rule indicates</span><span class="d">Our reading</span><span class="e">We can't tell</span><span class="f">You told us</span></div>
+  </section>
+
+  <section class="panel" id="p-protect" role="tabpanel" aria-labelledby="t-protect" hidden>
+    <div class="ledger">
+      <div class="page-meta"><span>Ledger · dates that follow from this document</span><span>Today (demo) 20 Nov 2026</span></div>
+      <ol>
+        <li><time>14 Mar 2024</time><div><b>Policy Start Date</b><span class="why">You told us. Starts the 36-month count in clause 4.2.</span></div></li>
+        <li class="unsure"><time>≈ 14 Mar 2027</time><div><b>36 months served — probably</b><span class="why">Our reading. The document does not say whether the last day is the 13th or the 14th. We can't tell. Add it from the policy schedule if you have it.</span></div></li>
+        <li><time>14 Mar 2027</time><div><b>Renewal due</b><span class="why">Our reading: same anniversary as the start date, if the policy is annual.</span></div></li>
+        <li class="unsure"><time>≈ 13 Apr 2027</time><div><b>Renewal grace window ends</b><span class="why">Clause 11.2 says 30 days after the due date. If it lapses, “waiting periods already served” may stop counting — so the dates above and this one are connected.</span></div></li>
+        <li class="unsure"><time>Before admission</time><div><b>Notify the insurer</b><span class="why">Clause 6.3: at least 3 days before a planned admission. The document extract here does not say how to notify. We can't tell.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="panel" id="p-act" role="tabpanel" aria-labelledby="t-act" hidden>
+    <div class="act-grid">
+      <div class="note k-view"><div class="kind">Our reading <span class="conf" aria-label="moderate confidence"><i class="f"></i><i class="f"></i><i></i></span></div><p>Issue to prepare: a planned knee procedure may be affected by a pre-existing-condition waiting period (4.2) and a room-rent proportionate deduction (8.1).</p><span class="src">Built from 2.7 · 3.4 · 4.2 · 8.1 · your answers</span></div>
+      <div class="note k-unk"><div class="kind">We can't tell</div><p>Missing before you act:</p><ul class="checks"><li class="have">Policy wording pages 9–16</li><li class="have">Schedule: start date, sum insured</li><li>2022 treatment records for the knee</li><li>The proposal form you submitted</li><li>Your doctor's written diagnosis</li></ul></div>
+      <div class="note k-rule"><div class="kind">Rule indicates <span class="badge">Illustrative · unverified</span></div><p>Routes usually start with the insurer's own grievance process, and may continue to an official ombudsman. This prototype loads no rule text and cites none; channels, time limits and eligibility must be checked on the official source.</p><span class="src">No source loaded · placeholder for the verified-rules layer</span></div>
+      <div class="note k-told"><div class="kind">You decide</div><p>We prepare the summary and evidence pack. You submit it yourself, on the official site. We never file for you.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><span>Exploration A · Proofmark — newsprint, fat-face type, red proof marks, evidence as highlighter.</span><span>Synthetic content. Not legal advice. No real insurer, person or rule is represented.</span></footer>
+
+<script>
+(function(){
+  /* ---------- hero loupe ---------- */
+  var fp=document.getElementById('fp'),text=document.getElementById('fpText'),lens=document.getElementById('lens'),lensIn=document.getElementById('lensIn');
+  var S=3.6,R=105;
+  function fillLens(){lensIn.innerHTML='';var c=text.cloneNode(true);c.removeAttribute('id');c.style.width=text.getBoundingClientRect().width+'px';lensIn.appendChild(c)}
+  fillLens();addEventListener('resize',fillLens);
+  function move(e){var b=fp.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+    lens.style.left=(x-R)+'px';lens.style.top=(y-R)+'px';
+    lensIn.style.transform='scale('+S+')';lensIn.style.left=(R-x*S)+'px';lensIn.style.top=(R-y*S)+'px';lens.classList.add('on')}
+  fp.addEventListener('pointermove',move);fp.addEventListener('pointerdown',move);
+  fp.addEventListener('pointerleave',function(){lens.classList.remove('on')});
+  var rb=document.getElementById('readBtn');
+  rb.addEventListener('click',function(){var on=rb.getAttribute('aria-pressed')!=='true';rb.setAttribute('aria-pressed',on);document.getElementById('fpWrap').classList.toggle('read-large',on);setTimeout(fillLens,30)});
+
+  /* ---------- tabs ---------- */
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(o){var s=o===t;o.setAttribute('aria-selected',s);document.getElementById(o.getAttribute('aria-controls')).hidden=!s});draw()});
+    t.addEventListener('keydown',function(e){var i=tabs.indexOf(t);if(e.key==='ArrowRight'){tabs[(i+1)%3].focus();tabs[(i+1)%3].click()}if(e.key==='ArrowLeft'){tabs[(i+2)%3].focus();tabs[(i+2)%3].click()}})});
+
+  /* ---------- clause data (SYNTHETIC) ---------- */
+  var C=[
+   {id:'2.7',t:'Pre-existing Disease',rel:['4.2','9.1'],x:'Any condition, ailment or injury that was <mark data-n="a1">diagnosed, treated or for which medical advice was received</mark> within 48 months before the Policy Start Date.',
+     notes:[{id:'a1',k:'says',q:'diagnosed, treated or for which medical advice was received',s:'Clause 2.7 · p.9'},
+            {k:'view',c:2,b:'The test is wide: even advice without treatment may count. It looks back 48 months — longer than the 36-month waiting period it feeds.',s:'Reads 2.7 against 4.2'},
+            {k:'unk',b:'Whether your 2022 knee consultation falls inside the 48 months. Missing: the date and a record of that visit.'}]},
+   {id:'3.4',t:'Room Rent',rel:['8.1'],x:'Room rent is covered up to <mark data-n="b1">1% of the Sum Insured per day</mark>. Intensive care is covered up to 2% per day.',
+     notes:[{id:'b1',k:'says',q:'1% of the Sum Insured per day',s:'Clause 3.4 · p.11'},
+            {k:'told',b:'Sum insured ₹5,00,000 → eligible room rent ₹5,000/day',s:'from the schedule you entered'},
+            {k:'view',c:3,b:'Arithmetic only: 1% × ₹5,00,000 = ₹5,000 per day eligible.',s:'Calculated from document + your input'}]},
+   {id:'4.2',t:'Waiting Period — Pre-existing Disease',rel:['2.7','11.2','9.1'],x:'Claims arising from a Pre-existing Disease are <mark data-n="n1">not payable until thirty-six (36) continuous months of coverage have elapsed</mark> from the <mark data-n="n2">Policy Start Date</mark>.',
+     notes:[{id:'n1',k:'says',q:'…not payable until thirty-six (36) continuous months of coverage have elapsed from the Policy Start Date.',s:'Clause 4.2 · p.14'},
+            {id:'n2',k:'told',b:'Policy Start Date: 14 March 2024',s:'you entered this · demo assumption'},
+            {k:'view',c:2,b:'If your knee condition counts as pre-existing, a claim before about 14 March 2027 may not be payable. The exact last day depends on how the policy counts months.',s:'Built from 2.7 + 4.2 + your start date'},
+            {k:'unk',b:'Whether the 2022 knee treatment meets clause 2.7. Missing: your 2022 records and the proposal form you submitted.'},
+            {k:'rule',b:'A separate external rule on waiting-period limits may apply. No rule text is loaded in this prototype, so nothing is cited or relied on.',s:'No source loaded'}]},
+   {id:'6.3',t:'Notification',rel:[],x:'In an emergency admission the Insurer must be informed within <mark data-n="c1">forty-eight (48) hours of admission</mark>. Planned admissions must be notified <mark data-n="c2">at least three (3) days before</mark> admission.',
+     notes:[{id:'c1',k:'says',q:'within forty-eight (48) hours of admission',s:'Clause 6.3 · p.15'},
+            {id:'c2',k:'view',c:3,b:'A planned knee procedure falls under the 3-day rule: notify before you are admitted, not after.',s:'Reads 6.3 against your plan'},
+            {k:'unk',b:'How notification must be made (phone, portal, letter). The extract does not say.'}]},
+   {id:'8.1',t:'Proportionate Deduction',rel:['3.4'],x:'Where the Insured occupies a room of a category higher than eligible, <mark data-n="d1">all associated medical expenses will be reduced in the same proportion</mark> as the room rent bears to the eligible room rent.',
+     notes:[{id:'d1',k:'says',q:'all associated medical expenses will be reduced in the same proportion',s:'Clause 8.1 · p.17'},
+            {k:'told',b:'Room you are considering: ₹8,000 per day',s:'you entered this · demo assumption'},
+            {k:'view',c:2,b:'₹5,000 ÷ ₹8,000 = 62.5%. On an illustrative ₹3,00,000 bill, about ₹1,87,500 could be payable — not just the room, the whole bill.',s:'Calculated from 3.4 + 8.1 + your input · illustrative'},
+            {k:'unk',b:'Which charges count as “associated” (surgeon, implant, medicines). The document does not list them.'}]},
+   {id:'9.1',t:'Disclosure',rel:['2.7'],x:'The Insurer relies on the Proposal Form. <mark data-n="e1">Failure to disclose a material fact may affect the admissibility of a claim.</mark>',
+     notes:[{id:'e1',k:'says',q:'Failure to disclose a material fact may affect the admissibility of a claim.',s:'Clause 9.1 · p.18'},
+            {k:'unk',b:'What you disclosed in the proposal form. We do not have it.'}]},
+   {id:'11.2',t:'Renewal Grace',rel:['4.2'],x:'Renewal premium must be received within <mark data-n="f1">thirty (30) days after the due date</mark>. Otherwise continuity benefits, <mark data-n="f2">including waiting periods already served, will cease</mark>.',
+     notes:[{id:'f1',k:'says',q:'Renewal premium must be received within thirty (30) days after the due date.',s:'Clause 11.2 · p.22'},
+            {id:'f2',k:'view',c:3,b:'A late renewal may reset the clock on the 36 months in 4.2. This clause quietly controls that one.',s:'Reads 11.2 against 4.2'}]}
+  ];
+  var KIND={says:['Document says','M3 3h10v10H3z'],read:['Read from document',''],rule:['Rule indicates · illustrative','M3 2h4v2H5v8h2v2H3z M13 2h-4v2h2v8h-2v2h4z'],view:['Our reading',''],unk:['We can’t tell','M8 2a4 4 0 0 1 2 7.4V11H6V9.4A4 4 0 0 1 8 2z M6 12.5h4V14H6z'],told:['You told us','']};
+  var cur='4.2',live=null;
+  var clausesEl=document.getElementById('clauses'),notesEl=document.getElementById('notes'),stage=document.getElementById('stage'),thread=document.getElementById('thread');
+  function conf(c){var h='<span class="conf" aria-label="'+['low','moderate','fairly confident'][c-1]+' confidence">';for(var i=1;i<=3;i++)h+='<i class="'+(i<=c?'f':'')+'"></i>';return h+'</span>'}
+  function renderClauses(){clausesEl.innerHTML='';C.forEach(function(c){var cl=document.createElement('button');cl.className='clause'+(C.filter(function(x){return x.id===cur})[0].rel.indexOf(c.id)>-1?' related':'');
+    cl.setAttribute('aria-current',c.id===cur);cl.dataset.id=c.id;
+    cl.innerHTML='<span class="rel" aria-hidden="true">↔ '+cur+'</span><span class="n">'+c.id+'</span><span class="t">'+c.t+'</span><span class="x">'+c.x+'</span>';
+    cl.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('mark');if(c.id===cur&&!m)return;var was=c.id===cur;cur=c.id;live=m?m.dataset.n:null;render();if(!was||m)draw()});clausesEl.appendChild(cl)})}
+  function renderNotes(){notesEl.innerHTML='';var c=C.filter(function(x){return x.id===cur})[0];
+    c.notes.forEach(function(n,i){var d=document.createElement('article');d.className='note k-'+n.k+(n.id&&n.id===live?' live':'');d.style.animationDelay=(i*60)+'ms';if(n.id)d.dataset.n=n.id;
+      var K=KIND[n.k],h='<div class="kind">';
+      if(K[1])h+='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="'+K[1]+'"/></svg>';
+      h+=K[0]+(n.k==='view'?conf(n.c):'')+(n.k==='rule'?'<span class="badge">unverified</span>':'')+'</div>';
+      if(n.k==='says')h+='<blockquote>“'+n.q+'”</blockquote>';else h+='<p>'+n.b+'</p>';
+      if(n.s)h+='<span class="src">'+(n.k==='says'?'':'↳ ')+n.s+'</span>';d.innerHTML=h;
+      d.addEventListener('click',function(){live=n.id||null;[].forEach.call(notesEl.children,function(x){x.classList.toggle('live',x===d&&!!n.id)});draw()});notesEl.appendChild(d)})}
+  function render(){renderClauses();renderNotes();[].forEach.call(document.querySelectorAll('mark'),function(m){m.classList.toggle('live',m.dataset.n===live)})}
+  clausesEl.addEventListener('mouseover',function(e){});
+  /* thread: from the highlighted span to its note */
+  function draw(){thread.innerHTML='';if(innerWidth<=900)return;if(document.getElementById('p-understand').hidden)return;
+    var c=C.filter(function(x){return x.id===cur})[0],id=live||(c.notes.filter(function(n){return n.id})[0]||{}).id;if(!id)return;
+    var m=clausesEl.querySelector('[aria-current=true] mark[data-n="'+id+'"]'),n=notesEl.querySelector('[data-n="'+id+'"]');if(!m||!n)return;
+    [].forEach.call(document.querySelectorAll('mark'),function(x){x.classList.toggle('live',x===m)});
+    var s=stage.getBoundingClientRect(),a=m.getBoundingClientRect(),b=n.getBoundingClientRect();
+    var x1=a.right-s.left,y1=a.top+a.height/2-s.top,x2=b.left-s.left,y2=b.top+22-s.top,mx=(x1+x2)/2;
+    var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M'+x1+' '+y1+' C '+(mx+40)+' '+y1+', '+(mx-40)+' '+y2+', '+x2+' '+y2);thread.appendChild(p);
+    var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+    var d1=document.createElementNS('http://www.w3.org/2000/svg','circle');d1.setAttribute('cx',x1);d1.setAttribute('cy',y1);d1.setAttribute('r',4.5);thread.appendChild(d1);
+    var d2=d1.cloneNode();d2.setAttribute('cx',x2);d2.setAttribute('cy',y2);thread.appendChild(d2);
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){p.style.strokeDashoffset=0}else{p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:520,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'})}}
+  stage.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('mark');if(m){live=m.dataset.n;renderNotes();[].forEach.call(notesEl.children,function(x){x.classList.toggle('live',x.dataset.n===live)});draw()}});
+  addEventListener('resize',draw);
+  render();requestAnimationFrame(function(){draw()});
+})();
+</script>
+</body>
+</html>

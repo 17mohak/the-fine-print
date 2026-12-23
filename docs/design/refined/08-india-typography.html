@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE FINE PRINT — Refined direction · 08 India-first typography checks (design exploration, synthetic)</title>
+<!-- STAGE 2d DESIGN EXPLORATION. Coverage figures come from tools/font-check.mjs, which reads the actual WOFF2 files.
+     Rendered tests below use the real files. Hindi text is a design sample and needs review by a native Hindi editor. -->
+<style>
+/* THE FINE PRINT — refined direction: tokens + provenance components (inlined into every page by build.mjs)
+   Exploration only. System fonts stand in for the production faces named in 03-system.html. */
+:root{
+  /* ---- colour: ivory / graphite / vermilion (+ two neutrals the provenance language needs) ---- */
+  --ivory:#f2f0e8; --ivory-2:#e8e4d6; --ivory-3:#d9d4c2; --paper:#faf8f1;
+  --graphite:#1a2023; --graphite-2:#4a545a; --graphite-3:#7d878c; --graphite-4:#b6bcbe;
+  --vermilion:#e2431b;            /* the platform's pen: marks, lines, attention (never body text) */
+  --pen:#a82d10;                  /* vermilion dark enough for text on ivory (6.0:1) */
+  --pen-wash:rgba(226,67,27,.10);
+  --clip:#dde3e2; --clip-edge:#9aa7a6;   /* "other paper": external sources */
+  /* ---- type ---- */
+  --display:"Bodoni MT Black","Bodoni 72 Black","Didot","Playfair Display",Georgia,serif;
+  --serif:"Sitka Text","Newsreader","Palatino Linotype",Georgia,serif;
+  --sans:"Bahnschrift","Barlow Semi Condensed","DIN Alternate","Segoe UI",Arial,sans-serif;
+  --mono:"Cascadia Mono","IBM Plex Mono",Consolas,ui-monospace,monospace;
+  --hand:"Segoe Script","Bradley Hand","Lucida Handwriting",cursive;
+  /* ---- space (4-pt base) ---- */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --hair:1px solid rgba(26,32,35,.22);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--graphite);font:17px/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+button{font:inherit;color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--graphite);color:var(--ivory);padding:8px 12px;z-index:99}.skip:focus{left:8px}
+.lbl{font:600 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.meta{font:500 11.5px/1.45 var(--mono);letter-spacing:.01em;color:var(--graphite-2)}
+.demo-flag{font:700 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--vermilion);color:var(--pen);padding:5px 8px;white-space:nowrap}
+
+/* ---- wordmark: Bodoni black + the insertion caret that says "something is missing here" ---- */
+.mark{display:inline-flex;align-items:baseline;gap:.28em;font:900 22px/1 var(--display);letter-spacing:-.01em;color:inherit;text-decoration:none;position:relative;white-space:nowrap}
+.mark i{position:absolute;left:calc(50% + .45em);bottom:-.38em;width:.36em;height:.36em;border-left:2.5px solid var(--vermilion);border-top:2.5px solid var(--vermilion);transform:rotate(45deg) translate(0,.02em);font-size:inherit}
+
+/* =====================  THE FIVE KINDS — "hands" and "stocks"  =====================
+   Never colour alone. Each kind differs in typeface, ground, rule and glyph; kinds are never mixed in one block.
+     says   PRINT      graphite roman on paper, solid left rule, bookmark-tab label
+     read   TYPED      mono tabular value on a label strip, anchor glyph
+     rule   CLIPPING   other paper stock (cool grey), perforated edge, DIN sans, seal slot (dashed = unverified)
+     view   PEN        italic serif in pen-red, vermilion tick rule, confidence ticks
+     told   PENCIL     grey serif in soft brackets, graphite wash
+     unk    WHITE-OUT  hatched ground, dashed outline, lacuna sign
+*/
+.st{position:relative;margin:0 0 var(--s3);padding:10px 14px 11px 16px;font-size:var(--fs-st,16px);line-height:1.5}
+.st .tag{display:inline-flex;align-items:center;gap:6px;font:var(--w-tag,700) var(--fs-tag,10px)/1 var(--sans);letter-spacing:var(--ls-tag,.14em);text-transform:var(--tt-tag,uppercase);margin:0 0 7px}
+.st .body{margin:0}
+.st .src{display:block;margin-top:7px;font:500 10.5px/1.4 var(--mono);color:var(--graphite-2);letter-spacing:.01em}
+.st .src b{font-weight:600;color:var(--graphite)}
+.st-says{border-left:3px solid var(--graphite);background:var(--paper)}
+.st-says .tag{background:var(--graphite);color:var(--ivory);padding:3px 7px 3px 6px}
+.st-says .body{font-style:normal}
+.st-says .body::before{content:"“";margin-right:1px}.st-says .body::after{content:"”"}
+.st-read{background:var(--ivory-2);border:1px solid var(--graphite-3);border-left:5px dotted var(--graphite)}
+.st-read .tag{border:1px solid var(--graphite);padding:2px 6px;font-family:var(--mono);font-weight:600;letter-spacing:.06em}
+.st-read .tag::before{content:"⌖";font-size:12px}
+.st-read .body{font:500 var(--fs-read,14px)/1.5 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.st-rule{--t:7px;background:var(--clip);border-top:3px double var(--graphite-2);padding:12px 14px calc(var(--t) + 12px) 16px;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--t)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--t)*2) var(--t) repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--t)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--t)*2) var(--t) repeat-x}
+.st-rule .tag{color:var(--graphite-2)}
+.st-rule .body{font:400 var(--fs-rule,14.5px)/1.45 var(--sans)}
+.st-rule .seal{position:absolute;right:10px;top:9px;display:flex;gap:6px;align-items:center;font:600 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--graphite-2)}
+.st-rule .seal svg{width:22px;height:22px}
+.st-view{border-left:2px solid var(--vermilion)}
+.st-view .tag{color:var(--pen)}
+.st-view .tag::before{content:"";width:7px;height:7px;border-left:2px solid var(--vermilion);border-top:2px solid var(--vermilion);transform:rotate(45deg) translate(1px,2px)}
+.st-view .body{font-style:italic;color:var(--pen)}
+.st-view .src{color:var(--pen)}
+.conf{display:inline-flex;gap:2px;margin-left:8px;vertical-align:1px}.conf i{width:12px;height:4px;background:transparent;border:1px solid var(--vermilion)}.conf i.f{background:var(--vermilion)}
+.st-told{background:rgba(26,32,35,.055);border-radius:3px;padding-left:20px}
+.st-told .tag{color:var(--graphite-2)}
+.st-told .body{color:var(--graphite-2)}
+.st-told .body::before{content:"(";font-size:1.5em;line-height:.6;margin-right:3px;color:var(--graphite-3);vertical-align:-1px}
+.st-told .body::after{content:")";font-size:1.5em;line-height:.6;margin-left:3px;color:var(--graphite-3);vertical-align:-1px}
+.st-unk{background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(26,32,35,.085) 6px 7px);border:1.5px dashed var(--graphite-2)}
+.st-unk .tag::before{content:"[ … ]";font:600 10px var(--mono);letter-spacing:0}
+.st-unk .body{font-style:italic}
+
+/* ---- line language for relationships (same everywhere) ---- */
+.ln{display:inline-block;width:38px;height:0;border-top:2.5px solid var(--graphite);vertical-align:middle}
+.ln.dash{border-top-style:dashed}.ln.dot{border-top-style:dotted;border-top-width:3px}
+.ln.gap{border-top:2.5px dotted var(--graphite-3)}
+.ln.gap::after{content:"";}
+.hatch{background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(26,32,35,.2) 5px 6px)}
+.vm{color:var(--pen)}
+
+/* ---- proof marks (CSS-only so they can be cloned into the loupe); activate with an ancestor .on ---- */
+.mk{position:relative}
+.mk.strike{background:linear-gradient(var(--vermilion),var(--vermilion)) 0 56%/0 2px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .5s var(--ease)}
+.on .mk.strike{background-size:100% 2px}
+.mk.ul{text-decoration:underline wavy transparent;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:text-decoration-color .4s}
+.on .mk.ul{text-decoration-color:var(--vermilion)}
+.mk.circ{display:inline-block;white-space:nowrap}
+.mk.circ::after{content:"";position:absolute;inset:3px -9px 3px -9px;border:2px solid var(--vermilion);border-radius:50%;clip-path:inset(-4px 100% -4px -4px);transition:clip-path .7s .1s var(--ease)}
+.on .mk.circ::after{clip-path:inset(-4px)}
+.mk .ins{position:absolute;left:0;bottom:100%;margin-bottom:.12em;white-space:nowrap;font:400 12px/1 var(--hand);color:var(--vermilion);opacity:0;transform:translateY(4px);transition:opacity .35s .3s,transform .35s .3s var(--ease)}
+.on .mk .ins{opacity:1;transform:none}
+.mk.caret{display:inline-block;width:0;vertical-align:baseline}
+.mk.caret::before{content:"";position:absolute;left:-4px;bottom:-1px;width:8px;height:8px;border-left:2px solid var(--vermilion);border-top:2px solid var(--vermilion);transform:rotate(45deg);opacity:0;transition:opacity .3s}
+.on .mk.caret::before{opacity:1}
+.mk .ins.r{left:auto;right:-10px}
+.on 
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Typography exploration: four treatments, one layout. Fonts are self-hosted from ./fonts (all SIL OFL 1.1; licence texts in ./fonts/licenses).
+   Latin subsets only: Devanagari is NOT rendered here (see 06-typography.html for coverage notes). */
+@font-face{font-family:"Bodoni Moda";font-weight:900;font-style:normal;font-display:swap;src:url(fonts/bodoni-moda-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/newsreader-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/newsreader-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/inter-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Gelasio";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/gelasio-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Gelasio";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/gelasio-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/old-standard-tt-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo Narrow";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/archivo-narrow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Caveat";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/caveat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/source-sans-3-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/literata-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/literata-latin-400-italic.woff2) format("woff2")}
+/* ---- Devanagari companions + IBM Plex Sans (added for the pairing study). Devanagari subsets only; Latin comes from the Latin faces above. */
+@font-face{font-family:"Rozha One";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/rozha-one-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:600;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Hind";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/hind-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hind";font-weight:600;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/hind-devanagari-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Devanagari";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/ibm-plex-sans-devanagari-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Devanagari";font-weight:600;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/ibm-plex-sans-devanagari-devanagari-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-style:normal;font-display:swap; src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-style:normal;font-display:swap; src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-style:italic;font-display:swap; src:url(fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Tiro Devanagari Hindi";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Tiro Devanagari Hindi";font-weight:400;font-style:italic;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/tiro-devanagari-hindi-devanagari-400-italic.woff2) format("woff2")}
+html{font-synthesis:none}
+/* A · Editorial / Literary */
+[data-type=a]{
+  --display:"Bodoni Moda","Bodoni MT Black",Didot,"Playfair Display",Georgia,serif;--w-disp:900;--ls-disp:-.015em;--fs-q:30px;--fs-title:40px;
+  --serif:"Newsreader","Sitka Text","Iowan Old Style",Georgia,serif;--fs-doc:18.5px;--lh-doc:1.7;--fs-st:16.5px;--fs-lens:29px;
+  --sans:"Instrument Sans","Segoe UI",system-ui,sans-serif;--w-ui:600;--fs-ui:11px;--ls-ui:.12em;--tt-ui:uppercase;--fs-btn:11.5px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11px;--fs-read:13.5px;--fs-rule:14.5px;
+  --hand:"Newsreader","Sitka Text",Georgia,serif;--fs-hand:14px;--fst-hand:italic;--w-tag:600;--fs-tag:10px;--ls-tag:.14em;--tt-tag:uppercase}
+/* B · Swiss / Modernist */
+[data-type=b]{
+  --display:"Inter","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--w-disp:600;--ls-disp:-.03em;--fs-q:27px;--fs-title:38px;
+  --serif:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--fs-doc:16.5px;--lh-doc:1.62;--fs-st:15.5px;--fs-lens:26px;
+  --sans:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--w-ui:600;--fs-ui:11px;--ls-ui:.07em;--tt-ui:uppercase;--fs-btn:11.5px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11px;--fs-read:13px;--fs-rule:14px;
+  --hand:"Inter","Segoe UI",system-ui,sans-serif;--fs-hand:13px;--fst-hand:italic;--w-tag:600;--fs-tag:9.5px;--ls-tag:.1em;--tt-tag:uppercase}
+/* C · Investigative / Newspaper */
+[data-type=c]{
+  --display:"Old Standard TT","Bodoni MT",Georgia,"Times New Roman",serif;--w-disp:700;--ls-disp:-.01em;--fs-q:29px;--fs-title:42px;
+  --serif:"Gelasio",Georgia,"Times New Roman",serif;--fs-doc:17.5px;--lh-doc:1.64;--fs-st:16px;--fs-lens:27px;
+  --sans:"Archivo Narrow","Arial Narrow","Franklin Gothic Medium Cond",sans-serif;--w-ui:600;--fs-ui:12.5px;--ls-ui:.08em;--tt-ui:uppercase;--fs-btn:12.5px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11px;--fs-read:13.5px;--fs-rule:15.5px;
+  --hand:"Caveat","Segoe Script","Bradley Hand",cursive;--fs-hand:19px;--fst-hand:normal;--w-tag:600;--fs-tag:11px;--ls-tag:.1em;--tt-tag:uppercase}
+/* D · Humanist / Contemporary */
+[data-type=d]{
+  --display:"Literata","Sitka Heading",Georgia,serif;--w-disp:400;--ls-disp:-.015em;--fs-q:28px;--fs-title:38px;
+  --serif:"Source Sans 3","Segoe UI",system-ui,sans-serif;--fs-doc:18px;--lh-doc:1.66;--fs-st:16.5px;--fs-lens:27px;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;--w-ui:600;--fs-ui:13px;--ls-ui:.02em;--tt-ui:none;--fs-btn:14px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11.5px;--fs-read:13.5px;--fs-rule:15px;
+  --hand:"Literata","Sitka Text",Georgia,serif;--fs-hand:14px;--fst-hand:italic;--w-tag:600;--fs-tag:12px;--ls-tag:.02em;--tt-tag:none}
+
+/* =========================================================================================================
+   PAIRINGS (brand/display + reading + interface + metadata, each with its Devanagari companion).
+   Display is shared: A's Bodoni Moda 900 for Latin, Rozha One for Devanagari. Roles:
+     --display  brand, hero, section intros, document title      --serif/--sans  reading + interface (one family)
+     --mono     metadata, references, ids                         --hand          annotation voice (italic where the script has one)
+   ========================================================================================================= */
+[data-type=p1],[data-type=p2],[data-type=p3]{
+  --display:"Bodoni Moda","Rozha One","Bodoni MT Black",Didot,Georgia,serif;--w-disp:900;--ls-disp:-.015em;--fs-title:40px;
+  --f-q:var(--sans);--w-q:600;--ls-q:-.012em;--fs-q:27px;--lh-q:1.22;
+  --w-ui:600;--fs-ui:11px;--ls-ui:.09em;--tt-ui:uppercase;--fs-btn:11.5px;--w-tag:600;--fs-tag:10px;--ls-tag:.1em;--tt-tag:uppercase;--fs-meta:11px;--fs-read:13.5px;--fs-rule:14.5px;--fst-hand:italic}
+/* P1 · A + B  — Inter reading, Noto Sans Devanagari */
+[data-type=p1]{
+  --serif:"Inter","Noto Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-doc:16.5px;--lh-doc:1.7;--fs-st:15.5px;--fs-lens:26px;
+  --sans:"Inter","Noto Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans Devanagari","Nirmala UI","Cascadia Mono",Consolas,monospace;
+  --hand:"Inter","Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;--fs-hand:13px}
+/* P2 · A + D — Source Sans 3 reading + Hind; Literata with Tiro Devanagari Hindi as the warm accent voice */
+[data-type=p2]{
+  --serif:"Source Sans 3","Hind","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-doc:18px;--lh-doc:1.7;--fs-st:16.5px;--fs-lens:27px;
+  --sans:"Source Sans 3","Hind","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-ui:12px;--ls-ui:.07em;--fs-btn:12.5px;--fs-tag:11px;
+  --mono:"IBM Plex Mono","Hind","Nirmala UI","Cascadia Mono",Consolas,monospace;
+  --accent:"Literata","Tiro Devanagari Hindi","Sitka Text",Georgia,serif;
+  --hand:"Literata","Tiro Devanagari Hindi","Sitka Text",Georgia,serif;--fs-hand:14px}
+/* P3 · A + hybrid — IBM Plex Sans + IBM Plex Sans Devanagari + IBM Plex Mono (one engineered family across scripts and roles) */
+[data-type=p3]{
+  --serif:"IBM Plex Sans","IBM Plex Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-doc:17px;--lh-doc:1.7;--fs-st:16px;--fs-lens:26px;
+  --sans:"IBM Plex Sans","IBM Plex Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans Devanagari","Nirmala UI","Cascadia Mono",Consolas,monospace;
+  --hand:"IBM Plex Sans","IBM Plex Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;--fs-hand:13px}
+
+.bar0{display:flex;align-items:center;gap:var(--s5);padding:14px clamp(16px,4vw,56px);border-bottom:2px solid var(--graphite);flex-wrap:wrap}
+.bar0 nav{display:flex;gap:var(--s4);margin-left:auto;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;flex-wrap:wrap}
+.bar0 nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}.bar0 nav a:hover{border-color:var(--vermilion)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+header.top{padding:clamp(32px,5vw,64px) 0 var(--s6)}
+h1.pg{font:900 clamp(40px,6vw,96px)/.9 "Bodoni Moda","Rozha One",Georgia,serif;letter-spacing:-.035em;margin:0 0 var(--s4);max-width:20ch}
+.lede{font-size:20px;max-width:64ch;margin:0}
+section.sec{padding:var(--s7) 0;border-top:3px double var(--graphite)}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pen);margin:0 0 var(--s3)}
+h2.sh{font:900 clamp(30px,4vw,56px)/.95 "Bodoni Moda","Rozha One",Georgia,serif;letter-spacing:-.03em;margin:0 0 var(--s5);max-width:22ch}
+h3.mini{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:var(--s6) 0 var(--s3);border-bottom:1.5px solid var(--graphite);padding-bottom:6px}
+p.t{max-width:72ch;margin:0 0 var(--s4)}
+.wide{overflow-x:auto}
+table.tb{border-collapse:collapse;width:100%;font:500 12px/1.45 var(--mono)}
+.tb th{font:700 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-align:left;border-bottom:1.5px solid var(--graphite);padding:7px 10px 7px 0;color:var(--graphite-2);white-space:nowrap}
+.tb td{border-bottom:1px solid var(--graphite-4);padding:8px 10px 8px 0;vertical-align:top}
+.tb td.f{font:700 11px var(--sans);letter-spacing:.06em}
+.ok{color:#1f6b3d}.no{color:var(--pen)}.mid{color:#8a5a00}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+@media (max-width:1000px){.tri{grid-template-columns:1fr}}
+.cellp{border:1.5px solid var(--graphite);background:var(--paper);min-width:0}
+.cellp .h{padding:8px 12px;background:var(--graphite);color:var(--ivory);font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.cellp .h span:last-child{font:400 10px var(--mono);letter-spacing:0;text-transform:none;color:#cfcab8}
+.cellp .b{padding:14px 14px;min-width:0}
+.cellp .lb{font:600 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pen);margin:12px 0 4px;display:block}.cellp .lb:first-child{margin-top:0}
+.deva{font-family:var(--serif);font-size:26px;line-height:1.7}
+.sm{font-family:var(--serif);font-size:var(--fs-doc);line-height:var(--lh-doc)}
+.mono{font:400 13px/1.6 var(--mono)}
+.guide{background:linear-gradient(transparent calc(50% - .5px),rgba(226,67,27,.35) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
+.nar{border:1px dashed var(--graphite-3);padding:6px 8px;margin:0 0 8px;font-family:var(--serif);font-size:var(--fs-doc);line-height:var(--lh-doc)}
+.nar.w1{width:210px;max-width:100%}.nar.w2{width:300px;max-width:100%}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp div{border:1px solid var(--graphite-4);padding:8px 10px;font-size:22px;line-height:1.6;min-width:0}
+.cmp small{display:block;font:500 9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pen);margin-bottom:4px}
+.lh14{line-height:1.35}.lh17{line-height:1.7}
+.chk li{margin:4px 0}
+footer.ft{padding:var(--s5) clamp(16px,4vw,56px);font:500 11px/1.6 var(--mono);color:var(--graphite-2);border-top:3px double var(--graphite);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
+</style>
+<script>
+/* THE FINE PRINT — exploration preferences shared by every page (inlined by build.mjs into each file's <head>).
+   Pairing (typography), language sample and desk colour are stored in localStorage and applied before first paint,
+   so the landing page, the workspace and the review pages always agree. URL hash parameters (#type=…&lang=…&theme=…)
+   override for that page load only and are never stored; the comparison frames rely on that.  No network. */
+(function () {
+  var KEY = 'fp.prefs', D = { type: 'p3', theme: 'light', lang: 'en' };
+  function hp(k) { var m = location.hash.match(new RegExp('[#&]' + k + '=([^&]+)')); return m && m[1]; }
+  var P = {}; for (var k in D) P[k] = D[k];
+  try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var k2 in s) if (k2 in D) P[k2] = s[k2]; } catch (e) {}
+  var HT = hp('type'), HTH = hp('theme'), HL = hp('lang');
+  var E = {
+    type: /^(a|b|c|d|p1|p2|p3)$/.test(HT || '') ? HT : P.type,
+    theme: HTH === 'dark' || HTH === 'light' ? HTH : P.theme,
+    lang: HL === 'hi' || HL === 'en' ? HL : P.lang
+  };
+  var chromeOff = hp('chrome') === '0';
+  var http = location.protocol.indexOf('http') === 0;
+  var ROUTES = [['Publication', '/', '01-public.html'], ['Workspace', '/app', '04-workspace-calm.html'], ['Visual system', '/review/system', '03-system.html'], ['Before / after', '/review/before-after', '05-compare.html'], ['Pairings', '/review/pairings', '07-pairings.html'], ['India-first checks', '/review/india', '08-india-typography.html'], ['Review hub', '/review', '00-review.html']];
+
+  function i18n(lang) {
+    var dict = window.FP_I18N || {};
+    [].forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+      var d = dict[el.dataset.i18n];
+      el.innerHTML = lang === 'hi' && d ? d : el.dataset.en;
+      if (lang === 'hi' && d) el.setAttribute('lang', 'hi'); else el.removeAttribute('lang');
+    });
+  }
+  function apply(p, silent) {
+    var r = document.documentElement;
+    if (!r.hasAttribute('data-fixed-type')) r.setAttribute('data-type', p.type);
+    r.setAttribute('data-theme', p.theme);
+    r.setAttribute('lang', p.lang === 'hi' ? 'hi' : 'en');
+    i18n(p.lang);
+    markButtons(p);
+    if (!silent) document.dispatchEvent(new CustomEvent('fp:prefs', { detail: p }));
+  }
+  function save(patch) {
+    for (var k in patch) { P[k] = patch[k]; E[k] = patch[k]; }
+    try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
+    apply(E);
+  }
+  function markButtons(p) {
+    [].forEach.call(document.querySelectorAll('#fp-prefs [data-pref]'), function (b) { b.setAttribute('aria-pressed', String(p[b.dataset.pref] === b.dataset.val)); });
+  }
+  window.FP = { prefs: function () { return E; }, set: save, i18n: function () { i18n(E.lang); } };
+  apply(E, true);
+
+  var css = '#fp-prefs{position:fixed;left:14px;bottom:14px;z-index:9999;font:500 12px/1.4 "IBM Plex Mono",Consolas,monospace;color:#f2f0e8}' +
+    '#fp-prefs .t{width:42px;height:42px;border-radius:50%;border:1.5px solid #f2f0e8;background:#1a2023;color:#f2f0e8;cursor:pointer;font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 0 0 3px rgba(242,240,232,.9)}' +
+    '#fp-prefs .t:hover{background:#a82d10}' +
+    '#fp-prefs .p{position:absolute;left:0;bottom:54px;width:300px;background:#1a2023;border:1px solid #6d777b;padding:14px 14px 12px}' +
+    '#fp-prefs .p[hidden]{display:none}' +
+    '#fp-prefs b{display:block;font:600 10px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9bdb9;margin:12px 0 6px}#fp-prefs b:first-child{margin-top:0}' +
+    '#fp-prefs .row{display:flex;gap:6px;flex-wrap:wrap}' +
+    '#fp-prefs button.o{background:none;border:1px solid #6d777b;color:inherit;font:inherit;padding:6px 8px;cursor:pointer}#fp-prefs button.o[aria-pressed=true]{background:#f2f0e8;color:#1a2023;border-color:#f2f0e8}' +
+    '#fp-prefs .nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}#fp-prefs .nav a{color:#ffb39e;text-decoration:none;border-bottom:1px solid transparent}#fp-prefs .nav a:hover{border-color:#ffb39e}' +
+    '#fp-prefs small{display:block;margin-top:10px;color:#9aa3a7;font-size:10.5px}' +
+    '@media (max-width:1000px){#fp-prefs{left:auto;right:12px;bottom:auto;top:64px}#fp-prefs .p{left:auto;right:0;bottom:auto;top:52px}}' +
+    '@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}';
+  function build() {
+    if (document.getElementById('fp-prefs')) return;
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    i18n(E.lang);
+    if (chromeOff) return;
+    var d = document.createElement('div'); d.id = 'fp-prefs';
+    function opt(pref, val, label, lang) { return '<button class="o" data-pref="' + pref + '" data-val="' + val + '"' + (lang ? ' lang="' + lang + '"' : '') + ' aria-pressed="false">' + label + '</button>'; }
+    d.innerHTML = '<button class="t" aria-expanded="false" aria-controls="fp-p" title="Reading preferences (exploration)">Aa</button><div class="p" id="fp-p" hidden role="group" aria-label="Reading preferences">' +
+      '<b>Typography pairing</b><div class="row">' + opt('type', 'p1', '1 · A+B') + opt('type', 'p2', '2 · A+D') + opt('type', 'p3', '3 · A+hybrid') + '</div>' +
+      '<b>Language sample</b><div class="row">' + opt('lang', 'en', 'English') + opt('lang', 'hi', 'हिन्दी', 'hi') + '</div>' +
+      '<b>Desk behind the page</b><div class="row">' + opt('theme', 'light', 'Light') + opt('theme', 'dark', 'Dark') + '</div>' +
+      '<b>Go to</b><div class="nav">' + ROUTES.map(function (r) { return '<a href="' + (http ? r[1] : r[2]) + '">' + r[0] + '</a>'; }).join('') + '</div>' +
+      '<small>Exploration control, not part of the product design. Saved in this browser only.</small></div>';
+    document.body.appendChild(d);
+    var t = d.querySelector('.t'), p = d.querySelector('.p');
+    t.addEventListener('click', function () { var o = p.hidden; p.hidden = !o; t.setAttribute('aria-expanded', String(o)); });
+    d.addEventListener('click', function (e) { var b = e.target.closest('[data-pref]'); if (b) { var patch = {}; patch[b.dataset.pref] = b.dataset.val; save(patch); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) { p.hidden = true; t.setAttribute('aria-expanded', 'false'); t.focus(); } });
+    markButtons(E);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  addEventListener('storage', function (e) { if (e.key === KEY && e.newValue) { try { var n = JSON.parse(e.newValue); for (var k in D) if (n[k]) { P[k] = n[k]; E[k] = n[k]; } apply(E); } catch (x) {} } });
+})();
+
+</script>
+</head>
+<body>
+<div class="bar0"><a class="mark" href="01-public.html" aria-label="The Fine Print">The Fine<span> Print</span><i aria-hidden="true"></i></a>
+  <nav aria-label="Sections"><a href="#coverage">Coverage</a><a href="#render">Rendered tests</a><a href="#fallback">Fallback</a><a href="#licence">Licensing</a><a href="#todo">Still open</a><a href="07-pairings.html">Pairings</a></nav>
+  <span class="demo-flag">Design exploration · synthetic</span></div>
+<div class="wrap">
+<header class="top"><p class="eyebrow">Refined direction · 08 · India-first</p>
+  <h1 class="pg">Devanagari, verified, not assumed.</h1>
+  <p class="lede">Every pairing now has a Devanagari companion. The coverage below is read from the font files themselves, by a small tool in <code>tools/</code>. The rendered tests show conjuncts, matras, numerals, punctuation, mixed Hindi–English lines, wrapping, line height and fallback behaviour in each pairing’s real stack.</p></header>
+
+<section class="sec" id="coverage">
+  <p class="eyebrow">§ 1 · What the files actually contain</p>
+  <h2 class="sh">Coverage, from the files.</h2>
+  <div class="wide"><table class="tb" id="covtab"><thead><tr><th>Companion file</th><th>Role</th><th>Block missing</th><th>Consonants</th><th>Vowels</th><th>Matras</th><th>Nukta</th><th>Digits ०–९</th><th>। ॥</th><th>₹</th><th>ZWJ/ZWNJ</th><th>Shaping features</th></tr></thead><tbody></tbody></table></div>
+  <p class="t" style="margin-top:var(--s4)"><b>How to read this.</b> “Block missing” counts the code points in U+0900–097F with no glyph. Hindi and Marathi everyday writing needs the consonants, vowels, matras, nukta, digits, danda and ₹. All five companions have every Hindi-critical character, including the English-loanword signs ऑ ॉ ॅ (used in डॉक्टर, ऑपरेशन). What is missing in Hind, Plex Sans Devanagari and Rozha One is Vedic accent marks, Kashmiri and Dravidian transcription letters and extended letters, none needed for Hindi. Noto Sans Devanagari and Tiro Devanagari Hindi cover the whole block. Percentages below 100% for Hind and Rozha One are exactly those extended letters (ऩ ऴ ऄ ऎ ऒ ॆ ॊ and य़), not Hindi letters.</p>
+  <h3 class="mini">Findings that change the design</h3>
+  <table class="tb"><tbody>
+    <tr><td class="f no">₹ is not in any Latin face.</td><td>None of the eleven Latin files (Inter, Plex Sans, Source Sans 3, Bodoni Moda and others) contains U+20B9. In every pairing the rupee sign is drawn by the Devanagari companion. Weight and optical size must be checked beside Latin digits (see tests). This is why <code>unicode-range</code> on the companions includes U+20B9.</td></tr>
+    <tr><td class="f no">Devanagari files have no Latin punctuation.</td><td>The curly quotes, en/em dashes, ellipsis and middle dot come from the Latin face. Stack order matters: Latin first, Devanagari second.</td></tr>
+    <tr><td class="f mid">No Devanagari italic except Tiro.</td><td>Under <code>font-synthesis: none</code>, Hindi in an “italic” style renders upright, which is correct typography. “Our reading” must therefore never depend on italic alone: it also has the vermilion tick rule, the label and the confidence marks. Only Tiro Devanagari Hindi (pairing 2’s accent) has a true italic.</td></tr>
+    <tr><td class="f no">✓ is in no font here.</td><td>The verified-quote tick (U+2713) falls back to the system symbol font. Replace it with an inline SVG tick before implementation.</td></tr>
+    <tr><td class="f ok">Shaping features are present.</td><td>Every companion carries the Devanagari GSUB features for conjuncts, reph and half forms (akhn, rphf, half, pres, abvs, blws, psts). Hind and Rozha One also carry haln. Presence is verified; glyph quality is judged visually below.</td></tr>
+  </tbody></table>
+</section>
+
+<section class="sec" id="render">
+  <p class="eyebrow">§ 2 · Rendered in each pairing’s real stack</p>
+  <h2 class="sh">Conjuncts, numerals, mixed lines.</h2>
+  <div class="tri" id="tri"></div>
+</section>
+
+<section class="sec" id="fallback">
+  <p class="eyebrow">§ 3 · Fallback behaviour</p>
+  <h2 class="sh">What happens when the companion isn’t there.</h2>
+  <p class="t">Left: the pairing’s stack. Right: the same string with the Devanagari companion removed, so the browser falls back to whatever the system provides (on this Windows machine, Nirmala UI). The second line shows ₹ and ✓ with and without help.</p>
+  <div class="tri" id="fb"></div>
+</section>
+
+<section class="sec" id="licence">
+  <p class="eyebrow">§ 4 · Licensing and distribution</p>
+  <h2 class="sh">Verified, with the caveats stated.</h2>
+  <div class="wide"><table class="tb"><thead><tr><th>Family</th><th>Role</th><th>Licence</th><th>Copyright holder</th><th>Reserved font name</th><th>Verified from</th></tr></thead><tbody>
+    <tr><td class="f">Bodoni Moda</td><td>Display (Latin)</td><td>SIL OFL 1.1</td><td>The Bodoni Moda Project Authors</td><td>none stated in the header</td><td>Fontsource metadata + upstream repository licence file</td></tr>
+    <tr><td class="f">Rozha One</td><td>Display (Devanagari)</td><td>SIL OFL 1.1</td><td>Indian Type Foundry</td><td>none stated in the header</td><td>Fontsource metadata + google/fonts <code>ofl/rozhaone/OFL.txt</code></td></tr>
+    <tr><td class="f">Inter</td><td>Reading (pairing 1)</td><td>SIL OFL 1.1</td><td>The Inter Project Authors</td><td>none stated in the header</td><td>Fontsource + upstream licence file</td></tr>
+    <tr><td class="f">Noto Sans Devanagari</td><td>Devanagari (pairing 1)</td><td>SIL OFL 1.1</td><td>The Noto Project Authors</td><td>none stated in the header</td><td>Fontsource + google/fonts <code>ofl/notosansdevanagari</code></td></tr>
+    <tr><td class="f">Source Sans 3</td><td>Reading (pairing 2)</td><td>SIL OFL 1.1</td><td>Adobe</td><td class="mid"><b>“Source”</b></td><td>Fontsource + upstream licence file</td></tr>
+    <tr><td class="f">Hind</td><td>Devanagari (pairing 2)</td><td>SIL OFL 1.1</td><td>Indian Type Foundry</td><td>none stated in the header</td><td>Fontsource + google/fonts <code>ofl/hind</code></td></tr>
+    <tr><td class="f">Literata</td><td>Accent (pairing 2)</td><td>SIL OFL 1.1</td><td>The Literata Project Authors</td><td>none stated in the header</td><td>Fontsource + upstream licence file</td></tr>
+    <tr><td class="f">Tiro Devanagari Hindi</td><td>Accent Devanagari, with italic (pairing 2)</td><td>SIL OFL 1.1</td><td>The Indigo Project Authors (Tiro Typeworks)</td><td>none stated in the header</td><td>Fontsource + google/fonts <code>ofl/tirodevanagarihindi</code></td></tr>
+    <tr><td class="f">IBM Plex Sans, Plex Sans Devanagari, Plex Mono</td><td>Reading, Devanagari and metadata (pairing 3; mono in all)</td><td>SIL OFL 1.1</td><td>IBM Corp.</td><td class="mid"><b>“Plex”</b></td><td>Fontsource + upstream licence file / google/fonts</td></tr>
+  </tbody></table></div>
+  <p class="t" style="margin-top:var(--s4)"><b>What this establishes.</b> Two independent sources (Fontsource’s metadata and the upstream or Google Fonts licence file) agree each file is under SIL OFL 1.1; the licence texts are saved in <code>fonts/licenses/</code> and travel with the fonts. The OFL permits use, embedding on the web and redistribution, requires the copyright notice and licence text to accompany the fonts, and forbids selling the fonts by themselves.</p>
+  <p class="t"><b>What it does not.</b> Source Sans 3 and the IBM Plex fonts reserve a font name. A <i>modified</i> version, which can include subsetting or format conversion, may not use that reserved name unless the authors allow it. The files here are the subsets that Fontsource publishes. For production, either ship the official release files unmodified, or confirm each family’s position on subsetting. This is a licence-awareness note, not legal advice, and the review has not been done.</p>
+</section>
+
+<section class="sec" id="todo">
+  <p class="eyebrow">§ 5 · Still open</p>
+  <h2 class="sh">What this does not settle.</h2>
+  <ul class="chk t"><li><b>Native review.</b> The Hindi here is a design sample written for this exploration. A Hindi editor should review wording, register and the proposed Devanagari logo lockup “द फ़ाइन प्रिंट”.</li>
+    <li><b>Optical matching.</b> Latin and Devanagari were set at the same font size. A Hindi reader should judge whether either script needs a size adjustment; the stacks make that a single-variable change per companion.</li>
+    <li><b>Numerals policy.</b> Everyday Hindi uses Western digits (36, 2022, ₹5,00,000); Devanagari digits (३६) render correctly in every companion. Decide a default and whether users can choose.</li>
+    <li><b>Other scripts.</b> Marathi and Nepali share Devanagari. Tamil, Telugu, Bengali, Gujarati and others need their own companions and a separate verification pass.</li>
+    <li><b>Replace ✓</b> with an SVG tick; <b>confirm ₹</b> against Latin digits; <b>test</b> with Hindi readers on real devices.</li></ul>
+</section>
+</div>
+<footer class="ft"><span>THE FINE PRINT · refined direction · 08 India-first typography</span><span>Fonts: SIL OFL 1.1 (see fonts/licenses) · Coverage from tools/font-check.mjs · <a href="07-pairings.html">pairings</a></span></footer>
+
+<script>
+(function(){
+  const COVERAGE=[
+ {
+  "file": "archivo-narrow-latin-600-normal.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "bodoni-moda-latin-900-normal.woff2",
+  "glyphsMapped": 224,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "caveat-latin-400-normal.woff2",
+  "glyphsMapped": 226,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "gelasio-latin-400-italic.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "gelasio-latin-400-normal.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "hind-devanagari-400-normal.woff2",
+  "glyphsMapped": 106,
+  "devanagariCodepoints": 94,
+  "gsubScripts": [
+   "DFLT",
+   "dev2",
+   "deva"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts",
+   "haln"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 95,
+   "Devanagari vowels (U+0904–0914)": 82,
+   "Matras and signs (U+093E–094D)": 88,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 88,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "hind-devanagari-600-normal.woff2",
+  "glyphsMapped": 106,
+  "devanagariCodepoints": 94,
+  "gsubScripts": [
+   "DFLT",
+   "dev2",
+   "deva"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts",
+   "haln"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 95,
+   "Devanagari vowels (U+0904–0914)": 82,
+   "Matras and signs (U+093E–094D)": 88,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 88,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "ibm-plex-mono-latin-400-normal.woff2",
+  "glyphsMapped": 229,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "ibm-plex-sans-devanagari-devanagari-400-normal.woff2",
+  "glyphsMapped": 113,
+  "devanagariCodepoints": 102,
+  "gsubScripts": [
+   "DFLT",
+   "dev2",
+   "deva",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist",
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "ibm-plex-sans-devanagari-devanagari-600-normal.woff2",
+  "glyphsMapped": 113,
+  "devanagariCodepoints": 102,
+  "gsubScripts": [
+   "DFLT",
+   "dev2",
+   "deva",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist",
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "ibm-plex-sans-latin-400-italic.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "ibm-plex-sans-latin-400-normal.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "ibm-plex-sans-latin-600-normal.woff2",
+  "glyphsMapped": 232,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "instrument-sans-latin-400-normal.woff2",
+  "glyphsMapped": 208,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "instrument-sans-latin-600-normal.woff2",
+  "glyphsMapped": 208,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "inter-latin-400-italic.woff2",
+  "glyphsMapped": 230,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "inter-latin-400-normal.woff2",
+  "glyphsMapped": 230,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "inter-latin-600-normal.woff2",
+  "glyphsMapped": 230,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "literata-latin-400-italic.woff2",
+  "glyphsMapped": 230,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "literata-latin-400-normal.woff2",
+  "glyphsMapped": 230,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "newsreader-latin-400-italic.woff2",
+  "glyphsMapped": 224,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "newsreader-latin-400-normal.woff2",
+  "glyphsMapped": 224,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "noto-sans-devanagari-devanagari-400-normal.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 128,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "dev2",
+   "deva",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "noto-sans-devanagari-devanagari-600-normal.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 128,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "dev2",
+   "deva",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist",
+   "mark"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "old-standard-tt-latin-700-normal.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "rozha-one-devanagari-400-normal.woff2",
+  "glyphsMapped": 114,
+  "devanagariCodepoints": 104,
+  "gsubScripts": [
+   "DFLT",
+   "deva"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts",
+   "haln"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 94,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "source-sans-3-latin-400-italic.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "source-sans-3-latin-400-normal.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "source-sans-3-latin-600-normal.woff2",
+  "glyphsMapped": 231,
+  "devanagariCodepoints": 0,
+  "gsubScripts": [
+   "DFLT",
+   "cyrl",
+   "grek",
+   "latn"
+  ],
+  "devaShapingFeatures": [],
+  "gposFeatures": [
+   "kern",
+   "mark",
+   "mkmk"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 0,
+   "Devanagari vowels (U+0904–0914)": 0,
+   "Matras and signs (U+093E–094D)": 0,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 0,
+   "Danda and double danda (। ॥)": 0,
+   "Devanagari digits (० – ९)": 0,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 0,
+   "Rupee sign (₹)": 0,
+   "ZWJ / ZWNJ (conjunct control)": 0,
+   "Dotted circle (combining-mark base)": 0,
+   "ASCII digits 0–9": 100,
+   "Latin letters A–Z a–z": 100,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 100,
+   "Section sign and check (§ ✓)": 50
+  }
+ },
+ {
+  "file": "tiro-devanagari-hindi-devanagari-400-italic.woff2",
+  "glyphsMapped": 153,
+  "devanagariCodepoints": 128,
+  "gsubScripts": [
+   "dev2",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ },
+ {
+  "file": "tiro-devanagari-hindi-devanagari-400-normal.woff2",
+  "glyphsMapped": 153,
+  "devanagariCodepoints": 128,
+  "gsubScripts": [
+   "dev2",
+   "latn"
+  ],
+  "devaShapingFeatures": [
+   "akhn",
+   "rphf",
+   "half",
+   "pres",
+   "abvs",
+   "blws",
+   "psts"
+  ],
+  "gposFeatures": [
+   "abvm",
+   "blwm",
+   "dist",
+   "kern"
+  ],
+  "coverage": {
+   "Devanagari consonants (U+0915–0939)": 100,
+   "Devanagari vowels (U+0904–0914)": 100,
+   "Matras and signs (U+093E–094D)": 100,
+   "Anusvara, chandrabindu, visarga, nukta, virama": 100,
+   "Danda and double danda (। ॥)": 100,
+   "Devanagari digits (० – ९)": 100,
+   "Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)": 100,
+   "Rupee sign (₹)": 100,
+   "ZWJ / ZWNJ (conjunct control)": 100,
+   "Dotted circle (combining-mark base)": 100,
+   "ASCII digits 0–9": 0,
+   "Latin letters A–Z a–z": 0,
+   "Typographic punctuation (“ ” ‘ ’ – — … ·)": 0,
+   "Section sign and check (§ ✓)": 0
+  }
+ }
+];
+  var ROLE={'rozha-one':['Display','all'],'noto-sans-devanagari':['Reading','p1'],'hind':['Reading','p2'],'tiro-devanagari-hindi':['Accent (+italic)','p2'],'ibm-plex-sans-devanagari':['Reading','p3']};
+  var tb=document.querySelector('#covtab tbody');
+  function pct(v){return '<span class="'+(v===100?'ok':v>=80?'mid':'no')+'">'+v+'%</span>'}
+  COVERAGE.filter(function(r){return r.devanagariCodepoints&&/400-normal|400-italic/.test(r.file)}).forEach(function(r){
+    var name=r.file.replace(/-devanagari-(400|600)-(normal|italic)\.woff2$/,'').replace(/-devanagari-devanagari.*$/,'').replace(/\.woff2$/,'');
+    var key=Object.keys(ROLE).filter(function(k){return r.file.indexOf(k)===0}).sort(function(a,b){return b.length-a.length})[0];
+    var c=r.coverage,miss=128-r.devanagariCodepoints,it=/italic/.test(r.file)?' italic':'';
+    var tr=document.createElement('tr');tr.innerHTML='<td class="f">'+key+it+'</td><td>'+ROLE[key][0]+' · '+ROLE[key][1]+'</td><td class="'+(miss===0?'ok':'mid')+'">'+miss+' of 128</td><td>'+pct(c['Devanagari consonants (U+0915–0939)'])+'</td><td>'+pct(c['Devanagari vowels (U+0904–0914)'])+'</td><td>'+pct(c['Matras and signs (U+093E–094D)'])+'</td><td>'+pct(c['Nukta consonants (क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़)'])+'</td><td>'+pct(c['Devanagari digits (० – ९)'])+'</td><td>'+pct(c['Danda and double danda (। ॥)'])+'</td><td>'+pct(c['Rupee sign (₹)'])+'</td><td>'+pct(c['ZWJ / ZWNJ (conjunct control)'])+'</td><td>'+r.devaShapingFeatures.join(' ')+'</td>';tb.appendChild(tr)});
+
+  var NAMES={p1:['Pairing 1 · Inter + Noto Sans Devanagari','sans, Latin + Devanagari'],p2:['Pairing 2 · Source Sans 3 + Hind (+ Tiro italic)','humanist + accent'],p3:['Pairing 3 · IBM Plex Sans + Plex Sans Devanagari','one family across scripts']};
+  function cell(id){return '<div class="cellp" data-type="'+id+'"><div class="h"><span>'+NAMES[id][0]+'</span><span>'+NAMES[id][1]+'</span></div><div class="b">'+
+    '<span class="lb">Conjuncts and reph</span><div class="deva" lang="hi">क्ष त्र ज्ञ श्र द्ध द्य ह्म स्थ क्त कर्म धर्म</div>'+
+    '<span class="lb">Matras (all vowel signs on क)</span><div class="deva" lang="hi">कि की कु कू के कै को कौ कं कः कॉ कृ</div>'+
+    '<span class="lb">Loanword signs</span><div class="deva" lang="hi">डॉक्टर ऑपरेशन ऑनलाइन फ़ॉर्म</div>'+
+    '<span class="lb">Digits: Latin | Devanagari | rupee</span><div class="deva" lang="hi">36 · 2022 | ३६ · २०२२ | ₹5,00,000 · ₹५,००,०००</div>'+
+    '<span class="lb">Punctuation</span><div class="deva" lang="hi">“यह” — सही है। क्या? हाँ, ‘ठीक’ है… (§4.2)</div>'+
+    '<span class="lb">Mixed Hindi–English, at reading size</span><p class="sm" lang="hi" style="margin:0">पॉलिसी शुरू: 14 मार्च 2024 · Sum Insured ₹5,00,000 · प्रतीक्षा अवधि 36 महीने (Waiting Period, §4.2)। हम नहीं बता सकते कि आपका Pre-existing Disease का दावा देय है या नहीं।</p>'+
+    '<span class="lb">Same word, two scripts, same size</span><div class="deva guide" lang="hi" style="font-size:34px">Policy पॉलिसी Claim दावा Bill बिल</div>'+
+    '<span class="lb">Weights 400 / 600</span><div class="deva" lang="hi" style="font-size:22px">समझें · <span style="font-weight:600">समझें</span> · Understand · <span style="font-weight:600">Understand</span></div>'+
+    '<span class="lb">Italic requested (no synthesis)</span><div class="deva" lang="hi" style="font-size:22px;font-style:italic;font-family:var(--accent,var(--serif))">our reading · हमारी व्याख्या</div>'+
+    '<span class="lb">Wrapping at 210px and 300px</span><div class="nar w1" lang="hi">आपका घुटना “पहले से मौजूद बीमारी” (Pre-existing Disease) माना जाएगा या नहीं, यह 2022 के रिकॉर्ड पर निर्भर है।</div><div class="nar w2" lang="hi">आपका घुटना “पहले से मौजूद बीमारी” (Pre-existing Disease) माना जाएगा या नहीं, यह 2022 के रिकॉर्ड पर निर्भर है।</div>'+
+    '<span class="lb">Line height: 1.35 vs 1.7 (tall matras)</span><div class="cmp"><div class="lh14" lang="hi" style="font-family:var(--serif)"><small>1.35</small>ऊँचाई ट्रैक्टर श्रृंखला कैँची<br>ऊँचाई ट्रैक्टर श्रृंखला कैँची</div><div class="lh17" lang="hi" style="font-family:var(--serif)"><small>1.7</small>ऊँचाई ट्रैक्टर श्रृंखला कैँची<br>ऊँचाई ट्रैक्टर श्रृंखला कैँची</div></div>'+
+    '<span class="lb">Metadata (mono + Hindi fallback)</span><div class="mono" lang="hi">§4.2 · p.14 · EV-0042 · 2022 का रिकॉर्ड · ₹5,00,000</div></div></div>'}
+  document.getElementById('tri').innerHTML=['p1','p2','p3'].map(cell).join('');
+
+  /* fallback: pairing stack vs the Latin face alone */
+  var ALONE={p1:'"Inter"',p2:'"Source Sans 3"',p3:'"IBM Plex Sans"'};
+  function fb(id){return '<div class="cellp" data-type="'+id+'"><div class="h"><span>'+NAMES[id][0].split(' · ')[0]+'</span><span>with companion | without</span></div><div class="b"><div class="cmp">'+
+    '<div lang="hi" style="font-family:var(--serif)"><small>with companion</small>पॉलिसी · ऑपरेशन<br>₹5,00,000 ✓ क्ष त्र</div><div lang="hi" style="font-family:'+ALONE[id]+',sans-serif"><small>Latin face alone → system</small>पॉलिसी · ऑपरेशन<br>₹5,00,000 ✓ क्ष त्र</div></div>'+
+    '<span class="lb">Reading</span><div class="cmp"><div class="sm" lang="hi">आपका घुटना “पहले से मौजूद बीमारी” माना जाएगा या नहीं।</div><div class="sm" lang="hi" style="font-family:'+ALONE[id]+',sans-serif">आपका घुटना “पहले से मौजूद बीमारी” माना जाएगा या नहीं।</div></div></div></div>'}
+  document.getElementById('fb').innerHTML=['p1','p2','p3'].map(fb).join('');
+})();
+</script>
+</body>
+</html>

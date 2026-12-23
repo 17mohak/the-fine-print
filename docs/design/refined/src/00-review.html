@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE FINE PRINT — Prototype review hub (design exploration, synthetic)</title>
+<!-- DESIGN EXPLORATION — not the product. One connected local site: the publication, the workspace and the review notes. -->
+<style>
+/*@shared*/
+/*@type*/
+.bar0{display:flex;align-items:center;gap:var(--s5);padding:14px clamp(16px,4vw,56px);border-bottom:2px solid var(--graphite);flex-wrap:wrap}
+.bar0 nav{display:flex;gap:var(--s4);margin-left:auto;font:var(--w-ui,600) 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;flex-wrap:wrap}
+.bar0 nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}.bar0 nav a:hover{border-color:var(--vermilion)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+header.top{padding:clamp(32px,5vw,72px) 0 var(--s6)}
+h1.pg{font:900 clamp(42px,6.4vw,104px)/.9 var(--display);letter-spacing:-.035em;margin:0 0 var(--s4);max-width:16ch}
+.lede{font-size:20px;max-width:62ch;margin:0}
+section.sec{padding:var(--s7) 0;border-top:3px double var(--graphite)}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pen);margin:0 0 var(--s3)}
+h2.sh{font:900 clamp(30px,4vw,56px)/.95 var(--display);letter-spacing:-.03em;margin:0 0 var(--s5);max-width:22ch}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
+@media (max-width:900px){.paths{grid-template-columns:1fr}}
+.path{border:1.5px solid var(--graphite);background:var(--paper);padding:20px 22px 18px;display:flex;flex-direction:column;gap:10px}
+.path .n{font:500 11px var(--mono);color:var(--pen);letter-spacing:.1em}
+.path h3{margin:0;font:var(--w-q,600) 24px/1.2 var(--f-q,var(--sans));letter-spacing:-.01em}
+.path p{margin:0;font-size:16px;color:var(--graphite-2)}
+.path ol{margin:4px 0 0;padding-left:20px;font-size:15.5px}.path li{margin:3px 0}
+.go{display:inline-flex;gap:10px;align-items:center;margin-top:auto;align-self:flex-start;font:var(--w-ui,600) 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ivory);background:var(--graphite);padding:12px 14px}
+.go:hover{background:var(--pen)}
+.links a{color:var(--pen)}
+table.tb{border-collapse:collapse;width:100%;font:500 12.5px/1.5 var(--mono)}
+.tb th{font:var(--w-ui,600) 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-align:left;border-bottom:1.5px solid var(--graphite);padding:7px 12px 7px 0;color:var(--graphite-2)}
+.tb td{border-bottom:1px solid var(--graphite-4);padding:9px 12px 9px 0;vertical-align:top}
+.tb td:first-child{white-space:nowrap}
+.wide{overflow-x:auto}
+pre{background:var(--graphite);color:var(--ivory);padding:16px 18px;font:500 13px/1.6 var(--mono);overflow:auto;max-width:640px}
+code{font:500 12.5px var(--mono);background:var(--ivory-2);padding:1px 5px}
+.lim{border:1.5px dashed var(--graphite-2);padding:18px 20px;max-width:900px}
+.lim li{margin:5px 0}
+footer.ft{padding:var(--s5) clamp(16px,4vw,56px);font:500 11px/1.6 var(--mono);color:var(--graphite-2);border-top:3px double var(--graphite);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
+</style>
+<script>
+/*@prefs*/
+</script>
+</head>
+<body>
+<div class="bar0"><a class="mark" href="01-public.html" aria-label="The Fine Print">The Fine<span> Print</span><i aria-hidden="true"></i></a>
+  <nav aria-label="Sections"><a href="01-public.html">Publication</a><a href="04-workspace-calm.html">Workspace</a><a href="#walk">Walk it</a><a href="#decide">Decide</a><a href="#how">How it fits</a></nav>
+  <span class="demo-flag">Design exploration · synthetic · local only</span></div>
+<div class="wrap">
+<header class="top"><p class="eyebrow">Prototype review hub</p>
+  <h1 class="pg">One connected prototype, not a folder of pages.</h1>
+  <p class="lede">The publication, the workspace and the review notes now behave as one local site: shared preferences (typography pairing, language sample, desk colour), clean routes, and deep links to every interaction. Nothing here is the product, and no real data, backend or network is involved.</p></header>
+
+<section class="sec" id="walk">
+  <p class="eyebrow">§ 1 · Walk it</p>
+  <h2 class="sh">Four journeys.</h2>
+  <div class="paths">
+    <div class="path"><span class="n">JOURNEY 1 · FRONT DOOR → WORKSPACE</span><h3>From the publication into a case</h3>
+      <p>The public hero teaches the marks; the workspace uses the same marks as its interface.</p>
+      <ol><li>Move the loupe down the galley; marks draw on, one by one.</li><li>Press <i>Open a synthetic case file</i>.</li><li>The hero passage shrinks into its place on the page.</li></ol>
+      <a class="go" href="01-public.html">Start at the publication →</a></div>
+    <div class="path"><span class="n">JOURNEY 2 · READ → INVESTIGATE → PREPARE</span><h3>One document, one question at a time</h3>
+      <p>Open a document, select a passage, read, investigate, then prepare.</p>
+      <ol><li><a href="04-workspace-calm.html">Library → open the agreement</a></li><li><a href="04-workspace-calm.html#open=1&q=1&d=investigate&hops=1">Follow the thread</a> (related clauses, one at a time)</li><li><a href="04-workspace-calm.html#open=1&lens=plain">Read closely</a> (original · extracted · our reading)</li><li><a href="04-workspace-calm.html#open=1&q=4&d=investigate">Trace the evidence</a> · <a href="04-workspace-calm.html#open=1&q=5&d=investigate">inspect a gap</a></li><li><a href="04-workspace-calm.html#open=1&q=6&d=investigate&prep=1">Prepare the evidence summary</a></li></ol>
+      <a class="go" href="04-workspace-calm.html#open=1">Open the workspace →</a></div>
+    <div class="path"><span class="n">JOURNEY 3 · INDIA-FIRST</span><h3>Hindi and English together</h3>
+      <p>Hindi sample on the hero, navigation, labels and Question 1 of each scenario. The rest stays English on purpose, to show mixed-script behaviour.</p>
+      <ol><li><a href="01-public.html#lang=hi">Publication in Hindi</a></li><li><a href="04-workspace-calm.html#open=1&lang=hi">Workspace in Hindi</a></li><li><a href="08-india-typography.html">Coverage, conjuncts, numerals, fallback</a></li></ol>
+      <a class="go" href="04-workspace-calm.html#open=1&lang=hi">Open in Hindi →</a></div>
+    <div class="path"><span class="n">JOURNEY 4 · MAKE IT YOURS</span><h3>Pairing, language and desk, everywhere</h3>
+      <p>The “Aa” control at the bottom-left of every page changes the typography pairing, language sample and desk colour for the whole site. It is saved in this browser only.</p>
+      <ol><li><a href="04-workspace-calm.html#open=1&type=p1">Pairing 1 · A + B</a></li><li><a href="04-workspace-calm.html#open=1&type=p2">Pairing 2 · A + D</a></li><li><a href="04-workspace-calm.html#open=1&type=p3">Pairing 3 · A + hybrid</a></li><li><a href="04-workspace-calm.html#open=1&theme=dark">Dark desk</a></li></ol>
+      <a class="go" href="07-pairings.html">Compare the pairings →</a></div>
+  </div>
+</section>
+
+<section class="sec" id="decide">
+  <p class="eyebrow">§ 2 · Decide</p>
+  <h2 class="sh">The review notes.</h2>
+  <div class="wide"><table class="tb links"><thead><tr><th>Page</th><th>Answers</th></tr></thead><tbody>
+    <tr><td><a href="07-pairings.html">Roles and pairings</a></td><td>Which typographic system: display, reading, interface, metadata, with Devanagari. Three pairings rendered; rhythm; recommendation.</td></tr>
+    <tr><td><a href="08-india-typography.html">India-first checks</a></td><td>What the font files actually cover, how conjuncts, numerals and mixed lines render, fallback behaviour, licensing.</td></tr>
+    <tr><td><a href="05-compare.html">Before / after</a></td><td>What the simplification changed, with live frames and a light-versus-dark desk comparison.</td></tr>
+    <tr><td><a href="03-system.html">Visual system</a></td><td>Provenance language, colour, grid, relationships, motion, responsive behaviour, lifecycle.</td></tr>
+    <tr><td><a href="06-typography.html">Earlier typography study</a></td><td>The four single-treatment comparisons (A–D) that led to the pairing study.</td></tr>
+    <tr><td><a href="02-workspace.html">Previous workspace</a></td><td>The denser version, kept only for comparison.</td></tr>
+  </tbody></table></div>
+  <p class="eyebrow" style="margin-top:var(--s6)">Decisions so far</p>
+  <ul style="max-width:80ch"><li><b>Typography: pairing 3, chosen by the owner in session (2026-11-21).</b> Bodoni Moda (with Rozha One for Devanagari) for brand moments; the IBM Plex family for reading, interface, Hindi and metadata. It is the default everywhere. Source Sans 3 + Hind stays as the documented warm alternative. This is a stated preference, not a DECISION_LOG entry.</li><li><b>Desk:</b> light by default, dark as an option.</li><li><b>Open before implementation:</b> a native Hindi review, the ₹ glyph (drawn by the Devanagari companion), replacing ✓ with an SVG, font-licence review (Plex and Source reserve names), a reading test.</li></ul>
+</section>
+
+<section class="sec" id="how">
+  <p class="eyebrow">§ 3 · How it fits together</p>
+  <h2 class="sh">Routes, preferences, build.</h2>
+  <div class="wide"><table class="tb"><thead><tr><th>Route</th><th>File</th><th>Role</th></tr></thead><tbody>
+    <tr><td>/</td><td>01-public.html</td><td>The publication: hero, method, inks, standards</td></tr>
+    <tr><td>/app</td><td>04-workspace-calm.html</td><td>The workspace: library, document, explainer, read closely, prepare</td></tr>
+    <tr><td>/app/previous</td><td>02-workspace.html</td><td>Previous workspace, for comparison</td></tr>
+    <tr><td>/review</td><td>00-review.html</td><td>This hub</td></tr>
+    <tr><td>/review/system · before-after · typography · pairings · india</td><td>03 · 05 · 06 · 07 · 08</td><td>Review notes</td></tr>
+  </tbody></table></div>
+  <ul style="max-width:80ch;margin-top:var(--s4)"><li><b>Shared preferences:</b> pairing, language sample and desk colour live in <code>localStorage</code> and apply before first paint on every page. URL parameters (<code>#type=p1&amp;lang=hi&amp;theme=dark</code>) override for one load and are never stored; the comparison frames use that.</li>
+    <li><b>Server:</b> <code>serve.mjs</code> has no dependencies, binds to 127.0.0.1, serves only this folder, and rewrites file names to clean routes. The files still open straight from disk.</li>
+    <li><b>Build:</b> pages are assembled from <code>src/</code> by <code>build.mjs</code> so tokens, type presets and the preferences layer exist once.</li></ul>
+  <h3 class="eyebrow" style="margin-top:var(--s5)">Run it</h3>
+  <pre>cd docs/design/refined
+node build.mjs     # only after editing src/
+node serve.mjs     # http://localhost:5173</pre>
+</section>
+
+<section class="sec">
+  <p class="eyebrow">§ 4 · Honest limits</p>
+  <div class="lim"><ul><li>Static demonstration on made-up documents. Nothing is analysed, uploaded, stored or sent. There is no backend and no production code.</li>
+    <li>Not the application: it lives under <code>docs/design/</code>, outside the Gradle build, and is not integrated. Integration needs the D-32 decision to be recorded.</li>
+    <li>Two scenarios are scripted by hand; the Hindi is a design sample; accessibility has not been audited; no readers have tested any of it.</li></ul></div>
+</section>
+</div>
+<footer class="ft"><span>THE FINE PRINT · prototype review hub</span><span>Synthetic content only · <a href="01-public.html">publication</a> · <a href="04-workspace-calm.html">workspace</a></span></footer>
+</body>
+</html>

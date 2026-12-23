@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE FINE PRINT — Refined direction · 06 Four typographic treatments (design exploration, synthetic)</title>
+<!-- STAGE 2c DESIGN EXPLORATION. Four live copies of the same workspace page; only the type system differs.
+     Fonts are served from ./fonts (SIL OFL 1.1; licence texts in ./fonts/licenses). Latin subsets only. -->
+<style>
+/*@shared*/
+/*@type*/
+.bar{display:flex;align-items:center;gap:var(--s5);padding:14px clamp(16px,4vw,56px);border-bottom:2px solid var(--graphite);flex-wrap:wrap}
+.bar nav{display:flex;gap:var(--s4);margin-left:auto;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;flex-wrap:wrap}
+.bar nav a{color:inherit;text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}.bar nav a:hover{border-color:var(--vermilion)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+header.top{padding:clamp(32px,5vw,64px) 0 var(--s6)}
+h1{font:900 clamp(40px,6vw,96px)/.9 var(--display);letter-spacing:-.035em;margin:0 0 var(--s4);max-width:20ch}
+.lede{font-size:20px;max-width:60ch;margin:0}
+section{padding:var(--s7) 0;border-top:3px double var(--graphite)}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pen);margin:0 0 var(--s3)}
+h2{font:900 clamp(30px,4vw,56px)/.95 var(--display);letter-spacing:-.03em;margin:0 0 var(--s5);max-width:22ch}
+h3{font:700 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:var(--s6) 0 var(--s3);border-bottom:1.5px solid var(--graphite);padding-bottom:6px}
+p.t{max-width:70ch;margin:0 0 var(--s4)}
+.states{display:flex;gap:var(--s2);flex-wrap:wrap;margin:0 0 var(--s4)}
+.states button{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--graphite);background:none;padding:9px 12px;cursor:pointer;color:var(--graphite)}
+.states button[aria-pressed=true]{background:var(--graphite);color:var(--ivory)}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
+@media (max-width:900px){.quad{grid-template-columns:1fr}}
+.fr .lbl2{display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline;margin:0 0 8px;font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.fr .lbl2 span span{font:500 11px var(--mono);letter-spacing:0;text-transform:none;color:var(--graphite-2);margin-left:8px}
+.fr .lbl2 a{font:500 11px var(--mono);letter-spacing:0;text-transform:none;color:var(--pen)}
+.stage{position:relative;border:1.5px solid var(--graphite);overflow:hidden;background:#444}
+.stage iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;background:var(--ivory)}
+table{border-collapse:collapse;width:100%;font:500 12.5px/1.45 var(--mono)}
+th{font:700 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-align:left;border-bottom:1.5px solid var(--graphite);padding:7px 12px 7px 0;color:var(--graphite-2)}
+td{border-bottom:1px solid var(--graphite-4);padding:9px 12px 9px 0;vertical-align:top}
+td:first-child{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;width:15%}
+.wide{overflow-x:auto}
+.spec4{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s5)}
+.dcard{border:1px solid var(--graphite);background:var(--paper);padding:16px 18px}
+.dcard h4{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;color:var(--pen)}
+.dcard dl{margin:0;font:500 12px/1.5 var(--mono)}.dcard dt{font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--graphite-2);margin-top:10px}.dcard dd{margin:2px 0 0}
+.dcard .sp{margin-top:12px;padding-top:10px;border-top:1px dashed var(--graphite-4)}
+.good{color:#1f6b3d}.bad{color:var(--pen)}
+.rec{background:var(--graphite);color:var(--ivory);padding:var(--s6);margin-top:var(--s5)}
+.rec h3{border-color:#59646a;color:var(--ivory);margin-top:0}.rec p,.rec li{font-size:17px;max-width:72ch}.rec ul{padding-left:20px}.rec .vm2{color:#ffb39e}
+footer{padding:var(--s5) clamp(16px,4vw,56px);font:500 11px/1.6 var(--mono);color:var(--graphite-2);border-top:3px double var(--graphite);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
+</style>
+<script>
+/*@prefs*/
+</script>
+</head>
+<body>
+<div class="bar"><a class="mark" href="01-public.html" aria-label="The Fine Print">The Fine<span> Print</span><i aria-hidden="true"></i></a>
+  <nav aria-label="Sections"><a href="#see">See them</a><a href="#fonts">Fonts &amp; licences</a><a href="#compare">Compare</a><a href="#rec">Recommendation</a><a href="04-workspace-calm.html">Calm workspace</a><a href="05-compare.html">Before / after</a></nav>
+  <span class="demo-flag">Design exploration · synthetic</span></div>
+<div class="wrap">
+<header class="top"><p class="eyebrow">Refined direction · 06 · Typography</p>
+  <h1>Same workspace. Four ways of setting it.</h1>
+  <p class="lede">Every frame below is the same page: same layout, content, colours, spacing and interactions. Only the type system changes. Sizes are tuned per face so the x-height looks the same, because the typeface (not the point size) is what we are judging. The document wording is untouched.</p></header>
+
+<section id="see">
+  <p class="eyebrow">§ 1 · Rendered, not described</p>
+  <div class="states" role="group" aria-label="Which moment to compare"><button data-s="read" aria-pressed="true">Reading a passage</button><button data-s="thread" aria-pressed="false">Following the thread</button><button data-s="lens" aria-pressed="false">Read closely: our reading</button><button data-s="case" aria-pressed="false">Room-rent case, calculator</button></div>
+  <div class="quad">
+    <div class="fr"><p class="lbl2"><span>A · Editorial / Literary</span><a data-link="a" href="#">open full size →</a></p><div class="stage" data-t="a"></div></div>
+    <div class="fr"><p class="lbl2"><span>B · Swiss / Modernist</span><a data-link="b" href="#">open full size →</a></p><div class="stage" data-t="b"></div></div>
+    <div class="fr"><p class="lbl2"><span>C · Investigative / Newspaper</span><a data-link="c" href="#">open full size →</a></p><div class="stage" data-t="c"></div></div>
+    <div class="fr"><p class="lbl2"><span>D · Humanist / Contemporary</span><a data-link="d" href="#">open full size →</a></p><div class="stage" data-t="d"></div></div>
+  </div>
+  <p class="t" style="margin-top:var(--s4);font-size:15px;color:var(--graphite-2)">Open any frame full size to read at true scale; the workspace also has a small “Type A B C D” control, which is an exploration aid and not part of the product design.</p>
+</section>
+
+<section id="fonts">
+  <p class="eyebrow">§ 2 · Candidates, licences, coverage, fallbacks</p>
+  <h2>What each treatment is made of.</h2>
+  <div class="spec4">
+    <div class="dcard"><h4>A · Editorial / Literary</h4><dl>
+      <dt>Display</dt><dd>Bodoni Moda 900 · questions, titles</dd>
+      <dt>Document text</dt><dd>Newsreader 400 + italic · 18.5px / 1.7</dd>
+      <dt>Interface</dt><dd>Instrument Sans 600 · caps, tracked</dd>
+      <dt>Metadata</dt><dd>IBM Plex Mono 400</dd>
+      <dt>Annotation voice</dt><dd>Newsreader italic</dd></dl>
+      <div class="sp"><dl><dt>Fallback stacks</dt><dd>Display: “Bodoni Moda”, “Bodoni MT Black”, Didot, “Playfair Display”, Georgia, serif<br>Text: “Newsreader”, “Sitka Text”, “Iowan Old Style”, Georgia, serif<br>UI: “Instrument Sans”, “Segoe UI”, system-ui, sans-serif</dd></dl></div></div>
+    <div class="dcard"><h4>B · Swiss / Modernist</h4><dl>
+      <dt>Display, text, interface</dt><dd>Inter 400 / 600 + italic · one family, 16.5px / 1.62</dd>
+      <dt>Metadata</dt><dd>IBM Plex Mono 400</dd>
+      <dt>Annotation voice</dt><dd>Inter italic</dd></dl>
+      <div class="sp"><dl><dt>Fallback stacks</dt><dd>“Inter”, “Segoe UI Variable Text”, “Segoe UI”, system-ui, sans-serif</dd></dl></div></div>
+    <div class="dcard"><h4>C · Investigative / Newspaper</h4><dl>
+      <dt>Display</dt><dd>Old Standard TT 700 · questions, titles</dd>
+      <dt>Document text</dt><dd>Gelasio 400 + italic · 17.5px / 1.64</dd>
+      <dt>Compact metadata sans</dt><dd>Archivo Narrow 600 · caps</dd>
+      <dt>Values</dt><dd>IBM Plex Mono 400</dd>
+      <dt>Annotation voice</dt><dd>Caveat 400 (marginal hand)</dd></dl>
+      <div class="sp"><dl><dt>Fallback stacks</dt><dd>Text: “Gelasio”, Georgia, “Times New Roman”, serif<br>UI: “Archivo Narrow”, “Arial Narrow”, “Franklin Gothic Medium Cond”, sans-serif<br>Hand: “Caveat”, “Segoe Script”, “Bradley Hand”, cursive</dd></dl></div></div>
+    <div class="dcard"><h4>D · Humanist / Contemporary</h4><dl>
+      <dt>Text and interface</dt><dd>Source Sans 3 400 / 600 + italic · 18px / 1.66</dd>
+      <dt>Warm serif accents</dt><dd>Literata 400 + italic · questions, titles, annotations</dd>
+      <dt>Metadata</dt><dd>IBM Plex Mono 400</dd></dl>
+      <div class="sp"><dl><dt>Fallback stacks</dt><dd>Text/UI: “Source Sans 3”, “Segoe UI”, system-ui, sans-serif<br>Accent: “Literata”, “Sitka Heading”, Georgia, serif</dd></dl></div></div>
+  </div>
+  <h3>Licensing, as verified</h3>
+  <div class="wide"><table><thead><tr><th>Family</th><th>Used in</th><th>Licence</th><th>How it was verified (2026-11-20)</th><th>Coverage in the files used</th></tr></thead><tbody>
+    <tr><td>Bodoni Moda</td><td>A</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream repository licence file (indestructible-type/Bodoni)</td><td>Latin, Latin Ext, math, symbols</td></tr>
+    <tr><td>Newsreader</td><td>A</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (productiontype/Newsreader)</td><td>Latin, Latin Ext, Vietnamese</td></tr>
+    <tr><td>Instrument Sans</td><td>A</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (Instrument/instrument-sans)</td><td>Latin, Latin Ext</td></tr>
+    <tr><td>IBM Plex Mono</td><td>A B C D</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (IBM/plex)</td><td>Latin, Latin Ext, Cyrillic, Vietnamese</td></tr>
+    <tr><td>Inter</td><td>B</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (rsms/inter)</td><td>Latin, Latin Ext, Cyrillic, Greek, Vietnamese</td></tr>
+    <tr><td>Gelasio</td><td>C</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (SorkinType/Gelasio)</td><td>Latin, Latin Ext, Vietnamese</td></tr>
+    <tr><td>Old Standard TT</td><td>C</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream OFL.txt read directly (GitHub did not auto-classify it, but the file states OFL 1.1)</td><td>Latin, Latin Ext, Cyrillic, Vietnamese</td></tr>
+    <tr><td>Archivo Narrow</td><td>C</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (Omnibus-Type/ArchivoNarrow)</td><td>Latin, Latin Ext, Vietnamese</td></tr>
+    <tr><td>Caveat</td><td>C</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (googlefonts/caveat)</td><td>Latin, Latin Ext, Cyrillic</td></tr>
+    <tr><td>Source Sans 3</td><td>D</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (adobe-fonts/source-sans)</td><td>Latin, Latin Ext, Cyrillic, Greek, Vietnamese</td></tr>
+    <tr><td>Literata</td><td>D</td><td>SIL OFL 1.1</td><td>Fontsource metadata; upstream licence file (googlefonts/literata)</td><td>Latin, Latin Ext, Cyrillic, Greek, Vietnamese</td></tr>
+  </tbody></table></div>
+  <p class="t" style="margin-top:var(--s4)"><b>What this does and doesn’t establish.</b> Two independent sources agree each family is under the SIL Open Font License 1.1, and the licence texts are kept in <code>fonts/licenses/</code>. It does not replace a proper review before shipping: the OFL requires the licence text to travel with the fonts, forbids selling the fonts on their own, and lets authors reserve font names (modified or subset builds may need a different name). The files here are the Latin subsets Fontsource builds; a production build should use the official release files, or confirm that subsetting is permitted for each family.</p>
+  <p class="t"><b>Language coverage, honestly.</b> <span class="bad">None of these files covers Devanagari.</span> The product is India-first, so every treatment needs a Devanagari companion with matched x-height and line-height (for example from the Noto family, or a Latin–Devanagari pair such as Hind or Mukta). Those were <i>not</i> verified, downloaded or rendered here. Until they are, the fallback for Devanagari text is whatever the system provides.</p>
+</section>
+
+<section id="compare">
+  <p class="eyebrow">§ 3 · Trade-offs</p>
+  <h2>Identity, readability, accessibility, long sessions.</h2>
+  <div class="wide"><table><thead><tr><th></th><th>A · Editorial</th><th>B · Swiss</th><th>C · Newspaper</th><th>D · Humanist</th></tr></thead><tbody>
+    <tr><td>Identity</td><td class="good">Closest to the landing page; most distinctive; premium and intelligent.</td><td>Clean, contemporary, but reads as a generic web app. The document stops looking like a document.</td><td class="good">Strongest investigative character. A different voice from the landing page’s Bodoni.</td><td>Friendly, approachable; least “publication”.</td></tr>
+    <tr><td>Reading the document</td><td>Newsreader is built for long text; fine texture. Slightly light at small sizes.</td><td>Very legible, high x-height, but long lines of sans fatigue sooner for many readers.</td><td class="good">Gelasio is Georgia-like: sturdy, open, proven on screens.</td><td class="good">Source Sans 3 is highly legible; Literata accents are warm.</td></tr>
+    <tr><td>Telling the five kinds apart</td><td class="good">Serif, sans and mono all differ, so type reinforces the kinds.</td><td class="bad">One sans for everything removes a signal; the kinds lean on ground and border alone.</td><td class="good">Serif, narrow sans, mono and a hand all differ.</td><td class="bad">Sans for text and sans for the clipping kind differ little; serif accents help only a little.</td></tr>
+    <tr><td>Accessibility</td><td>Italic carries “our reading” and “we can’t tell”: fine at body size, harder in long italic runs. Bodoni 900 is heavy but only used large.</td><td class="good">Italic is rarer and sans is easiest for many dyslexic readers.</td><td>Narrow caps at 12.5px are the tightest text; Caveat is decorative and kept to a few words.</td><td class="good">Humanist forms and open apertures help; sentence-case labels read fastest.</td></tr>
+    <tr><td>Long-session comfort</td><td>Good, with a larger size or looser leading option.</td><td>Good for scanning, tiring for long passages.</td><td class="good">Good; the strongest for sustained reading of a serif page.</td><td class="good">Good, the calmest.</td></tr>
+    <tr><td>India-first fit</td><td>Needs a Devanagari serif companion.</td><td>Easiest to pair (Noto Sans Devanagari).</td><td>Needs a Devanagari serif companion.</td><td>Easiest to pair; Hind and Mukta are designed Latin + Devanagari.</td></tr>
+    <tr><td>Weight of files (latin subset)</td><td>about 108 KB (6 files)</td><td>about 86 KB (4 files)</td><td>about 138 KB (6 files)</td><td>about 101 KB (6 files)</td></tr>
+  </tbody></table></div>
+  <p class="t" style="margin-top:var(--s3);font-size:15px;color:var(--graphite-2)">File weights are the sizes of the WOFF2 files used, with the shared mono counted in each. Judgements on legibility and fatigue are reasoned from the rendered frames, not measured on readers.</p>
+</section>
+
+<section id="rec">
+  <div class="rec"><h3>Recommendation</h3>
+    <p><b>Choose A (Editorial / Literary) for the product, with one deliberate borrowing from D and one fallback from C.</b></p>
+    <ul>
+      <li><b>Why A.</b> It is the only treatment that carries the landing page’s identity straight into the workspace, and it keeps serif, sans and mono distinct, which is what the five-kind language relies on. Newsreader reads well at length.</li>
+      <li><b>Borrow from D: comfort.</b> Offer a reading-comfort setting (larger size, looser leading, and optionally a sans body à la Source Sans 3) rather than making the default plainer. Many readers will want it and it costs the identity nothing.</li>
+      <li><b>Fallback from C.</b> If testing shows Newsreader’s lighter colour tiring, swap the body to Gelasio and keep everything else. It is the sturdiest serif here and is a one-variable change.</li>
+      <li><b>Not B for the document.</b> Inter is excellent for interface text, but a sans document loses the sense of reading a document and flattens the type signal behind the five kinds. Keep it in mind for UI-only surfaces.</li>
+      <li><b>Before shipping:</b> pair a Devanagari companion with matched metrics, check Bodoni Moda 900 at small sizes, and review the OFL reserved-name and subsetting terms.</li>
+      <li class="vm2">Honest limit: this is a recommendation from rendered comparison and reasoning. It needs a reading test: the same five tasks per treatment, 20 minutes each, comparing time-to-find, errors and fatigue.</li></ul></div>
+</section>
+</div>
+<footer><span>THE FINE PRINT · refined direction · 06 typography</span><span>Fonts: SIL OFL 1.1 (see fonts/licenses) · Synthetic content only · <a href="04-workspace-calm.html">calm workspace</a> · <a href="05-compare.html">before / after</a></span></footer>
+<script>
+(function(){
+  var STATES={read:'open=1',thread:'open=1&q=1&d=investigate&hops=2',lens:'open=1&lens=plain',case:'open=1&case=8.1&q=3&d=investigate'};
+  var cur='read';
+  function url(t,s){return '04-workspace-calm.html#'+STATES[s]+'&type='+t+'&chrome=0'}
+  function render(){[].forEach.call(document.querySelectorAll('.stage'),function(st){var k=st.clientWidth/1440;st.style.height=(900*k)+'px';var f=st.querySelector('iframe');
+      if(!f){f=document.createElement('iframe');f.title='Workspace in typography '+st.dataset.t.toUpperCase();f.setAttribute('loading','lazy');st.appendChild(f)}
+      f.style.transform='scale('+k+')';var u=url(st.dataset.t,cur);if(f.dataset.u!==u){f.dataset.u=u;f.src=u;if(f.contentWindow&&f.contentWindow.location&&f.contentWindow.location.pathname.indexOf('04-workspace')>-1){try{f.contentWindow.location.reload()}catch(e){}}}});
+    [].forEach.call(document.querySelectorAll('[data-link]'),function(a){a.href='04-workspace-calm.html#'+STATES[cur]+'&type='+a.dataset.link})}
+  render();addEventListener('resize',render);
+  [].forEach.call(document.querySelectorAll('.states button'),function(b){b.addEventListener('click',function(){cur=b.dataset.s;[].forEach.call(document.querySelectorAll('.states button'),function(o){o.setAttribute('aria-pressed',o===b)});render()})});
+})();
+</script>
+</body>
+</html>
