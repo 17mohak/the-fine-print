@@ -1,28 +1,77 @@
-# `lab/` — isolated algorithm lab (lab)
+# The Evidence Integrity Lab
 
-**Status:** lab (C1–C2) is **authorised** by DECISION_LOG **D-31** (2026-11-20, owner decision). It remains
-**isolated** from the production platform.
+The working part of The Fine Print today. It answers one narrow question:
 
-| Module | Purpose | May depend on |
+> **Does the document really say that?**
+
+Paste a source text and a claimed quotation. A Java server checks the quotation exactly, rejects matches that cut a
+word, number or character in two, screens each clause against a synthetic reference library, and says what it could
+**not** establish. It does not interpret anything, and it uses no AI model.
+
+It is a lab: a place to implement algorithms from first principles and see how they behave. It is not the consumer platform, and the
+platform is not allowed to depend on it.
+
+## Run it
+
+Needs JDK 21. The first build downloads dependencies.
+
+```bash
+./gradlew :lab:lab-demo:bootRun          # Windows: .\gradlew.bat :lab:lab-demo:bootRun
+```
+
+Open http://127.0.0.1:8090/ (loopback only). `SERVER_PORT` changes the port. On Windows,
+`ops\scripts\start-demo.ps1` picks a free port and opens the browser.
+
+Try **Verified quotation**, **Part of a word**, **Looks standard, but is not** and **हिन्दी: part of a syllable**.
+
+## Modules
+
+| Module | Contents | May depend on |
 |---|---|---|
-| `lab-algorithms` | In-house algorithm implementations: A1 KMP quote matching (Unit 4), A2 Bloom filter (Unit 6 / CO5), A3 disjoint-set forest for document families (Unit 2) | `core-api` and the JDK only |
-| `lab-bench` | Reproducible JMH benchmarks and false-positive-rate/memory experiments | `lab-algorithms`, JMH |
-| `lab-demo` | Runnable Spring Boot demonstration with a browser UI; `/algo/*` endpoints exist only here | `lab-algorithms`, Spring Boot |
+| `lab-algorithms` | Knuth–Morris–Pratt matching, Bloom filter, disjoint-set forest | `core-api` and the JDK only |
+| `lab-bench` | JMH benchmarks and false-positive/memory experiments | `lab-algorithms`, JMH |
+| `lab-demo` | Spring Boot server and browser UI ([API](lab-demo/README.md)) | `lab-algorithms`, Spring Boot |
 
-## Boundaries (enforced, not just documented)
-- The platform must never depend on anything here. Every platform project runs `verifyBoundaries`, which fails
-  if a `lab` project or a `lab-*` / `com.thefineprint.lab` artefact appears on any of its classpaths. ArchUnit
-  checks the same rule at class level.
-- `lab-algorithms` contains no Spring, database or network code, and its in-house classes do not delegate to JDK
-  search, set, bit-set or regex utilities. Both rules are tested in `lab-algorithms`.
-- Production use of an in-house algorithm requires the seven-point promotion process and a separate architecture
-  review (ARCHITECTURE_OVERVIEW section 2). The default is no promotion.
+Boundaries are enforced: `verifyBoundaries` and ArchUnit fail the build if the platform depends on a lab module, and
+a test stops the algorithm classes from delegating to JDK search, set or bit-set utilities.
 
-## Documentation
-- Algorithms: [docs/lab/A1_KMP.md](../docs/lab/A1_KMP.md), [docs/lab/A2_BLOOM_FILTER.md](../docs/lab/A2_BLOOM_FILTER.md), [docs/lab/A3_DISJOINT_SET.md](../docs/lab/A3_DISJOINT_SET.md)
-- Benchmarks: [docs/lab/BENCHMARKS.md](../docs/lab/BENCHMARKS.md)
-- Viva preparation: [docs/academic/VIVA.md](../docs/academic/VIVA.md)
+Notes on each algorithm: [KMP](../docs/lab/A1_KMP.md) · [Bloom filter](../docs/lab/A2_BLOOM_FILTER.md) ·
+[disjoint set](../docs/lab/A3_DISJOINT_SET.md).
 
-## Still missing (do not invent)
-CO1–CO5 definitions and the unit-to-CO mapping, actual dates, the full syllabus, and the required AI-assistance
-disclosure form (D-31, "Still open").
+## Verify it
+
+```bash
+./gradlew :lab:lab-algorithms:test :lab:lab-bench:test :lab:lab-demo:test    # 126 tests
+./gradlew :lab:lab-demo:bootRun                                              # then, in a second terminal:
+python ops/scripts/replay_samples.py --check                                 # 28 recorded samples
+```
+
+The samples in [`data/samples`](../data/samples) cover typical, edge and error cases. All data is synthetic.
+
+## Measured behaviour
+
+Full method and tables: [BENCHMARKS.md](../docs/lab/BENCHMARKS.md), raw results in
+[`lab-bench/results`](lab-bench/results). One laptop (AMD Ryzen 9 8945HS), so treat ratios as indicative.
+
+- On ordinary text the JDK's `String.indexOf` is **9–20× faster** than this KMP (texts up to 10⁵).
+- On adversarial text KMP keeps its linear bound and was roughly **55–100× faster** than the naive and `indexOf`
+  baselines.
+- The Bloom filter used **36–103× less memory** than a `HashSet<Long>` and was **23–40× slower** per query. It saves
+  memory, not time.
+
+```bash
+./gradlew :lab:lab-bench:jmh -PjmhArgs="-f 1 -wi 2 -w 1s -i 3 -r 1s KmpBenchmark"
+```
+
+## Known limits
+
+- "Verified" means the exact characters occur, with sensible boundaries. It says nothing about meaning, validity or
+  authenticity.
+- The boundary check is conservative and is not full Unicode word segmentation: `covered` still matches inside
+  `non-covered`, because a hyphen ends a word here.
+- Input is pasted plain text. No PDF, image or OCR.
+- No automated browser test.
+
+## History
+
+The lab began as coursework ([record](../docs/academic/README.md)).

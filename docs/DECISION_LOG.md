@@ -164,3 +164,9 @@ D-21 was drafted in this log on 2026-11-20 and recorded the same day after the o
 | AI-assisted assessed algorithm material | **Permitted for Track C** (D-31, superseding D-21 clause 8 for Track C only), on the owner's stated approval; disclosure per faculty policy (F2, open) |
 | Real/sensitive data | **PROHIBITED** |
 | Production storage, hosting, security acceptance | **Not decided.** SeaweedFS is development-only (D-32) |
+
+### D-33 · 2026-12-23 · Coursework finished; the project continues as an independent project · **owner decision**
+- **What the owner stated:** the CIA-3 assessment is finished. THE FINE PRINT is to be presented as an independently developed product and engineering portfolio project, without removing academic or AI-assistance disclosures.
+- **Decision:** rename the coursework modules and reorganise the repository ([ADR-0010](adr/0010-lab-naming-and-repository-layout.md)); move coursework material to [`academic/`](academic/README.md).
+- **Unchanged:** platform phases P1–P7 remain **not authorised**; lab isolation rules remain; synthetic data only.
+- **Not decided:** a software licence, and any publication beyond this repository.

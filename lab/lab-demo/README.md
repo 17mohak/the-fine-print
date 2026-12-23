@@ -83,3 +83,20 @@ is unchanged.)
   attempts versus distinct members; all three endpoints over HTTP; problem responses.
 - **Gap:** there is no automated browser test (the repository has no browser-automation tooling, and none was
   added). Rendering, the responsive layout at 375 px and keyboard operation were checked manually in a browser.
+
+## API
+
+All endpoints are `POST`, take and return JSON (UTF-8), and listen on loopback only.
+
+| Endpoint | Request | Returns |
+|---|---|---|
+| `/algo/evidence-check` | `sourceText`, `claimedQuotation` | verdict, occurrences with code-point offsets, per-clause screening, what was not established |
+| `/algo/quote-match` | `text`, `quote` | every occurrence, the KMP prefix function, comparison count against the 2n bound |
+| `/algo/document-links` | `documents[{id, identifiers}]` | document families and the identifier behind each link |
+| `/algo/membership` | `fingerprints`, `probes`, `targetFalsePositiveRate` | filter parameters, per-probe Bloom verdict then exact confirmation |
+
+Verdicts: `VERIFIED`, `AMBIGUOUS`, `BOUNDARY_NOT_ESTABLISHED`, `NOT_FOUND`.
+
+Limits (violations return HTTP 400 `application/problem+json`; submitted text is never echoed): source ≤ 100,000 code
+points and ≤ 400 clauses; quotation 1–2,000 code points; ≤ 5,000 members, 1–500 probes, p ∈ [0.0001, 0.5]; 1–200
+documents with ≤ 20 identifiers each.

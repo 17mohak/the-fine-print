@@ -1,6 +1,6 @@
 # Viva preparation — A1 KMP and A2 Bloom filter
 
-Answers refer to the actual code in `cia/cia-algorithms` and the demo in `cia/cia-demo`. Practise the manual
+Answers refer to the actual code in `lab/lab-algorithms` and the demo in `lab/lab-demo`. Practise the manual
 walkthroughs on paper; an examiner may change the inputs.
 
 ## A. Product framing
@@ -9,7 +9,7 @@ walkthroughs on paper; an examiner may change the inputs.
    says" (the provenance gate). The Bloom filter is a cheap "have we seen this fingerprint?" pre-screen whose
    "possibly" answers are always confirmed exactly.
 2. **Is this code used in production?**
-   No. It lives in the isolated `cia-algorithms` module. The platform's build check (`verifyBoundaries`) and
+   No. It lives in the isolated `lab-algorithms` module. The platform's build check (`verifyBoundaries`) and
    ArchUnit fail if any platform module depends on it. Production uses standard adapters behind the same
    `core-api` interfaces. Promotion would need a measured need, benchmarks, shadow mode and review (seven-point
    process).

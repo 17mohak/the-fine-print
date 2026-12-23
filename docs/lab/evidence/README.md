@@ -1,10 +1,13 @@
 # Deliverable D — demonstration evidence
 
+> Recorded for the original coursework submission. Test and sample counts below are from that time; current counts are
+> in the [root README](../../../README.md). Module names follow [ADR-0010](../../adr/0010-lab-naming-and-repository-layout.md).
+
 Everything here was produced by running the application from this repository (JDK 21.0.4, Windows 11,
-`./gradlew :cia:cia-demo:bootRun`, Chrome for the screenshots). All input is synthetic.
+`./gradlew :lab:lab-demo:bootRun`, Chrome for the screenshots). All input is synthetic.
 
 ## 1. Working application
-`./gradlew :cia:cia-demo:bootRun`, then http://127.0.0.1:8090/ (instructions: [README](../../../README.md)).
+`./gradlew :lab:lab-demo:bootRun`, then http://127.0.0.1:8090/ (instructions: [README](../../../README.md)).
 
 | Screenshot | Shows |
 |---|---|
@@ -48,8 +51,8 @@ matches (`MISALIGNED`), repeated quotes (`AMBIGUOUS`), Bloom hits (always confir
 
 ## 5. Performance
 - Algorithm benchmarks (JMH, three input sizes, baselines, five seeds for the false-positive rate):
-  [BENCHMARKS.md](../BENCHMARKS.md) (disjoint set 2–3× faster than BFS for a batch count and 9–14× for interleaved queries); raw data and charts in [`cia/cia-bench/results`](../../../lab/lab-bench/results);
-  report figures in [`docs/cia/submission/figures`](../../academic/submission/figures).
+  [BENCHMARKS.md](../BENCHMARKS.md) (disjoint set 2–3× faster than BFS for a batch count and 9–14× for interleaved queries); raw data and charts in [`lab/lab-bench/results`](../../../lab/lab-bench/results);
+  report figures in [`docs/academic/submission/figures`](../../academic/submission/figures).
 - End-to-end HTTP latency, from `ops/scripts/measure_api_latency.py` (200 runs after 30 warm-ups, a new connection per
   request, loopback, Windows 11 laptop): [api-latency.csv](api-latency.csv).
 

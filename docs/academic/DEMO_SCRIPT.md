@@ -1,7 +1,7 @@
 # Demonstration script (about 8 minutes)
 
-For the CIA demonstration of `cia-demo` (Track C, D-31). Everything shown is synthetic. Start with
-`./gradlew :cia:cia-demo:bootRun` and open http://127.0.0.1:8090/.
+For the CIA demonstration of `lab-demo` (Track C, D-31). Everything shown is synthetic. Start with
+`./gradlew :lab:lab-demo:bootRun` and open http://127.0.0.1:8090/.
 
 For the recorded video, use [VIDEO_RUNBOOK.md](VIDEO_RUNBOOK.md) instead: it adds the disjoint-set (A3) scene,
 timestamps, expected outputs and a recording checklist. On Windows,

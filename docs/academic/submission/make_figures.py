@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Regenerate the figures used in the technical report from the committed benchmark results.
 
-Usage: python docs/cia/submission/make_figures.py        (needs matplotlib)
-Reads  cia/cia-bench/results/{jmh-results.json,jmh-bloom-results.json,jmh-linking-results.json,bloom-experiment.csv}, docs/cia/evidence/api-latency.csv
-Writes docs/cia/submission/figures/*.png
+Usage: python docs/academic/submission/make_figures.py        (needs matplotlib)
+Reads  lab/lab-bench/results/{jmh-results.json,jmh-bloom-results.json,jmh-linking-results.json,bloom-experiment.csv}, docs/lab/evidence/api-latency.csv
+Writes docs/academic/submission/figures/*.png
 """
 import csv, json, statistics
 from collections import defaultdict
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[3]
-RES = ROOT / "cia/cia-bench/results"
+RES = ROOT / "lab/lab-bench/results"
 OUT = Path(__file__).resolve().parent / "figures"
 OUT.mkdir(exist_ok=True)
 C = {"KMP (ours)": "#9c3f1d", "naive": "#3f4a5a", "String.indexOf": "#25603a"}
@@ -92,7 +92,7 @@ def architecture_figure():
 
     box(1, 20, 16, 11, "Browser UI\n(HTML/CSS/JS)\nstatic/app.js", fc="#eef2f7", fs=7.2)
     ax.add_patch(FancyBboxPatch((25, 2), 74, 46, boxstyle="round,pad=0.3,rounding_size=1", fc="#fbf6ec", ec="#9c3f1d", lw=1.2, ls="--"))
-    ax.text(26.5, 45.3, "cia-demo  (Spring Boot 4.2, Java 21, 127.0.0.1:8090)", fontsize=7.4, fontweight="bold", color="#9c3f1d")
+    ax.text(26.5, 45.3, "lab-demo  (Spring Boot 4.2, Java 21, 127.0.0.1:8090)", fontsize=7.4, fontweight="bold", color="#9c3f1d")
     arrow(17, 25.5, 28, 25.5, "JSON / HTTP", 1.8)
     rows = [(34, "EvidenceCheckController\nPOST /algo/evidence-check", "EvidenceCheckService\n+ BoundaryCheck\n+ ClauseSegmenter"),
             (24, "QuoteMatchController\nPOST /algo/quote-match", "QuoteMatchService"),
@@ -103,7 +103,7 @@ def architecture_figure():
         box(54, y, 20, 7.5, svc, fs=6.4)
         arrow(48, y + 3.75, 54, y + 3.75)
     box(79, 34, 18.5, 7.5, "core-api SPI\nQuoteVerifier\nApproximateMembership", fc="#eef2f7", fs=6.4)
-    box(79, 4, 18.5, 26, "cia-algorithms\n(assessed, own Java)\n\nA1 KmpMatcher\n\nA2 BloomFilter\n(BitArray, SeededHash64,\nProbeSequence)\n\nA3 DisjointSet\n(union by size,\npath halving)", fc="#f3e3d6", ec="#9c3f1d", fs=6.4)
+    box(79, 4, 18.5, 26, "lab-algorithms\n(assessed, own Java)\n\nA1 KmpMatcher\n\nA2 BloomFilter\n(BitArray, SeededHash64,\nProbeSequence)\n\nA3 DisjointSet\n(union by size,\npath halving)", fc="#f3e3d6", ec="#9c3f1d", fs=6.4)
     arrow(74, 37.75, 79, 37.75)
     arrow(88, 34, 88, 30)
     arrow(74, 27.75, 79, 22)
@@ -136,7 +136,7 @@ def linking_figure():
 
 
 def latency_figure():
-    p = ROOT / "docs/cia/evidence/api-latency.csv"
+    p = ROOT / "docs/lab/evidence/api-latency.csv"
     if not p.exists():
         return
     rows = list(csv.DictReader(p.open()))

@@ -1,8 +1,8 @@
 # Dependency manifest (graded slice)
 
-Build files: [`build.gradle.kts`](../../build.gradle.kts), `cia/*/build.gradle.kts`, single version catalogue
+Build files: [`build.gradle.kts`](../../build.gradle.kts), `lab/*/build.gradle.kts`, single version catalogue
 [`gradle/libs.versions.toml`](../../gradle/libs.versions.toml). Every version is pinned exactly; resolved versions are
-locked per module in `cia/*/gradle.lockfile` and every artefact's checksum is verified against
+locked per module in `lab/*/gradle.lockfile` and every artefact's checksum is verified against
 [`gradle/verification-metadata.xml`](../../gradle/verification-metadata.xml). Gradle itself is fetched by the wrapper
 (9.9.2, checksum-verified). Nothing requires an account, API key or secret.
 

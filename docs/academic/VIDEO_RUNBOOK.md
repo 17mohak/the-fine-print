@@ -37,7 +37,7 @@ powershell -ExecutionPolicy Bypass -File ops\scripts\verify-demo.ps1 -Port 8095
 ```
 
 Expect `ALL CHECKS PASSED`. The equivalent manual commands are
-`$env:SERVER_PORT = "8095"; .\gradlew.bat :cia:cia-demo:bootRun` and
+`$env:SERVER_PORT = "8095"; .\gradlew.bat :lab:lab-demo:bootRun` and
 `python ops/scripts/replay_samples.py --base-url http://127.0.0.1:8095 --check`.
 
 Nothing needs a network connection once Gradle has downloaded its dependencies. No Docker, database, API key or
@@ -58,7 +58,7 @@ can trim the start and the end.
 - [ ] Use a fresh browser window with **one tab** (the demo). Hide the bookmarks bar (`Ctrl+Shift+B`). Close any
       tabs showing personal accounts, email or chat.
 - [ ] Optional for the technical section: open a second tab with
-      `cia\cia-bench\results\charts\kmp-adversarial-m512.svg` (drag the file into the browser).
+      `lab\lab-bench\results\charts\kmp-adversarial-m512.svg` (drag the file into the browser).
 - [ ] Reload the page (`F5`) right before you start, so that no earlier result is on screen.
 
 **Machine**
@@ -186,7 +186,7 @@ Timings are cumulative targets. *Say* is a guide; speak naturally. Load each exa
 | **Screen** | The panel tags (*A1 · O(n + m)*, *A2 · CO5*, *A3 · near-constant amortised time*), or `kmp-adversarial-m512.svg`. |
 | **Say** | "KMP is O(n + m): O(m) to build the prefix function and at most 2n comparisons to search. The benchmarks are honest about the trade-off. On ordinary text the JDK's String.indexOf is about 9 to 20 times faster at up to 100,000 characters, because it is a vectorised intrinsic. On adversarial input with n of one million and m of 512, KMP takes about 3.4 milliseconds, about 55 times faster than naive search and about 100 times faster than indexOf. The Bloom filter costs O(k) probes per operation plus hashing and probe generation, with O(m) bits of storage. The measured false-positive rate is within about 1 % of theory. It uses 36 to 103 times less memory than a HashSet, but HashSet answers queries 23 to 40 times faster, so at this size it is a memory tool, not a speed tool. The disjoint-set forest uses union by size and path halving, O(α(n)) amortised per operation. Against breadth-first search it was about 2 to 3 times faster for one batch and 9 to 14 times faster when queries are interleaved with new links." |
 | **Concept** | Complexity, measured evidence, and where the custom implementation loses. |
-| **Source** | [BENCHMARKS.md](../lab/BENCHMARKS.md), raw data in `cia/cia-bench/results/`. |
+| **Source** | [BENCHMARKS.md](../lab/BENCHMARKS.md), raw data in `lab/lab-bench/results/`. |
 
 ### 7:30–8:00 · Closing
 
