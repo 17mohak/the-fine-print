@@ -8,7 +8,7 @@ import org.gradle.api.tasks.TaskProvider;
 import org.gradle.language.base.plugins.LifecycleBasePlugin;
 
 /**
- * Registers {@code verifyBoundaries} on every Java project outside {@code :cia} and wires it into
+ * Registers {@code verifyBoundaries} on every Java project outside {@code :lab} and wires it into
  * {@code check}. Run all of them with {@code ./gradlew verifyBoundaries}.
  */
 public final class BoundariesPlugin implements Plugin<Project> {
@@ -23,7 +23,7 @@ public final class BoundariesPlugin implements Plugin<Project> {
 
     @Override
     public void apply(Project project) {
-        if (BoundaryPolicy.isCiaProject(project.getPath())) {
+        if (BoundaryPolicy.isLabProject(project.getPath())) {
             return; // the isolated track is never checked as a platform consumer
         }
         project.getPlugins().withType(JavaPlugin.class, javaPlugin -> register(project));
@@ -33,7 +33,7 @@ public final class BoundariesPlugin implements Plugin<Project> {
         TaskProvider<VerifyBoundariesTask> task = project.getTasks().register(TASK_NAME,
                 VerifyBoundariesTask.class, t -> {
                     t.setGroup(LifecycleBasePlugin.VERIFICATION_GROUP);
-                    t.setDescription("Fails if this project resolves a cia-* module or (for domain modules) "
+                    t.setDescription("Fails if this project resolves a lab-* module or (for domain modules) "
                             + "another domain module.");
                     t.getOwnerPath().set(project.getPath());
                     for (String name : CHECKED_CONFIGURATIONS) {

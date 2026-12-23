@@ -1,7 +1,7 @@
 package com.thefineprint.core.api.spi;
 
 /**
- * A membership pre-screen over opaque byte keys (ARCHITECTURE_OVERVIEW section 2; CIA matrix A2).
+ * A membership pre-screen over opaque byte keys (ARCHITECTURE_OVERVIEW section 2).
  *
  * <p><b>Contract</b>
  * <ul>
@@ -12,8 +12,8 @@ package com.thefineprint.core.api.spi;
  *       passing it. {@code null} keys are rejected with {@link NullPointerException}.</li>
  * </ul>
  *
- * <p><b>Implementations:</b> none in P0. The production default is an exact set (P1+); assessed
- * implementations are Track C only.
+ * <p><b>Implementations:</b> none in P0. The production default is an exact set (P1+); in-house
+ * implementations are lab only.
  */
 public interface ApproximateMembership {
 

@@ -1,0 +1,13 @@
+# Evidence Integrity Lab: loopback only, synthetic input only, no persistence.
+spring:
+  application:
+    name: fineprint-lab-demo
+  main:
+    banner-mode: "off"
+
+server:
+  address: 127.0.0.1
+  port: 8090
+  error:
+    include-message: never
+    include-stacktrace: never

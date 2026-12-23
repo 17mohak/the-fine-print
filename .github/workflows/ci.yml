@@ -32,11 +32,11 @@ jobs:
           validate-wrappers: true
       - name: Build and test (includes ArchUnit, TestKit boundary tests and verifyBoundaries)
         run: ./gradlew build --console=plain
-      - name: Platform runtime classpath contains no cia-* artefacts
+      - name: Platform runtime classpath contains no lab-* artefacts
         run: |
           ./gradlew :platform:app:dependencies --configuration runtimeClasspath --console=plain -q > runtime-classpath.txt
-          if grep -iE '(:cia|cia-|com\.thefineprint\.cia)' runtime-classpath.txt; then
-            echo "cia-* found on the platform runtime classpath"; exit 1
+          if grep -iE '(:lab[:-]|[ :]lab-(algorithms|bench|demo)|com\.thefineprint\.lab)' runtime-classpath.txt; then
+            echo "lab-* found on the platform runtime classpath"; exit 1
           fi
       - name: Generate SBOM (CycloneDX)
         run: ./gradlew cyclonedxBom --console=plain

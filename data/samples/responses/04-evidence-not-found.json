@@ -146,11 +146,11 @@
       }
     ],
     "method": [
-      "Stage 1 calls the QuoteVerifier contract, implemented here by the assessed KMP matcher (KmpQuoteVerifier). Text is matched exactly as entered: no Unicode normalisation, case folding or whitespace folding.",
+      "Stage 1 calls the QuoteVerifier contract, implemented here by the in-house KMP matcher (KmpQuoteVerifier). Text is matched exactly as entered: no Unicode normalisation, case folding or whitespace folding.",
       "Each occurrence's start and end are checked conservatively for combining marks, viramas (conjuncts), joiners and CR LF, and for cuts through a word or a number, in Latin, Greek, Cyrillic and nine Indic scripts. This is not full Unicode grapheme or word segmentation. An occurrence whose boundaries cannot be established is not accepted.",
       "Clauses are the non-blank lines of the source; a leading number such as 4.2 becomes the clause id (a simple heuristic).",
-      "Stage 2 fingerprints each clause's exact wording (SHA-256), screens the fingerprint with the assessed Bloom filter, and confirms every possible hit by comparing the wording itself.",
-      "The reference library is synthetic and generated from invented templates (docs/cia/DATA.md)."
+      "Stage 2 fingerprints each clause's exact wording (SHA-256), screens the fingerprint with the in-house Bloom filter, and confirms every possible hit by comparing the wording itself.",
+      "The reference library is synthetic and generated from invented templates (docs/lab/DATA.md)."
     ]
   }
 }

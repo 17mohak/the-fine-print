@@ -7,22 +7,22 @@ import org.junit.jupiter.api.Test;
 class BoundaryPolicyTest {
 
     @Test
-    void recognisesCiaProjectPaths() {
-        assertThat(BoundaryPolicy.isCiaProject(":cia")).isTrue();
-        assertThat(BoundaryPolicy.isCiaProject(":cia:cia-algorithms")).isTrue();
-        assertThat(BoundaryPolicy.isCiaProject(":cia-demo")).isTrue();
-        assertThat(BoundaryPolicy.isCiaProject(":platform:app")).isFalse();
-        assertThat(BoundaryPolicy.isCiaProject(":platform:social")).isFalse();
-        assertThat(BoundaryPolicy.isCiaProject(":core-api")).isFalse();
+    void recognisesLabProjectPaths() {
+        assertThat(BoundaryPolicy.isLabProject(":lab")).isTrue();
+        assertThat(BoundaryPolicy.isLabProject(":lab:lab-algorithms")).isTrue();
+        assertThat(BoundaryPolicy.isLabProject(":lab-demo")).isTrue();
+        assertThat(BoundaryPolicy.isLabProject(":platform:app")).isFalse();
+        assertThat(BoundaryPolicy.isLabProject(":platform:social")).isFalse();
+        assertThat(BoundaryPolicy.isLabProject(":core-api")).isFalse();
     }
 
     @Test
-    void recognisesCiaExternalModules() {
-        assertThat(BoundaryPolicy.isCiaModule("com.thefineprint.cia", "anything")).isTrue();
-        assertThat(BoundaryPolicy.isCiaModule("com.thefineprint.cia.bench", "x")).isTrue();
-        assertThat(BoundaryPolicy.isCiaModule("org.example", "cia-algorithms")).isTrue();
-        assertThat(BoundaryPolicy.isCiaModule("com.thefineprint.ciao", "x")).isFalse();
-        assertThat(BoundaryPolicy.isCiaModule("org.springframework", "spring-core")).isFalse();
+    void recognisesLabExternalModules() {
+        assertThat(BoundaryPolicy.isLabModule("com.thefineprint.lab", "anything")).isTrue();
+        assertThat(BoundaryPolicy.isLabModule("com.thefineprint.lab.bench", "x")).isTrue();
+        assertThat(BoundaryPolicy.isLabModule("org.example", "lab-algorithms")).isTrue();
+        assertThat(BoundaryPolicy.isLabModule("com.thefineprint.labo", "x")).isFalse();
+        assertThat(BoundaryPolicy.isLabModule("org.springframework", "spring-core")).isFalse();
     }
 
     @Test
@@ -45,10 +45,10 @@ class BoundaryPolicyTest {
     }
 
     @Test
-    void forbidsCiaFromEveryOwner() {
-        assertThat(BoundaryPolicy.projectViolation(":platform:app", ":cia:cia-demo")).isPresent();
-        assertThat(BoundaryPolicy.projectViolation(":core-api", ":cia:cia-algorithms")).isPresent();
-        assertThat(BoundaryPolicy.moduleViolation(":platform:app", "com.thefineprint.cia", "cia-algorithms", "1"))
+    void forbidsLabFromEveryOwner() {
+        assertThat(BoundaryPolicy.projectViolation(":platform:app", ":lab:lab-demo")).isPresent();
+        assertThat(BoundaryPolicy.projectViolation(":core-api", ":lab:lab-algorithms")).isPresent();
+        assertThat(BoundaryPolicy.moduleViolation(":platform:app", "com.thefineprint.lab", "lab-algorithms", "1"))
                 .isPresent();
         assertThat(BoundaryPolicy.moduleViolation(":platform:app", "org.junit", "junit-bom", "6")).isEmpty();
     }

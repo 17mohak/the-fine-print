@@ -7,35 +7,35 @@ import java.util.Optional;
  *
  * <p>Rules (IMPLEMENTATION_ROADMAP P0 acceptance; ARCHITECTURE_OVERVIEW section 2):
  * <ol>
- *   <li>No project outside {@code :cia} may resolve any {@code cia} project or {@code cia-*} artefact on any
- *       classpath. Track C code must never reach the platform runtime classpath.</li>
+ *   <li>No project outside {@code :lab} may resolve any {@code lab} project or {@code lab-*} artefact on any
+ *       classpath. Lab code must never reach the platform runtime classpath.</li>
  *   <li>A domain module ({@code :platform:domains:*}) may not resolve another domain module, directly or
  *       transitively.</li>
  * </ol>
  */
 public final class BoundaryPolicy {
 
-    /** Reserved Maven group for any future Track C artefacts. */
-    public static final String CIA_GROUP = "com.thefineprint.cia";
+    /** Reserved Maven group for any future lab artefacts. */
+    public static final String LAB_GROUP = "com.thefineprint.lab";
 
     static final String DOMAINS_PREFIX = ":platform:domains:";
 
     private BoundaryPolicy() {
     }
 
-    /** True if the Gradle project path is part of the isolated CIA track. */
-    public static boolean isCiaProject(String projectPath) {
+    /** True if the Gradle project path is part of the isolated algorithm lab. */
+    public static boolean isLabProject(String projectPath) {
         for (String segment : projectPath.split(":")) {
-            if (isCiaName(segment)) {
+            if (isLabName(segment)) {
                 return true;
             }
         }
         return false;
     }
 
-    /** True if an external module coordinate belongs to the isolated CIA track. */
-    public static boolean isCiaModule(String group, String name) {
-        return group.equals(CIA_GROUP) || group.startsWith(CIA_GROUP + ".") || isCiaName(name);
+    /** True if an external module coordinate belongs to the isolated algorithm lab. */
+    public static boolean isLabModule(String group, String name) {
+        return group.equals(LAB_GROUP) || group.startsWith(LAB_GROUP + ".") || isLabName(name);
     }
 
     /** Returns the domain-module path that contains {@code projectPath}, if any. */
@@ -56,9 +56,9 @@ public final class BoundaryPolicy {
      * or empty if the dependency is allowed.
      */
     public static Optional<String> projectViolation(String owner, String dependencyPath) {
-        if (isCiaProject(dependencyPath)) {
-            return Optional.of(owner + " resolves CIA project " + dependencyPath
-                    + " (platform must never depend on cia-*; D-19/D-22)");
+        if (isLabProject(dependencyPath)) {
+            return Optional.of(owner + " resolves lab project " + dependencyPath
+                    + " (platform must never depend on lab-*; D-19/D-22)");
         }
         Optional<String> ownerDomain = domainOf(owner);
         Optional<String> depDomain = domainOf(dependencyPath);
@@ -71,14 +71,14 @@ public final class BoundaryPolicy {
 
     /** Returns a violation message if {@code owner} may not depend on the external module, else empty. */
     public static Optional<String> moduleViolation(String owner, String group, String name, String version) {
-        if (isCiaModule(group, name)) {
-            return Optional.of(owner + " resolves CIA artefact " + group + ":" + name + ":" + version
-                    + " (platform must never depend on cia-*; D-19/D-22)");
+        if (isLabModule(group, name)) {
+            return Optional.of(owner + " resolves lab artefact " + group + ":" + name + ":" + version
+                    + " (platform must never depend on lab-*; D-19/D-22)");
         }
         return Optional.empty();
     }
 
-    private static boolean isCiaName(String name) {
-        return name.equals("cia") || name.startsWith("cia-");
+    private static boolean isLabName(String name) {
+        return name.equals("lab") || name.startsWith("lab-");
     }
 }

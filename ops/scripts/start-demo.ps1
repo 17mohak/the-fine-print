@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Starts the CIA-3 Evidence Integrity Lab demo (cia-demo) on loopback and opens it in the default browser.
+  Starts the lab-3 Evidence Integrity Lab demo (lab-demo) on loopback and opens it in the default browser.
 
 .DESCRIPTION
   - Finds the repository root from this script's location.
@@ -39,8 +39,8 @@ function Stop-WithError([string]$Message) {
 
 # ---------- Repository root ----------
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-if (-not (Test-Path (Join-Path $RepoRoot 'gradlew.bat')) -or -not (Test-Path (Join-Path $RepoRoot 'cia\cia-demo'))) {
-    Stop-WithError "Could not find the repository root (expected gradlew.bat and cia\cia-demo under $RepoRoot)."
+if (-not (Test-Path (Join-Path $RepoRoot 'gradlew.bat')) -or -not (Test-Path (Join-Path $RepoRoot 'lab\lab-demo'))) {
+    Stop-WithError "Could not find the repository root (expected gradlew.bat and lab\lab-demo under $RepoRoot)."
 }
 Write-Step "Repository: $RepoRoot"
 
@@ -136,10 +136,10 @@ if (-not $Port) { Stop-WithError "No free port between 8095 and 8110." }
 $Url = "http://127.0.0.1:$Port/"
 
 # ---------- Build the jar ----------
-$LibsDir = Join-Path $RepoRoot 'cia\cia-demo\build\libs'
+$LibsDir = Join-Path $RepoRoot 'lab\lab-demo\build\libs'
 function Get-DemoJar {
     if (-not (Test-Path $LibsDir)) { return $null }
-    Get-ChildItem -Path $LibsDir -Filter 'cia-demo-*.jar' |
+    Get-ChildItem -Path $LibsDir -Filter 'lab-demo-*.jar' |
         Where-Object { $_.Name -notlike '*-plain.jar' } |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
 }
@@ -148,14 +148,14 @@ if (-not $SkipBuild) {
     Write-Step "Building the demo jar (Gradle wrapper; quick when nothing has changed)..."
     Push-Location $RepoRoot
     try {
-        & (Join-Path $RepoRoot 'gradlew.bat') ':cia:cia-demo:bootJar' '--console=plain' '--quiet'
+        & (Join-Path $RepoRoot 'gradlew.bat') ':lab:lab-demo:bootJar' '--console=plain' '--quiet'
         $gradleExit = $LASTEXITCODE
     } finally { Pop-Location }
     if ($gradleExit -ne 0) {
         if (Get-DemoJar) {
             Write-Host "[demo] WARNING: the Gradle build failed (exit $gradleExit); using the existing jar." -ForegroundColor Yellow
         } else {
-            Stop-WithError "The Gradle build failed (exit $gradleExit) and no demo jar exists yet. Run .\gradlew.bat :cia:cia-demo:bootJar to see why."
+            Stop-WithError "The Gradle build failed (exit $gradleExit) and no demo jar exists yet. Run .\gradlew.bat :lab:lab-demo:bootJar to see why."
         }
     }
 }
@@ -166,8 +166,8 @@ Write-Step "Jar: $($Jar.FullName)"
 # ---------- Start the server (loopback only) ----------
 $LogDir = Join-Path $RepoRoot 'build\demo-logs'
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
-$OutLog = Join-Path $LogDir "cia-demo-$Port.out.log"
-$ErrLog = Join-Path $LogDir "cia-demo-$Port.err.log"
+$OutLog = Join-Path $LogDir "lab-demo-$Port.out.log"
+$ErrLog = Join-Path $LogDir "lab-demo-$Port.err.log"
 
 $JavaArgs = @('-jar', "`"$($Jar.FullName)`"", '--server.address=127.0.0.1', "--server.port=$Port")
 Write-Step "Starting the server on $Url (loopback only)..."

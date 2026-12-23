@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Summarise Gradle JUnit XML results for the graded modules into a Markdown report.
 
-Usage: ./gradlew :cia:cia-algorithms:test :cia:cia-bench:test :cia:cia-demo:test
-       python ops/scripts/summarise_tests.py > docs/cia/evidence/test-report.md
+Usage: ./gradlew :lab:lab-algorithms:test :lab:lab-bench:test :lab:lab-demo:test
+       python ops/scripts/summarise_tests.py > docs/lab/evidence/test-report.md
 """
 import glob, os, platform, re, sys, xml.etree.ElementTree as ET
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-files = sorted(glob.glob(os.path.join(ROOT, "cia", "*", "build", "test-results", "test", "*.xml")))
+files = sorted(glob.glob(os.path.join(ROOT, "lab", "*", "build", "test-results", "test", "*.xml")))
 if not files:
     sys.exit("No test results found. Run the Gradle test tasks first.")
 tot = fail = skip = 0
 out = []
 by_mod = {}
 for f in files:
-    mod = f.replace("\\", "/").split("/cia/")[1].split("/")[0]
+    mod = f.replace("\\", "/").split("/lab/")[1].split("/")[0]
     r = ET.parse(f).getroot()
     cases = [(c.get("name"), float(c.get("time", 0)), c.find("failure") is not None or c.find("error") is not None,
               c.find("skipped") is not None) for c in r.iter("testcase")]

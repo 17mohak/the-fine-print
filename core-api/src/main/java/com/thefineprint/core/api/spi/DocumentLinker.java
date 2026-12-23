@@ -6,7 +6,7 @@ import java.util.UUID;
 
 /**
  * Groups one user's documents into families (one agreement) from identifier links
- * (SYSTEM_DESIGN section 3, cross-document relations; CIA matrix A4).
+ * (SYSTEM_DESIGN section 3, cross-document relations).
  *
  * <p><b>Contract</b>
  * <ul>
@@ -21,7 +21,7 @@ import java.util.UUID;
  * </ul>
  *
  * <p><b>Implementations:</b> none in P0. The production default is simple connected components (P1+);
- * assessed implementations are Track C only.
+ * in-house implementations are lab only.
  */
 public interface DocumentLinker {
 

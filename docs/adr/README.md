@@ -1,7 +1,7 @@
 # Architecture decision records
 
 Conventions: [ADR-0001](0001-decision-record-conventions.md). Template: [0000-template.md](0000-template.md).
-Owner decisions and authorisations live in [`DECISION_LOG.md`](../../DECISION_LOG.md); ADRs never override it.
+Owner decisions and authorisations live in [`DECISION_LOG.md`](../DECISION_LOG.md); ADRs never override it.
 
 | ADR | Title | Status |
 |---|---|---|

@@ -16,7 +16,7 @@ info:
 
     Resource groups planned in later phases (not defined here): documents, agreements, understand, provenance,
     commitments, cases, knowledge, account. `/algo/*` endpoints never belong to this API (they exist only in the
-    separate cia-demo application, which is not authorised).
+    separate lab-demo application, which is not authorised).
 servers:
   - url: /api/v1
     description: Same-origin, versioned base path

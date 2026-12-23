@@ -53,6 +53,6 @@ domainModules.forEach { include(":platform:domains:$it") }
 // Mechanical architecture checks (ArchUnit) over the platform classpath.
 include(":architecture-tests")
 
-// Isolated academic track (Track C, authorised by D-31). The platform must never depend on these modules:
+// Isolated academic track (lab, authorised by D-31). The platform must never depend on these modules:
 // verifyBoundaries (build-logic) and ArchUnit enforce it.
-include(":cia:cia-algorithms", ":cia:cia-bench", ":cia:cia-demo")
+include(":lab:lab-algorithms", ":lab:lab-bench", ":lab:lab-demo")
