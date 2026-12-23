@@ -23,7 +23,8 @@ final class ClauseSegmenter {
         }
     }
 
-    private static final Pattern LABEL = Pattern.compile("^\\s*(\\d+(?:\\.\\d+)*)[.)]?\\s+");
+    private static final Pattern LABEL = Pattern
+            .compile("^\\s*+(\\d{1,9}+(?:\\.\\d{1,9}+){0,8})[.)]?\\s+");
 
     private ClauseSegmenter() {
     }

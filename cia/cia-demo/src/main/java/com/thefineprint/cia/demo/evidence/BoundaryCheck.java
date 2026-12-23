@@ -30,6 +30,7 @@ final class BoundaryCheck {
     enum Status {
         SAFE,
         SPLITS_CHARACTER,
+        SPLITS_WORD,
         CANNOT_ESTABLISH
     }
 
@@ -110,6 +111,12 @@ final class BoundaryCheck {
             return new Finding(Status.CANNOT_ESTABLISH, "the neighbouring text is in a script ("
                     + uncovered.name().toLowerCase(Locale.ROOT) + ") whose character boundaries this check does not cover");
         }
+        if (isWordPart(before) && isWordPart(after)) {
+            return new Finding(Status.SPLITS_WORD, "it would cut a word or a number in two");
+        }
+        if (splitsGroupedNumber(text, b)) {
+            return new Finding(Status.SPLITS_WORD, "it would cut a number at its separator");
+        }
         return new Finding(Status.SAFE, "");
     }
 
@@ -121,6 +128,24 @@ final class BoundaryCheck {
         int type = Character.getType(cp);
         return type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK
                 || type == Character.ENCLOSING_MARK;
+    }
+
+    /** Letters, digits and the marks attached to them: two of these side by side are inside one word or number. */
+    private static boolean isWordPart(int cp) {
+        return Character.isLetterOrDigit(cp) || isCombiningMark(cp);
+    }
+
+    /** A boundary beside the "," or "." of 15,000 or 1.5 falls inside a number, although neither side looks like it. */
+    private static boolean splitsGroupedNumber(int[] text, int b) {
+        boolean beforeSeparator = isSeparator(text[b]) && Character.isDigit(text[b - 1])
+                && b + 1 < text.length && Character.isDigit(text[b + 1]);
+        boolean afterSeparator = isSeparator(text[b - 1]) && Character.isDigit(text[b])
+                && b >= 2 && Character.isDigit(text[b - 2]);
+        return beforeSeparator || afterSeparator;
+    }
+
+    private static boolean isSeparator(int cp) {
+        return cp == ',' || cp == '.';
     }
 
     private static boolean isEmojiModifier(int cp) {

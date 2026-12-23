@@ -34,6 +34,27 @@ class BoundaryCheckTest {
     }
 
     @Test
+    void aMatchInsideALongerWordOrNumberIsASplit() {
+        // "covered" used to verify against "uncovered", and "30 days" against "130 days".
+        assertThat(startOf("uncovered", "covered")).isEqualTo(Status.SPLITS_WORD);
+        assertThat(startOf("130 days", "30 days")).isEqualTo(Status.SPLITS_WORD);
+        assertThat(endOf("renewals", "renewal")).isEqualTo(Status.SPLITS_WORD);
+        assertThat(startOf("₹15,000 applies", "000")).as("after a thousands separator").isEqualTo(Status.SPLITS_WORD);
+        assertThat(endOf("₹15,000", "15")).as("before a thousands separator").isEqualTo(Status.SPLITS_WORD);
+        assertThat(endOf("1.5 years", "1")).isEqualTo(Status.SPLITS_WORD);
+        assertThat(startOf("दावे", "वे")).as("middle of a Devanagari word").isEqualTo(Status.SPLITS_WORD);
+    }
+
+    @Test
+    void punctuationSymbolsAndHyphensStillEndAWord() {
+        assertThat(startOf("₹500", "500")).isEqualTo(Status.SAFE);
+        assertThat(endOf("within 30 days.", "days")).isEqualTo(Status.SAFE);
+        assertThat(endOf("Clause 4, then", "4")).isEqualTo(Status.SAFE);
+        // A known limit: presence is not meaning, and a hyphenated negation still matches.
+        assertThat(startOf("non-covered", "covered")).isEqualTo(Status.SAFE);
+    }
+
+    @Test
     void consonantSeparatedFromItsVowelSignIsASplit() {
         // The discovered defect: "न" matched inside "नि" (न + U+093F DEVANAGARI VOWEL SIGN I).
         assertThat(endOf("नियम", "न")).isEqualTo(Status.SPLITS_CHARACTER);
@@ -49,8 +70,8 @@ class BoundaryCheckTest {
         assertThat(endOf(ksha, "क्")).as("after the virama, before the consonant").isEqualTo(Status.SPLITS_CHARACTER);
         assertThat(startOf(ksha, "ष")).as("consonant after a virama").isEqualTo(Status.SPLITS_CHARACTER);
         assertThat(endOf("शर्तें", "शर्त")).as("conjunct word losing its vowel sign").isEqualTo(Status.SPLITS_CHARACTER);
-        assertThat(startOf("शर्तें", "र्तें")).as("after श, a real syllable boundary")
-                .isEqualTo(Status.SAFE);
+        assertThat(startOf("शर्तें", "र्तें")).as("after श: a syllable boundary, but still inside the word")
+                .isEqualTo(Status.SPLITS_WORD);
         assertThat(endOf("शर्तें", "शर")).as("र followed by virama").isEqualTo(Status.SPLITS_CHARACTER);
     }
 

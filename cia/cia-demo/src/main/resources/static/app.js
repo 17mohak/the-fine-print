@@ -60,6 +60,8 @@ const EVIDENCE_EXAMPLES = {
   // "दावे की सूचना 30 दिनों के भीतर" in clause 5.1, whose wording is in the Hindi part of the library.
   hindi: [POLICY_HI, "दावे की सूचना 30 दिनों"
     + " के भीतर"],
+  // "newal" occurs only inside "renewal": the letters are there, the quotation is not.
+  partword: [POLICY_EN, "newal"],
   // "दाव" without its vowel sign: the code points occur inside "दावे", but the match would split a character.
   syllable: [POLICY_HI, "दाव"],
 };
@@ -150,7 +152,7 @@ evidenceForm.addEventListener("submit", async (event) => {
 const VERDICT_VIEW = {
   VERIFIED: ["found", "✓", "Verified: the quotation occurs exactly once"],
   AMBIGUOUS: ["caution", "≡", "Occurs more than once: not uniquely verified"],
-  BOUNDARY_NOT_ESTABLISHED: ["rejected", "✕", "Not verified: character boundaries not established"],
+  BOUNDARY_NOT_ESTABLISHED: ["rejected", "✕", "Not verified: the match starts or ends inside a word or character"],
   NOT_FOUND: ["missing", "∅", "Not found: the source does not contain this exact quotation"],
 };
 
@@ -219,7 +221,7 @@ function buildEvidencePaper(sourceText, result) {
       const text = symbols.slice(i, j).join("");
       if (markOf[i] === 2) out.push(el("mark", { text }));
       else if (markOf[i] === 1) out.push(el("mark", { className: "rejected", text,
-        attrs: { title: "Rejected: starts or ends inside a character" } }));
+        attrs: { title: "Rejected: starts or ends inside a word or character" } }));
       else out.push(document.createTextNode(text));
       i = j;
     }

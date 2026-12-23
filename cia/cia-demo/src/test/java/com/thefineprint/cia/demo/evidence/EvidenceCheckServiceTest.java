@@ -247,4 +247,19 @@ class EvidenceCheckServiceTest {
         }
         throw new AssertionError("no false positive found");
     }
+
+    @Test
+    void lettersFoundInsideALongerWordAreNotAQuotation() {
+        EvidenceCheckResponse r = check("Pre-existing diseases are uncovered.", "covered");
+
+        assertThat(r.verification().verdict()).isEqualTo(QuoteVerdict.BOUNDARY_NOT_ESTABLISHED);
+        assertThat(r.verification().matchClass()).isEqualTo(MatchClass.MISALIGNED);
+    }
+
+    @Test
+    void aVeryLongDottedLabelDoesNotOverflowTheStack() {
+        EvidenceCheckResponse r = check("1" + ".1".repeat(40_000) + " x", "x");
+
+        assertThat(r.clauses()).hasSize(1);
+    }
 }

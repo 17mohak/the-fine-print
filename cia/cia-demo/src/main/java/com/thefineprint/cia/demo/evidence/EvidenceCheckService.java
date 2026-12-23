@@ -56,8 +56,9 @@ public class EvidenceCheckService {
                     + "(KmpQuoteVerifier). Text is matched exactly as entered: no Unicode normalisation, case folding "
                     + "or whitespace folding.",
             "Each occurrence's start and end are checked conservatively for combining marks, viramas (conjuncts), "
-                    + "joiners and CR LF, in Latin, Greek, Cyrillic and nine Indic scripts. This is not full Unicode "
-                    + "grapheme segmentation. An occurrence whose boundaries cannot be established is not accepted.",
+                    + "joiners and CR LF, and for cuts through a word or a number, in Latin, Greek, Cyrillic and nine "
+                    + "Indic scripts. This is not full Unicode grapheme or word segmentation. An occurrence whose "
+                    + "boundaries cannot be established is not accepted.",
             "Clauses are the non-blank lines of the source; a leading number such as 4.2 becomes the clause id "
                     + "(a simple heuristic).",
             "Stage 2 fingerprints each clause's exact wording (SHA-256), screens the fingerprint with the assessed "
@@ -203,7 +204,7 @@ public class EvidenceCheckService {
         long rejected = v.occurrences().size() - accepted.size();
         String rejectedNote = rejected == 0 ? null : rejected + " further occurrence" + (rejected == 1 ? " was" : "s were")
                 + " rejected because " + (rejected == 1 ? "its" : "their")
-                + " character boundaries could not be established.";
+                + " boundaries could not be established.";
 
         List<String> verifiedStatements = new ArrayList<>();
         String verifiedStatus;
@@ -224,8 +225,8 @@ public class EvidenceCheckService {
             case BOUNDARY_NOT_ESTABLISHED -> {
                 verifiedStatus = "Not verified";
                 verifiedStatements.add("The quotation's code points occur in the source, but no occurrence starts and "
-                        + "ends on established character boundaries (for example, it would cut a consonant from its "
-                        + "vowel sign). It is not presented as verified.");
+                        + "ends on established boundaries (for example, it would cut a word, a number, or a "
+                        + "consonant from its vowel sign). It is not presented as verified.");
             }
             default -> {
                 verifiedStatus = "Not found";
