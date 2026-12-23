@@ -7,15 +7,15 @@
 > Task :core-api:processResources NO-SOURCE
 > Task :core-api:classes UP-TO-DATE
 > Task :core-api:jar UP-TO-DATE
-> Task :lab:lab-algorithms:compileJava UP-TO-DATE
-> Task :lab:lab-algorithms:processResources NO-SOURCE
-> Task :lab:lab-algorithms:classes UP-TO-DATE
-> Task :lab:lab-algorithms:jar UP-TO-DATE
-> Task :lab:lab-bench:compileJava UP-TO-DATE
-> Task :lab:lab-bench:processResources NO-SOURCE
-> Task :lab:lab-bench:classes UP-TO-DATE
+> Task :cia:cia-algorithms:compileJava UP-TO-DATE
+> Task :cia:cia-algorithms:processResources NO-SOURCE
+> Task :cia:cia-algorithms:classes UP-TO-DATE
+> Task :cia:cia-algorithms:jar UP-TO-DATE
+> Task :cia:cia-bench:compileJava UP-TO-DATE
+> Task :cia:cia-bench:processResources NO-SOURCE
+> Task :cia:cia-bench:classes UP-TO-DATE
 
-> Task :lab:lab-bench:jmh
+> Task :cia:cia-bench:jmh
 # JMH version: 1.37
 # VM version: JDK 21.0.4, Java HotSpot(TM) 64-Bit Server VM, 21.0.4+8-LTS-274
 # VM invoker: C:\Program Files\Java\jdk-21\bin\java.exe
@@ -26,7 +26,7 @@
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.batchBfs
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.batchBfs
 # Parameters: (nodes = 10000)
 
 # Run progress: 0.00% complete, ETA 00:03:12
@@ -52,7 +52,7 @@ Iteration   4: 226.072 us/op
 Iteration   5: 214.169 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.batchBfs":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.batchBfs":
   221.625 ±(99.9%) 11.835 us/op [Average]
   (min, avg, max) = (208.692, 221.625, 235.802), stdev = 7.828
   CI (99.9%): [209.790, 233.461] (assumes normal distribution)
@@ -68,7 +68,7 @@ Result "com.thefineprint.lab.bench.LinkingBenchmark.batchBfs":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.batchBfs
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.batchBfs
 # Parameters: (nodes = 100000)
 
 # Run progress: 8.33% complete, ETA 00:03:11
@@ -94,7 +94,7 @@ Iteration   4: 7603.816 us/op
 Iteration   5: 7696.447 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.batchBfs":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.batchBfs":
   7659.206 ±(99.9%) 906.778 us/op [Average]
   (min, avg, max) = (6285.990, 7659.206, 8373.051), stdev = 599.778
   CI (99.9%): [6752.428, 8565.984] (assumes normal distribution)
@@ -110,7 +110,7 @@ Result "com.thefineprint.lab.bench.LinkingBenchmark.batchBfs":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.batchBfs
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.batchBfs
 # Parameters: (nodes = 1000000)
 
 # Run progress: 16.67% complete, ETA 00:02:54
@@ -136,7 +136,7 @@ Iteration   4: 162892.486 us/op
 Iteration   5: 160845.057 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.batchBfs":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.batchBfs":
   174586.698 ±(99.9%) 18652.903 us/op [Average]
   (min, avg, max) = (160845.057, 174586.698, 203417.520), stdev = 12337.740
   CI (99.9%): [155933.795, 193239.601] (assumes normal distribution)
@@ -152,7 +152,7 @@ Result "com.thefineprint.lab.bench.LinkingBenchmark.batchBfs":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.batchDsu
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.batchDsu
 # Parameters: (nodes = 10000)
 
 # Run progress: 25.00% complete, ETA 00:02:39
@@ -178,7 +178,7 @@ Iteration   4: 106.936 us/op
 Iteration   5: 107.761 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.batchDsu":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.batchDsu":
   109.806 ±(99.9%) 3.552 us/op [Average]
   (min, avg, max) = (106.547, 109.806, 114.317), stdev = 2.349
   CI (99.9%): [106.254, 113.358] (assumes normal distribution)
@@ -194,7 +194,7 @@ Result "com.thefineprint.lab.bench.LinkingBenchmark.batchDsu":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.batchDsu
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.batchDsu
 # Parameters: (nodes = 100000)
 
 # Run progress: 33.33% complete, ETA 00:02:21
@@ -220,7 +220,7 @@ Iteration   4: 2600.359 us/op
 Iteration   5: 2715.765 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.batchDsu":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.batchDsu":
   2581.704 ±(99.9%) 133.101 us/op [Average]
   (min, avg, max) = (2443.682, 2581.704, 2715.765), stdev = 88.038
   CI (99.9%): [2448.604, 2714.805] (assumes normal distribution)
@@ -236,7 +236,7 @@ Result "com.thefineprint.lab.bench.LinkingBenchmark.batchDsu":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.batchDsu
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.batchDsu
 # Parameters: (nodes = 1000000)
 
 # Run progress: 41.67% complete, ETA 00:02:02
@@ -262,7 +262,7 @@ Iteration   4: 84109.877 us/op
 Iteration   5: 85281.458 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.batchDsu":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.batchDsu":
   89745.562 ±(99.9%) 9110.388 us/op [Average]
   (min, avg, max) = (78977.138, 89745.562, 97720.527), stdev = 6025.958
   CI (99.9%): [80635.173, 98855.950] (assumes normal distribution)
@@ -278,7 +278,7 @@ Result "com.thefineprint.lab.bench.LinkingBenchmark.batchDsu":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.incrementalBfs
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.incrementalBfs
 # Parameters: (nodes = 10000)
 
 # Run progress: 50.00% complete, ETA 00:01:46
@@ -304,7 +304,7 @@ Iteration   4: 1726.257 us/op
 Iteration   5: 1638.295 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.incrementalBfs":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.incrementalBfs":
   1702.993 ±(99.9%) 117.578 us/op [Average]
   (min, avg, max) = (1593.854, 1702.993, 1850.188), stdev = 77.771
   CI (99.9%): [1585.415, 1820.572] (assumes normal distribution)
@@ -320,7 +320,7 @@ Result "com.thefineprint.lab.bench.LinkingBenchmark.incrementalBfs":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.incrementalBfs
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.incrementalBfs
 # Parameters: (nodes = 100000)
 
 # Run progress: 58.33% complete, ETA 00:01:28
@@ -346,7 +346,7 @@ Iteration   4: 27785.984 us/op
 Iteration   5: 27504.627 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.incrementalBfs":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.incrementalBfs":
   27999.287 ±(99.9%) 1755.117 us/op [Average]
   (min, avg, max) = (26370.997, 27999.287, 30173.391), stdev = 1160.901
   CI (99.9%): [26244.170, 29754.404] (assumes normal distribution)
@@ -362,7 +362,7 @@ Result "com.thefineprint.lab.bench.LinkingBenchmark.incrementalBfs":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.incrementalBfs
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.incrementalBfs
 # Parameters: (nodes = 1000000)
 
 # Run progress: 66.67% complete, ETA 00:01:10
@@ -388,7 +388,7 @@ Iteration   4: 964422.600 us/op
 Iteration   5: 943586.550 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.incrementalBfs":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.incrementalBfs":
   984861.245 ±(99.9%) 56763.972 us/op [Average]
   (min, avg, max) = (919345.050, 984861.245, 1036429.000), stdev = 37545.853
   CI (99.9%): [928097.273, 1041625.217] (assumes normal distribution)
@@ -404,7 +404,7 @@ Result "com.thefineprint.lab.bench.LinkingBenchmark.incrementalBfs":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.incrementalDsu
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.incrementalDsu
 # Parameters: (nodes = 10000)
 
 # Run progress: 75.00% complete, ETA 00:00:56
@@ -430,7 +430,7 @@ Iteration   4: 116.710 us/op
 Iteration   5: 114.281 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.incrementalDsu":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.incrementalDsu":
   120.067 ±(99.9%) 22.311 us/op [Average]
   (min, avg, max) = (87.550, 120.067, 145.535), stdev = 14.757
   CI (99.9%): [97.757, 142.378] (assumes normal distribution)
@@ -446,7 +446,7 @@ Result "com.thefineprint.lab.bench.LinkingBenchmark.incrementalDsu":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.incrementalDsu
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.incrementalDsu
 # Parameters: (nodes = 100000)
 
 # Run progress: 83.33% complete, ETA 00:00:37
@@ -472,7 +472,7 @@ Iteration   4: 3173.495 us/op
 Iteration   5: 3145.470 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.incrementalDsu":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.incrementalDsu":
   3081.723 ±(99.9%) 98.494 us/op [Average]
   (min, avg, max) = (2995.074, 3081.723, 3178.498), stdev = 65.148
   CI (99.9%): [2983.229, 3180.216] (assumes normal distribution)
@@ -488,7 +488,7 @@ Result "com.thefineprint.lab.bench.LinkingBenchmark.incrementalDsu":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.LinkingBenchmark.incrementalDsu
+# Benchmark: com.thefineprint.cia.bench.LinkingBenchmark.incrementalDsu
 # Parameters: (nodes = 1000000)
 
 # Run progress: 91.67% complete, ETA 00:00:18
@@ -514,7 +514,7 @@ Iteration   4: 85492.242 us/op
 Iteration   5: 79579.738 us/op
 
 
-Result "com.thefineprint.lab.bench.LinkingBenchmark.incrementalDsu":
+Result "com.thefineprint.cia.bench.LinkingBenchmark.incrementalDsu":
   89075.017 ±(99.9%) 12102.553 us/op [Average]
   (min, avg, max) = (78844.815, 89075.017, 104557.730), stdev = 8005.090
   CI (99.9%): [76972.464, 101177.570] (assumes normal distribution)
@@ -548,7 +548,7 @@ LinkingBenchmark.incrementalDsu    10000  avgt   10     120.067 ±    22.311  us
 LinkingBenchmark.incrementalDsu   100000  avgt   10    3081.723 ±    98.494  us/op
 LinkingBenchmark.incrementalDsu  1000000  avgt   10   89075.017 ± 12102.553  us/op
 
-Benchmark result is saved to C:\Users\MOHAK\The Fine Print\.worktrees\submission\lab\lab-bench\results\jmh-linking-results.json
+Benchmark result is saved to C:\Users\MOHAK\The Fine Print\.worktrees\submission\cia\cia-bench\results\jmh-linking-results.json
 
 BUILD SUCCESSFUL in 3m 46s
 10 actionable tasks: 1 executed, 9 up-to-date

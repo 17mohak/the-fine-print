@@ -1,7 +1,7 @@
 [
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -67,7 +67,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -133,7 +133,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -199,7 +199,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -265,7 +265,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -331,7 +331,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -397,7 +397,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -463,7 +463,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -529,7 +529,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -595,7 +595,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -661,7 +661,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -727,7 +727,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -793,7 +793,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -859,7 +859,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -925,7 +925,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -991,7 +991,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1057,7 +1057,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1123,7 +1123,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1189,7 +1189,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1255,7 +1255,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1321,7 +1321,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1387,7 +1387,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1453,7 +1453,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1519,7 +1519,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1585,7 +1585,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1651,7 +1651,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1717,7 +1717,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1783,7 +1783,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1849,7 +1849,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1915,7 +1915,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -1981,7 +1981,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -2047,7 +2047,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -2113,7 +2113,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -2179,7 +2179,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -2245,7 +2245,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,
@@ -2311,7 +2311,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery",
+        "benchmark" : "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery",
         "mode" : "thrpt",
         "threads" : 1,
         "forks" : 2,

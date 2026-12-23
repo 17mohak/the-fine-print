@@ -1,5 +1,8 @@
 # Video runbook: Evidence Integrity Lab demonstration (about 8 minutes)
 
+> Written for the coursework recording. The counts and on-screen labels below are from that time; current counts are in
+> the [root README](../../README.md).
+
 The recording script for the CIA-3 demonstration video. It is based on [DEMO_SCRIPT.md](DEMO_SCRIPT.md) and on the
 application as it runs on branch `demo/video-ready`. The project materials ask for a demo of about 8 minutes
 ([CIA_REQUIREMENTS_MATRIX.md](CIA_REQUIREMENTS_MATRIX.md)). Every value under *Expected* was produced by the

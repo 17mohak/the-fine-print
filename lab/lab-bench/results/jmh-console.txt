@@ -8,13 +8,13 @@ Starting a Gradle Daemon, 4 stopped Daemons could not be reused, use --status fo
 > Task :core-api:processResources NO-SOURCE
 > Task :core-api:classes UP-TO-DATE
 > Task :core-api:jar UP-TO-DATE
-> Task :lab:lab-algorithms:compileJava UP-TO-DATE
-> Task :lab:lab-algorithms:processResources NO-SOURCE
-> Task :lab:lab-algorithms:classes UP-TO-DATE
-> Task :lab:lab-algorithms:jar UP-TO-DATE
+> Task :cia:cia-algorithms:compileJava UP-TO-DATE
+> Task :cia:cia-algorithms:processResources NO-SOURCE
+> Task :cia:cia-algorithms:classes UP-TO-DATE
+> Task :cia:cia-algorithms:jar UP-TO-DATE
 
-> Task :lab:lab-bench:compileJava UP-TO-DATE
-Dependency verification failed for configuration ':lab:lab-bench:compileClasspath'
+> Task :cia:cia-bench:compileJava UP-TO-DATE
+Dependency verification failed for configuration ':cia:cia-bench:compileClasspath'
 9 artifacts failed verification:
   - apache-16.pom (org.apache:apache:16) from repository MavenRepo
   - commons-math3-3.6.1.jar (org.apache.commons:commons-math3:3.6.1) from repository MavenRepo
@@ -28,7 +28,7 @@ Dependency verification failed for configuration ':lab:lab-bench:compileClasspat
 If the artifacts are trustworthy, you will need to update the gradle/verification-metadata.xml file. For more on how to do this, please refer to https://docs.gradle.org/9.9.2/userguide/dependency_verification.html#sec:troubleshooting-verification in the Gradle documentation.
 
 Open this report for more details: file:///C:/Users/MOHAK/The%20Fine%20Print/build/reports/dependency-verification/at-1795166990006/dependency-verification-report.html
-Dependency verification failed for configuration ':lab:lab-bench:annotationProcessor'
+Dependency verification failed for configuration ':cia:cia-bench:annotationProcessor'
 11 artifacts failed verification:
   - apache-16.pom (org.apache:apache:16) from repository MavenRepo
   - commons-math3-3.6.1.jar (org.apache.commons:commons-math3:3.6.1) from repository MavenRepo
@@ -45,10 +45,10 @@ If the artifacts are trustworthy, you will need to update the gradle/verificatio
 
 Open this report for more details: file:///C:/Users/MOHAK/The%20Fine%20Print/build/reports/dependency-verification/at-1795166990006/dependency-verification-report.html
 
-> Task :lab:lab-bench:processResources NO-SOURCE
-> Task :lab:lab-bench:classes UP-TO-DATE
+> Task :cia:cia-bench:processResources NO-SOURCE
+> Task :cia:cia-bench:classes UP-TO-DATE
 
-> Task :lab:lab-bench:jmh
+> Task :cia:cia-bench:jmh
 # JMH version: 1.37
 # VM version: JDK 21.0.4, Java HotSpot(TM) 64-Bit Server VM, 21.0.4+8-LTS-274
 # VM invoker: C:\Program Files\Java\jdk-21\bin\java.exe
@@ -59,7 +59,7 @@ Open this report for more details: file:///C:/Users/MOHAK/The%20Fine%20Print/bui
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomInsert
 # Parameters: (bitsPerElement = 6, elements = 10000)
 
 # Run progress: 0.00% complete, ETA 00:07:30
@@ -71,7 +71,7 @@ Iteration   2: 23.123 ops/us
 Iteration   3: 23.227 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert":
   22.826 ±(99.9%) 11.064 ops/us [Average]
   (min, avg, max) = (22.129, 22.826, 23.227), stdev = 0.606
   CI (99.9%): [11.762, 33.890] (assumes normal distribution)
@@ -87,7 +87,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomInsert
 # Parameters: (bitsPerElement = 6, elements = 100000)
 
 # Run progress: 1.11% complete, ETA 00:08:34
@@ -99,7 +99,7 @@ Iteration   2: 19.831 ops/us
 Iteration   3: 22.745 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert":
   21.553 ±(99.9%) 27.869 ops/us [Average]
   (min, avg, max) = (19.831, 21.553, 22.745), stdev = 1.528
   CI (99.9%): [≈ 0, 49.422] (assumes normal distribution)
@@ -115,7 +115,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomInsert
 # Parameters: (bitsPerElement = 6, elements = 1000000)
 
 # Run progress: 2.22% complete, ETA 00:08:27
@@ -127,7 +127,7 @@ Iteration   2: 23.284 ops/us
 Iteration   3: 22.762 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert":
   23.278 ±(99.9%) 9.352 ops/us [Average]
   (min, avg, max) = (22.762, 23.278, 23.787), stdev = 0.513
   CI (99.9%): [13.926, 32.630] (assumes normal distribution)
@@ -143,7 +143,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomInsert
 # Parameters: (bitsPerElement = 10, elements = 10000)
 
 # Run progress: 3.33% complete, ETA 00:08:39
@@ -155,7 +155,7 @@ Iteration   2: 16.594 ops/us
 Iteration   3: 17.393 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert":
   16.546 ±(99.9%) 15.915 ops/us [Average]
   (min, avg, max) = (15.650, 16.546, 17.393), stdev = 0.872
   CI (99.9%): [0.631, 32.461] (assumes normal distribution)
@@ -171,7 +171,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomInsert
 # Parameters: (bitsPerElement = 10, elements = 100000)
 
 # Run progress: 4.44% complete, ETA 00:08:29
@@ -183,7 +183,7 @@ Iteration   2: 10.350 ops/us
 Iteration   3: 11.002 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert":
   11.193 ±(99.9%) 17.399 ops/us [Average]
   (min, avg, max) = (10.350, 11.193, 12.228), stdev = 0.954
   CI (99.9%): [≈ 0, 28.592] (assumes normal distribution)
@@ -199,7 +199,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomInsert
 # Parameters: (bitsPerElement = 10, elements = 1000000)
 
 # Run progress: 5.56% complete, ETA 00:08:20
@@ -211,7 +211,7 @@ Iteration   2: 11.847 ops/us
 Iteration   3: 12.350 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert":
   11.996 ±(99.9%) 5.612 ops/us [Average]
   (min, avg, max) = (11.792, 11.996, 12.350), stdev = 0.308
   CI (99.9%): [6.384, 17.609] (assumes normal distribution)
@@ -227,7 +227,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomInsert
 # Parameters: (bitsPerElement = 14, elements = 10000)
 
 # Run progress: 6.67% complete, ETA 00:08:22
@@ -239,7 +239,7 @@ Iteration   2: 10.168 ops/us
 Iteration   3: 11.914 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert":
   10.626 ±(99.9%) 20.629 ops/us [Average]
   (min, avg, max) = (9.796, 10.626, 11.914), stdev = 1.131
   CI (99.9%): [≈ 0, 31.255] (assumes normal distribution)
@@ -255,7 +255,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomInsert
 # Parameters: (bitsPerElement = 14, elements = 100000)
 
 # Run progress: 7.78% complete, ETA 00:08:15
@@ -267,7 +267,7 @@ Iteration   2: 12.344 ops/us
 Iteration   3: 12.445 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert":
   12.042 ±(99.9%) 11.195 ops/us [Average]
   (min, avg, max) = (11.336, 12.042, 12.445), stdev = 0.614
   CI (99.9%): [0.847, 23.237] (assumes normal distribution)
@@ -283,7 +283,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomInsert
 # Parameters: (bitsPerElement = 14, elements = 1000000)
 
 # Run progress: 8.89% complete, ETA 00:08:09
@@ -295,7 +295,7 @@ Iteration   2: 13.257 ops/us
 Iteration   3: 13.844 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomInsert":
   13.237 ±(99.9%) 11.266 ops/us [Average]
   (min, avg, max) = (12.610, 13.237, 13.844), stdev = 0.618
   CI (99.9%): [1.972, 24.503] (assumes normal distribution)
@@ -311,7 +311,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomQuery
 # Parameters: (bitsPerElement = 6, elements = 10000)
 
 # Run progress: 10.00% complete, ETA 00:08:05
@@ -323,7 +323,7 @@ Iteration   2: 28.072 ops/us
 Iteration   3: 27.432 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery":
   27.971 ±(99.9%) 9.047 ops/us [Average]
   (min, avg, max) = (27.432, 27.971, 28.409), stdev = 0.496
   CI (99.9%): [18.924, 37.018] (assumes normal distribution)
@@ -339,7 +339,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomQuery
 # Parameters: (bitsPerElement = 6, elements = 100000)
 
 # Run progress: 11.11% complete, ETA 00:07:57
@@ -351,7 +351,7 @@ Iteration   2: 28.572 ops/us
 Iteration   3: 28.628 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery":
   28.919 ±(99.9%) 10.083 ops/us [Average]
   (min, avg, max) = (28.572, 28.919, 29.557), stdev = 0.553
   CI (99.9%): [18.836, 39.002] (assumes normal distribution)
@@ -367,7 +367,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomQuery
 # Parameters: (bitsPerElement = 6, elements = 1000000)
 
 # Run progress: 12.22% complete, ETA 00:07:49
@@ -379,7 +379,7 @@ Iteration   2: 18.882 ops/us
 Iteration   3: 26.079 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery":
   23.870 ±(99.9%) 78.977 ops/us [Average]
   (min, avg, max) = (18.882, 23.870, 26.649), stdev = 4.329
   CI (99.9%): [≈ 0, 102.846] (assumes normal distribution)
@@ -395,7 +395,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomQuery
 # Parameters: (bitsPerElement = 10, elements = 10000)
 
 # Run progress: 13.33% complete, ETA 00:07:43
@@ -407,7 +407,7 @@ Iteration   2: 22.834 ops/us
 Iteration   3: 24.088 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery":
   23.720 ±(99.9%) 14.057 ops/us [Average]
   (min, avg, max) = (22.834, 23.720, 24.237), stdev = 0.770
   CI (99.9%): [9.663, 37.776] (assumes normal distribution)
@@ -423,7 +423,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomQuery
 # Parameters: (bitsPerElement = 10, elements = 100000)
 
 # Run progress: 14.44% complete, ETA 00:07:35
@@ -435,7 +435,7 @@ Iteration   2: 21.736 ops/us
 Iteration   3: 21.937 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery":
   21.484 ±(99.9%) 11.274 ops/us [Average]
   (min, avg, max) = (20.780, 21.484, 21.937), stdev = 0.618
   CI (99.9%): [10.210, 32.759] (assumes normal distribution)
@@ -451,7 +451,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomQuery
 # Parameters: (bitsPerElement = 10, elements = 1000000)
 
 # Run progress: 15.56% complete, ETA 00:07:28
@@ -463,7 +463,7 @@ Iteration   2: 21.979 ops/us
 Iteration   3: 20.701 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery":
   21.517 ±(99.9%) 12.926 ops/us [Average]
   (min, avg, max) = (20.701, 21.517, 21.979), stdev = 0.709
   CI (99.9%): [8.591, 34.443] (assumes normal distribution)
@@ -479,7 +479,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomQuery
 # Parameters: (bitsPerElement = 14, elements = 10000)
 
 # Run progress: 16.67% complete, ETA 00:07:22
@@ -491,7 +491,7 @@ Iteration   2: 20.913 ops/us
 Iteration   3: 20.786 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery":
   20.583 ±(99.9%) 8.499 ops/us [Average]
   (min, avg, max) = (20.050, 20.583, 20.913), stdev = 0.466
   CI (99.9%): [12.084, 29.082] (assumes normal distribution)
@@ -507,7 +507,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomQuery
 # Parameters: (bitsPerElement = 14, elements = 100000)
 
 # Run progress: 17.78% complete, ETA 00:07:15
@@ -519,7 +519,7 @@ Iteration   2: 20.393 ops/us
 Iteration   3: 18.943 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery":
   19.791 ±(99.9%) 13.788 ops/us [Average]
   (min, avg, max) = (18.943, 19.791, 20.393), stdev = 0.756
   CI (99.9%): [6.003, 33.579] (assumes normal distribution)
@@ -535,7 +535,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.bloomQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.bloomQuery
 # Parameters: (bitsPerElement = 14, elements = 1000000)
 
 # Run progress: 18.89% complete, ETA 00:07:08
@@ -547,7 +547,7 @@ Iteration   2: 17.499 ops/us
 Iteration   3: 17.509 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.bloomQuery":
   17.560 ±(99.9%) 1.791 ops/us [Average]
   (min, avg, max) = (17.499, 17.560, 17.673), stdev = 0.098
   CI (99.9%): [15.769, 19.351] (assumes normal distribution)
@@ -563,7 +563,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.bloomQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert
 # Parameters: (bitsPerElement = 6, elements = 10000)
 
 # Run progress: 20.00% complete, ETA 00:07:02
@@ -575,7 +575,7 @@ Iteration   2: 56.978 ops/us
 Iteration   3: 60.414 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert":
   61.725 ±(99.9%) 100.717 ops/us [Average]
   (min, avg, max) = (56.978, 61.725, 67.783), stdev = 5.521
   CI (99.9%): [≈ 0, 162.442] (assumes normal distribution)
@@ -591,7 +591,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert
 # Parameters: (bitsPerElement = 6, elements = 100000)
 
 # Run progress: 21.11% complete, ETA 00:06:56
@@ -603,7 +603,7 @@ Iteration   2: 62.718 ops/us
 Iteration   3: 64.843 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert":
   64.925 ±(99.9%) 41.037 ops/us [Average]
   (min, avg, max) = (62.718, 64.925, 67.215), stdev = 2.249
   CI (99.9%): [23.889, 105.962] (assumes normal distribution)
@@ -619,7 +619,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert
 # Parameters: (bitsPerElement = 6, elements = 1000000)
 
 # Run progress: 22.22% complete, ETA 00:06:50
@@ -631,7 +631,7 @@ Iteration   2: 67.025 ops/us
 Iteration   3: 69.181 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert":
   64.151 ±(99.9%) 126.439 ops/us [Average]
   (min, avg, max) = (56.245, 64.151, 69.181), stdev = 6.931
   CI (99.9%): [≈ 0, 190.589] (assumes normal distribution)
@@ -647,7 +647,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert
 # Parameters: (bitsPerElement = 10, elements = 10000)
 
 # Run progress: 23.33% complete, ETA 00:06:44
@@ -659,7 +659,7 @@ Iteration   2: 69.418 ops/us
 Iteration   3: 71.975 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert":
   70.328 ±(99.9%) 26.067 ops/us [Average]
   (min, avg, max) = (69.418, 70.328, 71.975), stdev = 1.429
   CI (99.9%): [44.261, 96.395] (assumes normal distribution)
@@ -675,7 +675,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert
 # Parameters: (bitsPerElement = 10, elements = 100000)
 
 # Run progress: 24.44% complete, ETA 00:06:37
@@ -687,7 +687,7 @@ Iteration   2: 70.607 ops/us
 Iteration   3: 69.404 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert":
   69.415 ±(99.9%) 21.655 ops/us [Average]
   (min, avg, max) = (68.233, 69.415, 70.607), stdev = 1.187
   CI (99.9%): [47.759, 91.070] (assumes normal distribution)
@@ -703,7 +703,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert
 # Parameters: (bitsPerElement = 10, elements = 1000000)
 
 # Run progress: 25.56% complete, ETA 00:06:31
@@ -715,7 +715,7 @@ Iteration   2: 53.461 ops/us
 Iteration   3: 55.643 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert":
   60.309 ±(99.9%) 182.989 ops/us [Average]
   (min, avg, max) = (53.461, 60.309, 71.822), stdev = 10.030
   CI (99.9%): [≈ 0, 243.297] (assumes normal distribution)
@@ -731,7 +731,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert
 # Parameters: (bitsPerElement = 14, elements = 10000)
 
 # Run progress: 26.67% complete, ETA 00:06:25
@@ -743,7 +743,7 @@ Iteration   2: 59.864 ops/us
 Iteration   3: 62.031 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert":
   59.351 ±(99.9%) 54.186 ops/us [Average]
   (min, avg, max) = (56.158, 59.351, 62.031), stdev = 2.970
   CI (99.9%): [5.165, 113.537] (assumes normal distribution)
@@ -759,7 +759,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert
 # Parameters: (bitsPerElement = 14, elements = 100000)
 
 # Run progress: 27.78% complete, ETA 00:06:19
@@ -771,7 +771,7 @@ Iteration   2: 60.414 ops/us
 Iteration   3: 70.413 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert":
   65.858 ±(99.9%) 92.284 ops/us [Average]
   (min, avg, max) = (60.414, 65.858, 70.413), stdev = 5.058
   CI (99.9%): [≈ 0, 158.142] (assumes normal distribution)
@@ -787,7 +787,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert
 # Parameters: (bitsPerElement = 14, elements = 1000000)
 
 # Run progress: 28.89% complete, ETA 00:06:13
@@ -799,7 +799,7 @@ Iteration   2: 66.344 ops/us
 Iteration   3: 63.333 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetInsert":
   66.373 ±(99.9%) 55.730 ops/us [Average]
   (min, avg, max) = (63.333, 66.373, 69.442), stdev = 3.055
   CI (99.9%): [10.643, 122.103] (assumes normal distribution)
@@ -815,7 +815,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetInsert":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery
 # Parameters: (bitsPerElement = 6, elements = 10000)
 
 # Run progress: 30.00% complete, ETA 00:06:07
@@ -827,7 +827,7 @@ Iteration   2: 242.622 ops/us
 Iteration   3: 244.659 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery":
   245.831 ±(99.9%) 71.671 ops/us [Average]
   (min, avg, max) = (242.622, 245.831, 250.212), stdev = 3.929
   CI (99.9%): [174.160, 317.502] (assumes normal distribution)
@@ -843,7 +843,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery
 # Parameters: (bitsPerElement = 6, elements = 100000)
 
 # Run progress: 31.11% complete, ETA 00:06:01
@@ -855,7 +855,7 @@ Iteration   2: 255.434 ops/us
 Iteration   3: 254.448 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery":
   254.956 ±(99.9%) 9.005 ops/us [Average]
   (min, avg, max) = (254.448, 254.956, 255.434), stdev = 0.494
   CI (99.9%): [245.951, 263.960] (assumes normal distribution)
@@ -871,7 +871,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery
 # Parameters: (bitsPerElement = 6, elements = 1000000)
 
 # Run progress: 32.22% complete, ETA 00:05:55
@@ -883,7 +883,7 @@ Iteration   2: 212.676 ops/us
 Iteration   3: 215.232 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery":
   213.641 ±(99.9%) 25.335 ops/us [Average]
   (min, avg, max) = (212.676, 213.641, 215.232), stdev = 1.389
   CI (99.9%): [188.306, 238.976] (assumes normal distribution)
@@ -899,7 +899,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery
 # Parameters: (bitsPerElement = 10, elements = 10000)
 
 # Run progress: 33.33% complete, ETA 00:05:49
@@ -911,7 +911,7 @@ Iteration   2: 248.885 ops/us
 Iteration   3: 203.283 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery":
   234.138 ±(99.9%) 487.654 ops/us [Average]
   (min, avg, max) = (203.283, 234.138, 250.245), stdev = 26.730
   CI (99.9%): [≈ 0, 721.792] (assumes normal distribution)
@@ -927,7 +927,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery
 # Parameters: (bitsPerElement = 10, elements = 100000)
 
 # Run progress: 34.44% complete, ETA 00:05:43
@@ -939,7 +939,7 @@ Iteration   2: 249.222 ops/us
 Iteration   3: 257.161 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery":
   251.243 ±(99.9%) 95.059 ops/us [Average]
   (min, avg, max) = (247.346, 251.243, 257.161), stdev = 5.211
   CI (99.9%): [156.184, 346.302] (assumes normal distribution)
@@ -955,7 +955,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery
 # Parameters: (bitsPerElement = 10, elements = 1000000)
 
 # Run progress: 35.56% complete, ETA 00:05:37
@@ -967,7 +967,7 @@ Iteration   2: 212.273 ops/us
 Iteration   3: 211.496 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery":
   209.848 ±(99.9%) 64.742 ops/us [Average]
   (min, avg, max) = (205.775, 209.848, 212.273), stdev = 3.549
   CI (99.9%): [145.106, 274.590] (assumes normal distribution)
@@ -983,7 +983,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery
 # Parameters: (bitsPerElement = 14, elements = 10000)
 
 # Run progress: 36.67% complete, ETA 00:05:31
@@ -995,7 +995,7 @@ Iteration   2: 245.161 ops/us
 Iteration   3: 249.837 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery":
   251.069 ±(99.9%) 120.587 ops/us [Average]
   (min, avg, max) = (245.161, 251.069, 258.208), stdev = 6.610
   CI (99.9%): [130.481, 371.656] (assumes normal distribution)
@@ -1011,7 +1011,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery
 # Parameters: (bitsPerElement = 14, elements = 100000)
 
 # Run progress: 37.78% complete, ETA 00:05:25
@@ -1023,7 +1023,7 @@ Iteration   2: 252.807 ops/us
 Iteration   3: 259.558 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery":
   255.585 ±(99.9%) 64.418 ops/us [Average]
   (min, avg, max) = (252.807, 255.585, 259.558), stdev = 3.531
   CI (99.9%): [191.167, 320.003] (assumes normal distribution)
@@ -1039,7 +1039,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery
+# Benchmark: com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery
 # Parameters: (bitsPerElement = 14, elements = 1000000)
 
 # Run progress: 38.89% complete, ETA 00:05:19
@@ -1051,7 +1051,7 @@ Iteration   2: 235.448 ops/us
 Iteration   3: 227.630 ops/us
 
 
-Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
+Result "com.thefineprint.cia.bench.BloomBenchmark.hashSetQuery":
   232.374 ±(99.9%) 76.039 ops/us [Average]
   (min, avg, max) = (227.630, 232.374, 235.448), stdev = 4.168
   CI (99.9%): [156.335, 308.413] (assumes normal distribution)
@@ -1067,7 +1067,7 @@ Result "com.thefineprint.lab.bench.BloomBenchmark.hashSetQuery":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ORDINARY, patternLength = 8, textLength = 10000)
 
 # Run progress: 40.00% complete, ETA 00:05:14
@@ -1079,7 +1079,7 @@ Iteration   2: 2.260 us/op
 Iteration   3: 2.066 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   2.029 ±(99.9%) 4.583 us/op [Average]
   (min, avg, max) = (1.762, 2.029, 2.260), stdev = 0.251
   CI (99.9%): [≈ 0, 6.612] (assumes normal distribution)
@@ -1095,7 +1095,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ORDINARY, patternLength = 8, textLength = 100000)
 
 # Run progress: 41.11% complete, ETA 00:05:08
@@ -1107,7 +1107,7 @@ Iteration   2: 15.327 us/op
 Iteration   3: 15.756 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   15.273 ±(99.9%) 9.345 us/op [Average]
   (min, avg, max) = (14.736, 15.273, 15.756), stdev = 0.512
   CI (99.9%): [5.928, 24.618] (assumes normal distribution)
@@ -1123,7 +1123,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ORDINARY, patternLength = 8, textLength = 1000000)
 
 # Run progress: 42.22% complete, ETA 00:05:02
@@ -1135,7 +1135,7 @@ Iteration   2: 182.514 us/op
 Iteration   3: 179.050 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   183.677 ±(99.9%) 96.779 us/op [Average]
   (min, avg, max) = (179.050, 183.677, 189.467), stdev = 5.305
   CI (99.9%): [86.898, 280.456] (assumes normal distribution)
@@ -1151,7 +1151,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ORDINARY, patternLength = 64, textLength = 10000)
 
 # Run progress: 43.33% complete, ETA 00:04:56
@@ -1163,7 +1163,7 @@ Iteration   2: 1.559 us/op
 Iteration   3: 1.540 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   1.603 ±(99.9%) 1.690 us/op [Average]
   (min, avg, max) = (1.540, 1.603, 1.709), stdev = 0.093
   CI (99.9%): [≈ 0, 3.293] (assumes normal distribution)
@@ -1179,7 +1179,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ORDINARY, patternLength = 64, textLength = 100000)
 
 # Run progress: 44.44% complete, ETA 00:04:50
@@ -1191,7 +1191,7 @@ Iteration   2: 15.131 us/op
 Iteration   3: 15.471 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   15.452 ±(99.9%) 5.690 us/op [Average]
   (min, avg, max) = (15.131, 15.452, 15.754), stdev = 0.312
   CI (99.9%): [9.762, 21.142] (assumes normal distribution)
@@ -1207,7 +1207,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ORDINARY, patternLength = 64, textLength = 1000000)
 
 # Run progress: 45.56% complete, ETA 00:04:44
@@ -1219,7 +1219,7 @@ Iteration   2: 2686.735 us/op
 Iteration   3: 2723.038 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   2715.749 ±(99.9%) 476.939 us/op [Average]
   (min, avg, max) = (2686.735, 2715.749, 2737.473), stdev = 26.143
   CI (99.9%): [2238.810, 3192.688] (assumes normal distribution)
@@ -1235,7 +1235,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ORDINARY, patternLength = 512, textLength = 10000)
 
 # Run progress: 46.67% complete, ETA 00:04:38
@@ -1247,7 +1247,7 @@ Iteration   2: 1.702 us/op
 Iteration   3: 1.627 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   1.667 ±(99.9%) 0.696 us/op [Average]
   (min, avg, max) = (1.627, 1.667, 1.702), stdev = 0.038
   CI (99.9%): [0.971, 2.363] (assumes normal distribution)
@@ -1263,7 +1263,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ORDINARY, patternLength = 512, textLength = 100000)
 
 # Run progress: 47.78% complete, ETA 00:04:32
@@ -1275,7 +1275,7 @@ Iteration   2: 16.092 us/op
 Iteration   3: 15.109 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   15.662 ±(99.9%) 9.176 us/op [Average]
   (min, avg, max) = (15.109, 15.662, 16.092), stdev = 0.503
   CI (99.9%): [6.486, 24.838] (assumes normal distribution)
@@ -1291,7 +1291,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ORDINARY, patternLength = 512, textLength = 1000000)
 
 # Run progress: 48.89% complete, ETA 00:04:26
@@ -1303,7 +1303,7 @@ Iteration   2: 3319.102 us/op
 Iteration   3: 3402.770 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   3286.033 ±(99.9%) 2486.858 us/op [Average]
   (min, avg, max) = (3136.228, 3286.033, 3402.770), stdev = 136.313
   CI (99.9%): [799.175, 5772.891] (assumes normal distribution)
@@ -1319,7 +1319,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ADVERSARIAL, patternLength = 8, textLength = 10000)
 
 # Run progress: 50.00% complete, ETA 00:04:20
@@ -1331,7 +1331,7 @@ Iteration   2: 7.416 us/op
 Iteration   3: 7.426 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   7.424 ±(99.9%) 0.131 us/op [Average]
   (min, avg, max) = (7.416, 7.424, 7.430), stdev = 0.007
   CI (99.9%): [7.293, 7.555] (assumes normal distribution)
@@ -1347,7 +1347,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ADVERSARIAL, patternLength = 8, textLength = 100000)
 
 # Run progress: 51.11% complete, ETA 00:04:14
@@ -1359,7 +1359,7 @@ Iteration   2: 1400.612 us/op
 Iteration   3: 1291.109 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   1319.187 ±(99.9%) 1306.971 us/op [Average]
   (min, avg, max) = (1265.839, 1319.187, 1400.612), stdev = 71.639
   CI (99.9%): [12.216, 2626.157] (assumes normal distribution)
@@ -1375,7 +1375,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ADVERSARIAL, patternLength = 8, textLength = 1000000)
 
 # Run progress: 52.22% complete, ETA 00:04:08
@@ -1387,7 +1387,7 @@ Iteration   2: 12786.401 us/op
 Iteration   3: 12632.523 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   12713.391 ±(99.9%) 1409.140 us/op [Average]
   (min, avg, max) = (12632.523, 12713.391, 12786.401), stdev = 77.240
   CI (99.9%): [11304.250, 14122.531] (assumes normal distribution)
@@ -1403,7 +1403,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ADVERSARIAL, patternLength = 64, textLength = 10000)
 
 # Run progress: 53.33% complete, ETA 00:04:02
@@ -1415,7 +1415,7 @@ Iteration   2: 100.809 us/op
 Iteration   3: 100.156 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   107.622 ±(99.9%) 225.675 us/op [Average]
   (min, avg, max) = (100.156, 107.622, 121.900), stdev = 12.370
   CI (99.9%): [≈ 0, 333.297] (assumes normal distribution)
@@ -1431,7 +1431,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ADVERSARIAL, patternLength = 64, textLength = 100000)
 
 # Run progress: 54.44% complete, ETA 00:03:56
@@ -1443,7 +1443,7 @@ Iteration   2: 4223.179 us/op
 Iteration   3: 4136.713 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   4212.828 ±(99.9%) 1304.505 us/op [Average]
   (min, avg, max) = (4136.713, 4212.828, 4278.593), stdev = 71.504
   CI (99.9%): [2908.323, 5517.333] (assumes normal distribution)
@@ -1459,7 +1459,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ADVERSARIAL, patternLength = 64, textLength = 1000000)
 
 # Run progress: 55.56% complete, ETA 00:03:50
@@ -1471,7 +1471,7 @@ Iteration   2: 43210.613 us/op
 Iteration   3: 44254.548 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   43205.869 ±(99.9%) 19175.229 us/op [Average]
   (min, avg, max) = (42152.446, 43205.869, 44254.548), stdev = 1051.059
   CI (99.9%): [24030.639, 62381.098] (assumes normal distribution)
@@ -1487,7 +1487,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ADVERSARIAL, patternLength = 512, textLength = 10000)
 
 # Run progress: 56.67% complete, ETA 00:03:44
@@ -1499,7 +1499,7 @@ Iteration   2: 2876.519 us/op
 Iteration   3: 2973.152 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   2908.332 ±(99.9%) 1024.177 us/op [Average]
   (min, avg, max) = (2875.325, 2908.332, 2973.152), stdev = 56.139
   CI (99.9%): [1884.155, 3932.509] (assumes normal distribution)
@@ -1515,7 +1515,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ADVERSARIAL, patternLength = 512, textLength = 100000)
 
 # Run progress: 57.78% complete, ETA 00:03:38
@@ -1527,7 +1527,7 @@ Iteration   2: 31313.233 us/op
 Iteration   3: 32894.265 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   32484.853 ±(99.9%) 18788.696 us/op [Average]
   (min, avg, max) = (31313.233, 32484.853, 33247.061), stdev = 1029.872
   CI (99.9%): [13696.157, 51273.549] (assumes normal distribution)
@@ -1543,7 +1543,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf
 # Parameters: (input = ADVERSARIAL, patternLength = 512, textLength = 1000000)
 
 # Run progress: 58.89% complete, ETA 00:03:33
@@ -1555,7 +1555,7 @@ Iteration   2: 350566.067 us/op
 Iteration   3: 353000.300 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
+Result "com.thefineprint.cia.bench.KmpBenchmark.jdkIndexOf":
   347890.114 ±(99.9%) 125005.240 us/op [Average]
   (min, avg, max) = (340103.975, 347890.114, 353000.300), stdev = 6851.959
   CI (99.9%): [222884.874, 472895.354] (assumes normal distribution)
@@ -1571,7 +1571,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.jdkIndexOf":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ORDINARY, patternLength = 8, textLength = 10000)
 
 # Run progress: 60.00% complete, ETA 00:03:28
@@ -1583,7 +1583,7 @@ Iteration   2: 17.741 us/op
 Iteration   3: 17.120 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   17.920 ±(99.9%) 16.458 us/op [Average]
   (min, avg, max) = (17.120, 17.920, 18.898), stdev = 0.902
   CI (99.9%): [1.462, 34.377] (assumes normal distribution)
@@ -1599,7 +1599,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ORDINARY, patternLength = 8, textLength = 100000)
 
 # Run progress: 61.11% complete, ETA 00:03:22
@@ -1611,7 +1611,7 @@ Iteration   2: 322.731 us/op
 Iteration   3: 343.327 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   333.985 ±(99.9%) 190.289 us/op [Average]
   (min, avg, max) = (322.731, 333.985, 343.327), stdev = 10.430
   CI (99.9%): [143.696, 524.274] (assumes normal distribution)
@@ -1627,7 +1627,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ORDINARY, patternLength = 8, textLength = 1000000)
 
 # Run progress: 62.22% complete, ETA 00:03:16
@@ -1639,7 +1639,7 @@ Iteration   2: 3522.346 us/op
 Iteration   3: 3289.638 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   3407.254 ±(99.9%) 2123.109 us/op [Average]
   (min, avg, max) = (3289.638, 3407.254, 3522.346), stdev = 116.375
   CI (99.9%): [1284.145, 5530.362] (assumes normal distribution)
@@ -1655,7 +1655,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ORDINARY, patternLength = 64, textLength = 10000)
 
 # Run progress: 63.33% complete, ETA 00:03:10
@@ -1667,7 +1667,7 @@ Iteration   2: 15.900 us/op
 Iteration   3: 16.325 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   16.085 ±(99.9%) 3.970 us/op [Average]
   (min, avg, max) = (15.900, 16.085, 16.325), stdev = 0.218
   CI (99.9%): [12.115, 20.056] (assumes normal distribution)
@@ -1683,7 +1683,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ORDINARY, patternLength = 64, textLength = 100000)
 
 # Run progress: 64.44% complete, ETA 00:03:04
@@ -1695,7 +1695,7 @@ Iteration   2: 179.308 us/op
 Iteration   3: 212.055 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   190.260 ±(99.9%) 344.348 us/op [Average]
   (min, avg, max) = (179.308, 190.260, 212.055), stdev = 18.875
   CI (99.9%): [≈ 0, 534.608] (assumes normal distribution)
@@ -1711,7 +1711,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ORDINARY, patternLength = 64, textLength = 1000000)
 
 # Run progress: 65.56% complete, ETA 00:02:58
@@ -1723,7 +1723,7 @@ Iteration   2: 2926.895 us/op
 Iteration   3: 2945.214 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   2918.430 ±(99.9%) 581.457 us/op [Average]
   (min, avg, max) = (2883.180, 2918.430, 2945.214), stdev = 31.872
   CI (99.9%): [2336.973, 3499.886] (assumes normal distribution)
@@ -1739,7 +1739,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ORDINARY, patternLength = 512, textLength = 10000)
 
 # Run progress: 66.67% complete, ETA 00:02:52
@@ -1751,7 +1751,7 @@ Iteration   2: 29.438 us/op
 Iteration   3: 28.011 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   26.842 ±(99.9%) 60.884 us/op [Average]
   (min, avg, max) = (23.078, 26.842, 29.438), stdev = 3.337
   CI (99.9%): [≈ 0, 87.726] (assumes normal distribution)
@@ -1767,7 +1767,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ORDINARY, patternLength = 512, textLength = 100000)
 
 # Run progress: 67.78% complete, ETA 00:02:47
@@ -1779,7 +1779,7 @@ Iteration   2: 260.642 us/op
 Iteration   3: 252.059 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   261.479 ±(99.9%) 179.997 us/op [Average]
   (min, avg, max) = (252.059, 261.479, 271.738), stdev = 9.866
   CI (99.9%): [81.482, 441.477] (assumes normal distribution)
@@ -1795,7 +1795,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ORDINARY, patternLength = 512, textLength = 1000000)
 
 # Run progress: 68.89% complete, ETA 00:02:41
@@ -1807,7 +1807,7 @@ Iteration   2: 3810.233 us/op
 Iteration   3: 4040.689 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   3990.668 ±(99.9%) 2943.591 us/op [Average]
   (min, avg, max) = (3810.233, 3990.668, 4121.081), stdev = 161.348
   CI (99.9%): [1047.077, 6934.259] (assumes normal distribution)
@@ -1823,7 +1823,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ADVERSARIAL, patternLength = 8, textLength = 10000)
 
 # Run progress: 70.00% complete, ETA 00:02:35
@@ -1835,7 +1835,7 @@ Iteration   2: 37.843 us/op
 Iteration   3: 39.691 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   38.176 ±(99.9%) 25.163 us/op [Average]
   (min, avg, max) = (36.994, 38.176, 39.691), stdev = 1.379
   CI (99.9%): [13.013, 63.339] (assumes normal distribution)
@@ -1851,7 +1851,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ADVERSARIAL, patternLength = 8, textLength = 100000)
 
 # Run progress: 71.11% complete, ETA 00:02:29
@@ -1863,7 +1863,7 @@ Iteration   2: 380.021 us/op
 Iteration   3: 398.407 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   385.907 ±(99.9%) 197.599 us/op [Average]
   (min, avg, max) = (379.294, 385.907, 398.407), stdev = 10.831
   CI (99.9%): [188.308, 583.507] (assumes normal distribution)
@@ -1879,7 +1879,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ADVERSARIAL, patternLength = 8, textLength = 1000000)
 
 # Run progress: 72.22% complete, ETA 00:02:23
@@ -1891,7 +1891,7 @@ Iteration   2: 4105.588 us/op
 Iteration   3: 3474.411 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   3892.709 ±(99.9%) 6609.264 us/op [Average]
   (min, avg, max) = (3474.411, 3892.709, 4105.588), stdev = 362.276
   CI (99.9%): [≈ 0, 10501.973] (assumes normal distribution)
@@ -1907,7 +1907,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ADVERSARIAL, patternLength = 64, textLength = 10000)
 
 # Run progress: 73.33% complete, ETA 00:02:18
@@ -1919,7 +1919,7 @@ Iteration   2: 33.751 us/op
 Iteration   3: 36.895 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   34.949 ±(99.9%) 31.018 us/op [Average]
   (min, avg, max) = (33.751, 34.949, 36.895), stdev = 1.700
   CI (99.9%): [3.931, 65.967] (assumes normal distribution)
@@ -1935,7 +1935,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ADVERSARIAL, patternLength = 64, textLength = 100000)
 
 # Run progress: 74.44% complete, ETA 00:02:12
@@ -1947,7 +1947,7 @@ Iteration   2: 382.171 us/op
 Iteration   3: 342.332 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   352.873 ±(99.9%) 468.939 us/op [Average]
   (min, avg, max) = (334.114, 352.873, 382.171), stdev = 25.704
   CI (99.9%): [≈ 0, 821.811] (assumes normal distribution)
@@ -1963,7 +1963,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ADVERSARIAL, patternLength = 64, textLength = 1000000)
 
 # Run progress: 75.56% complete, ETA 00:02:06
@@ -1975,7 +1975,7 @@ Iteration   2: 3546.228 us/op
 Iteration   3: 3731.355 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   3644.350 ±(99.9%) 1697.811 us/op [Average]
   (min, avg, max) = (3546.228, 3644.350, 3731.355), stdev = 93.063
   CI (99.9%): [1946.539, 5342.161] (assumes normal distribution)
@@ -1991,7 +1991,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ADVERSARIAL, patternLength = 512, textLength = 10000)
 
 # Run progress: 76.67% complete, ETA 00:02:00
@@ -2003,7 +2003,7 @@ Iteration   2: 36.408 us/op
 Iteration   3: 39.115 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   39.075 ±(99.9%) 48.296 us/op [Average]
   (min, avg, max) = (36.408, 39.075, 41.702), stdev = 2.647
   CI (99.9%): [≈ 0, 87.372] (assumes normal distribution)
@@ -2019,7 +2019,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ADVERSARIAL, patternLength = 512, textLength = 100000)
 
 # Run progress: 77.78% complete, ETA 00:01:54
@@ -2031,7 +2031,7 @@ Iteration   2: 360.195 us/op
 Iteration   3: 354.602 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   360.537 ±(99.9%) 111.518 us/op [Average]
   (min, avg, max) = (354.602, 360.537, 366.813), stdev = 6.113
   CI (99.9%): [249.019, 472.055] (assumes normal distribution)
@@ -2047,7 +2047,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.kmp
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.kmp
 # Parameters: (input = ADVERSARIAL, patternLength = 512, textLength = 1000000)
 
 # Run progress: 78.89% complete, ETA 00:01:49
@@ -2059,7 +2059,7 @@ Iteration   2: 3372.585 us/op
 Iteration   3: 3373.887 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
+Result "com.thefineprint.cia.bench.KmpBenchmark.kmp":
   3389.438 ±(99.9%) 512.116 us/op [Average]
   (min, avg, max) = (3372.585, 3389.438, 3421.843), stdev = 28.071
   CI (99.9%): [2877.323, 3901.554] (assumes normal distribution)
@@ -2075,7 +2075,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.kmp":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ORDINARY, patternLength = 8, textLength = 10000)
 
 # Run progress: 80.00% complete, ETA 00:01:43
@@ -2087,7 +2087,7 @@ Iteration   2: 25.649 us/op
 Iteration   3: 27.860 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   34.660 ±(99.9%) 250.601 us/op [Average]
   (min, avg, max) = (25.649, 34.660, 50.469), stdev = 13.736
   CI (99.9%): [≈ 0, 285.261] (assumes normal distribution)
@@ -2103,7 +2103,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ORDINARY, patternLength = 8, textLength = 100000)
 
 # Run progress: 81.11% complete, ETA 00:01:37
@@ -2115,7 +2115,7 @@ Iteration   2: 492.750 us/op
 Iteration   3: 498.657 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   501.229 ±(99.9%) 182.720 us/op [Average]
   (min, avg, max) = (492.750, 501.229, 512.279), stdev = 10.016
   CI (99.9%): [318.508, 683.949] (assumes normal distribution)
@@ -2131,7 +2131,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ORDINARY, patternLength = 8, textLength = 1000000)
 
 # Run progress: 82.22% complete, ETA 00:01:31
@@ -2143,7 +2143,7 @@ Iteration   2: 4909.121 us/op
 Iteration   3: 5806.427 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   5271.972 ±(99.9%) 8622.464 us/op [Average]
   (min, avg, max) = (4909.121, 5271.972, 5806.427), stdev = 472.626
   CI (99.9%): [≈ 0, 13894.436] (assumes normal distribution)
@@ -2159,7 +2159,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ORDINARY, patternLength = 64, textLength = 10000)
 
 # Run progress: 83.33% complete, ETA 00:01:26
@@ -2171,7 +2171,7 @@ Iteration   2: 32.314 us/op
 Iteration   3: 26.695 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   31.002 ±(99.9%) 69.767 us/op [Average]
   (min, avg, max) = (26.695, 31.002, 33.998), stdev = 3.824
   CI (99.9%): [≈ 0, 100.770] (assumes normal distribution)
@@ -2187,7 +2187,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ORDINARY, patternLength = 64, textLength = 100000)
 
 # Run progress: 84.44% complete, ETA 00:01:20
@@ -2199,7 +2199,7 @@ Iteration   2: 386.751 us/op
 Iteration   3: 374.352 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   386.422 ±(99.9%) 217.280 us/op [Average]
   (min, avg, max) = (374.352, 386.422, 398.164), stdev = 11.910
   CI (99.9%): [169.143, 603.702] (assumes normal distribution)
@@ -2215,7 +2215,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ORDINARY, patternLength = 64, textLength = 1000000)
 
 # Run progress: 85.56% complete, ETA 00:01:14
@@ -2227,7 +2227,7 @@ Iteration   2: 3639.171 us/op
 Iteration   3: 3563.771 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   3546.178 ±(99.9%) 1877.695 us/op [Average]
   (min, avg, max) = (3435.593, 3546.178, 3639.171), stdev = 102.923
   CI (99.9%): [1668.483, 5423.873] (assumes normal distribution)
@@ -2243,7 +2243,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ORDINARY, patternLength = 512, textLength = 10000)
 
 # Run progress: 86.67% complete, ETA 00:01:08
@@ -2255,7 +2255,7 @@ Iteration   2: 34.039 us/op
 Iteration   3: 28.428 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   32.355 ±(99.9%) 62.266 us/op [Average]
   (min, avg, max) = (28.428, 32.355, 34.600), stdev = 3.413
   CI (99.9%): [≈ 0, 94.622] (assumes normal distribution)
@@ -2271,7 +2271,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ORDINARY, patternLength = 512, textLength = 100000)
 
 # Run progress: 87.78% complete, ETA 00:01:03
@@ -2283,7 +2283,7 @@ Iteration   2: 489.293 us/op
 Iteration   3: 505.613 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   506.313 ±(99.9%) 317.079 us/op [Average]
   (min, avg, max) = (489.293, 506.313, 524.033), stdev = 17.380
   CI (99.9%): [189.234, 823.392] (assumes normal distribution)
@@ -2299,7 +2299,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ORDINARY, patternLength = 512, textLength = 1000000)
 
 # Run progress: 88.89% complete, ETA 00:00:57
@@ -2311,7 +2311,7 @@ Iteration   2: 4119.472 us/op
 Iteration   3: 3906.397 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   4193.986 ±(99.9%) 6042.184 us/op [Average]
   (min, avg, max) = (3906.397, 4193.986, 4556.087), stdev = 331.192
   CI (99.9%): [≈ 0, 10236.170] (assumes normal distribution)
@@ -2327,7 +2327,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ADVERSARIAL, patternLength = 8, textLength = 10000)
 
 # Run progress: 90.00% complete, ETA 00:00:51
@@ -2339,7 +2339,7 @@ Iteration   2: 74.241 us/op
 Iteration   3: 83.240 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   78.203 ±(99.9%) 83.831 us/op [Average]
   (min, avg, max) = (74.241, 78.203, 83.240), stdev = 4.595
   CI (99.9%): [≈ 0, 162.034] (assumes normal distribution)
@@ -2355,7 +2355,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ADVERSARIAL, patternLength = 8, textLength = 100000)
 
 # Run progress: 91.11% complete, ETA 00:00:45
@@ -2367,7 +2367,7 @@ Iteration   2: 841.850 us/op
 Iteration   3: 744.865 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   736.906 ±(99.9%) 1991.148 us/op [Average]
   (min, avg, max) = (624.003, 736.906, 841.850), stdev = 109.142
   CI (99.9%): [≈ 0, 2728.054] (assumes normal distribution)
@@ -2383,7 +2383,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ADVERSARIAL, patternLength = 8, textLength = 1000000)
 
 # Run progress: 92.22% complete, ETA 00:00:40
@@ -2395,7 +2395,7 @@ Iteration   2: 9743.997 us/op
 Iteration   3: 8947.491 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   9162.527 ±(99.9%) 9290.179 us/op [Average]
   (min, avg, max) = (8796.092, 9162.527, 9743.997), stdev = 509.226
   CI (99.9%): [≈ 0, 18452.706] (assumes normal distribution)
@@ -2411,7 +2411,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ADVERSARIAL, patternLength = 64, textLength = 10000)
 
 # Run progress: 93.33% complete, ETA 00:00:34
@@ -2423,7 +2423,7 @@ Iteration   2: 288.652 us/op
 Iteration   3: 307.090 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   298.280 ±(99.9%) 168.683 us/op [Average]
   (min, avg, max) = (288.652, 298.280, 307.090), stdev = 9.246
   CI (99.9%): [129.597, 466.963] (assumes normal distribution)
@@ -2439,7 +2439,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ADVERSARIAL, patternLength = 64, textLength = 100000)
 
 # Run progress: 94.44% complete, ETA 00:00:28
@@ -2451,7 +2451,7 @@ Iteration   2: 2702.860 us/op
 Iteration   3: 2661.661 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   2865.745 ±(99.9%) 5810.091 us/op [Average]
   (min, avg, max) = (2661.661, 2865.745, 3232.713), stdev = 318.471
   CI (99.9%): [≈ 0, 8675.836] (assumes normal distribution)
@@ -2467,7 +2467,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ADVERSARIAL, patternLength = 64, textLength = 1000000)
 
 # Run progress: 95.56% complete, ETA 00:00:22
@@ -2479,7 +2479,7 @@ Iteration   2: 27048.645 us/op
 Iteration   3: 29798.726 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   27771.867 ±(99.9%) 32458.134 us/op [Average]
   (min, avg, max) = (26468.231, 27771.867, 29798.726), stdev = 1779.140
   CI (99.9%): [≈ 0, 60230.001] (assumes normal distribution)
@@ -2495,7 +2495,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ADVERSARIAL, patternLength = 512, textLength = 10000)
 
 # Run progress: 96.67% complete, ETA 00:00:17
@@ -2507,7 +2507,7 @@ Iteration   2: 1811.513 us/op
 Iteration   3: 1895.670 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   1833.129 ±(99.9%) 1003.693 us/op [Average]
   (min, avg, max) = (1792.204, 1833.129, 1895.670), stdev = 55.016
   CI (99.9%): [829.437, 2836.822] (assumes normal distribution)
@@ -2523,7 +2523,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ADVERSARIAL, patternLength = 512, textLength = 100000)
 
 # Run progress: 97.78% complete, ETA 00:00:11
@@ -2535,7 +2535,7 @@ Iteration   2: 19230.092 us/op
 Iteration   3: 18633.016 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   19290.725 ±(99.9%) 12588.624 us/op [Average]
   (min, avg, max) = (18633.016, 19290.725, 20009.065), stdev = 690.025
   CI (99.9%): [6702.101, 31879.348] (assumes normal distribution)
@@ -2551,7 +2551,7 @@ Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
 # Timeout: 10 min per iteration
 # Threads: 1 thread, will synchronize iterations
 # Benchmark mode: Average time, time/op
-# Benchmark: com.thefineprint.lab.bench.KmpBenchmark.naive
+# Benchmark: com.thefineprint.cia.bench.KmpBenchmark.naive
 # Parameters: (input = ADVERSARIAL, patternLength = 512, textLength = 1000000)
 
 # Run progress: 98.89% complete, ETA 00:00:05
@@ -2563,7 +2563,7 @@ Iteration   2: 191136.050 us/op
 Iteration   3: 182147.417 us/op
 
 
-Result "com.thefineprint.lab.bench.KmpBenchmark.naive":
+Result "com.thefineprint.cia.bench.KmpBenchmark.naive":
   185510.683 ±(99.9%) 89443.941 us/op [Average]
   (min, avg, max) = (182147.417, 185510.683, 191136.050), stdev = 4902.724
   CI (99.9%): [96066.743, 274954.624] (assumes normal distribution)
@@ -2675,7 +2675,7 @@ KmpBenchmark.naive                         N/A         N/A  ADVERSARIAL         
 KmpBenchmark.naive                         N/A         N/A  ADVERSARIAL              512        100000   avgt    3   19290.725 ±  12588.624   us/op
 KmpBenchmark.naive                         N/A         N/A  ADVERSARIAL              512       1000000   avgt    3  185510.683 ±  89443.941   us/op
 
-Benchmark result is saved to C:\Users\MOHAK\The Fine Print\lab\lab-bench\results\jmh-results.json
+Benchmark result is saved to C:\Users\MOHAK\The Fine Print\cia\cia-bench\results\jmh-results.json
 
 BUILD SUCCESSFUL in 8m 54s
 10 actionable tasks: 1 executed, 9 up-to-date

@@ -47,7 +47,7 @@ matches (`MISALIGNED`), repeated quotes (`AMBIGUOUS`), Bloom hits (always confir
 (`overCapacity`), duplicate members (counted separately).
 
 ## 4. Tests
-[test-report.md](test-report.md): **122 tests, 0 failures** (regenerate with `ops/scripts/summarise_tests.py`).
+[test-report.md](test-report.md): 122 tests at submission. The report has since been regenerated and now shows 126 (`ops/scripts/summarise_tests.py`).
 
 ## 5. Performance
 - Algorithm benchmarks (JMH, three input sizes, baselines, five seeds for the false-positive rate):
