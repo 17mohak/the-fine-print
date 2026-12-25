@@ -26,3 +26,8 @@ Thumbs.db
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Browser tests
+node_modules/
+test-results/
+playwright-report/

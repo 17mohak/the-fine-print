@@ -197,15 +197,16 @@ final class Views {
         return document.clause(clauseId).map(c -> title(document, c)).orElse("");
     }
 
-    /** The clause's own title, or its number with the nearest titled heading above it. */
+    /** The clause's own title, or its number with the heading it stands under: "2.5 Definitions". */
     private static String title(StructuredDocument document, Clause clause) {
         if (!clause.heading().isEmpty()) {
             return clause.title();
         }
-        List<String> path = document.headingPath(clause.id());
-        if (path.isEmpty()) {
-            return "Opening text";
+        for (Clause above = clause; above != null; above = document.clause(above.parentId()).orElse(null)) {
+            if (!above.heading().isEmpty()) {
+                return clause.label() + " " + above.heading();
+            }
         }
-        return path.size() > 1 ? path.getLast() + ", " + path.get(path.size() - 2) : path.getLast();
+        return clause.label().isEmpty() ? "Opening text" : clause.label();
     }
 }

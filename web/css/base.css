@@ -1,0 +1,63 @@
+/* The Fine Print: colours, type and the parts every page shares. */
+@font-face{font-family:"Bodoni Moda";font-weight:900;font-display:swap;src:url(../fonts/bodoni-moda-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Devanagari";font-weight:400;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;src:url(../fonts/ibm-plex-sans-devanagari-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Devanagari";font-weight:600;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;src:url(../fonts/ibm-plex-sans-devanagari-devanagari-600-normal.woff2) format("woff2")}
+
+:root{
+  --ivory:#f2f0e8; --desk:#e8e4d6; --edge:#cfc9b6; --paper:#fbf9f3;
+  --ink:#1a2023; --ink-2:#4a545a; --line:rgba(26,32,35,.2);
+  --vermilion:#e2431b;                 /* marks and lines only */
+  --pen:#a82d10;                       /* vermilion dark enough for text */
+  --wash:#f9e4da;                      /* a marked passage */
+  --display:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;
+  --text:"IBM Plex Sans","IBM Plex Sans Devanagari","Segoe UI","Nirmala UI",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{font-synthesis:none;-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 1.0625rem/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3,h4{line-height:1.25;font-weight:600;text-wrap:balance}
+img{max-width:100%}
+a{color:var(--pen);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px;top:.5rem;z-index:50;background:var(--ink);color:var(--ivory);padding:.6rem 1rem}
+.skip:focus{left:.5rem}
+.quiet{color:var(--ink-2);font-size:.9375rem;line-height:1.5}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* The wordmark: a printer's insertion caret says "something is missing here". */
+.mark{position:relative;display:inline-block;font:900 1.4rem/1 var(--display);color:var(--ink);text-decoration:none;white-space:nowrap;padding:.3rem 0 .55rem}
+.mark::after{content:"";position:absolute;left:51%;bottom:.05rem;width:.5rem;height:.5rem;border:solid var(--vermilion);border-width:2.5px 0 0 2.5px;transform:rotate(45deg)}
+
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.55rem 1.15rem;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;font-size:1rem;line-height:1.25;text-decoration:none;text-align:center;transition:background-color .15s,color .15s,transform .15s var(--ease)}
+.button:hover{background:var(--ink);color:var(--ivory)}
+.button:active{transform:translateY(1px)}
+.button.main{background:var(--ink);color:var(--ivory)}
+.button.main:hover{background:var(--pen);border-color:var(--pen)}
+.button.small{min-height:2.5rem;padding:.35rem .8rem;font-size:.9375rem}
+.button[disabled]{opacity:.5;cursor:default;pointer-events:none}
+.plain{border:0;background:none;padding:.35rem 0;color:var(--pen);text-decoration:underline;text-underline-offset:.2em;text-align:left}
+.plain:hover{text-decoration-thickness:2px}
+
+/* The kinds of statement. Each differs in ground, rule and label, never in colour alone, and they are never mixed. */
+.said,.read,.reading,.unknown{padding:.85rem 1rem .95rem;margin:0}
+.kind{display:block;font-weight:600;font-size:.875rem;line-height:1.3;margin-bottom:.35rem}
+.said{background:#fff;border-left:4px solid var(--ink)}
+.said blockquote{white-space:pre-line}
+.read{border:1px solid var(--ink-2);border-left:4px dotted var(--ink);font-variant-numeric:tabular-nums}
+.reading{border-left:4px solid var(--vermilion);color:var(--pen)}
+.reading .words{font-style:italic}
+.reading .words:lang(hi){font-style:normal}
+.unknown{border:1.5px dashed var(--ink-2);background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(26,32,35,.055) 7px 8px)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.said,.reading{border-left-color:CanvasText}mark{forced-color-adjust:none}}
