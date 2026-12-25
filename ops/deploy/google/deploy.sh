@@ -5,6 +5,7 @@
 #
 # The project must exist, with billing and Firebase; docs/DEPLOYMENT.md lists the one-time steps.
 set -euo pipefail
+export MSYS_NO_PATHCONV=1 # Git Bash on Windows would rewrite the path of the startup probe
 project=${1:?project} site=${2:?site} region=asia-south1
 image="$region-docker.pkg.dev/$project/app/app:$(git rev-parse --short=12 HEAD)"
 [ -z "$(git status --porcelain)" ] || { echo "commit first: the image is named after the commit"; exit 1; }
@@ -22,4 +23,6 @@ gcloud run deploy app --project "$project" --region "$region" --image "$image" \
   --set-env-vars "^;^FINEPRINT_SECURE_COOKIES=true;FINEPRINT_COOKIE_NAME=__session;FINEPRINT_PUBLIC_ADDRESS=https://$site.web.app;FINEPRINT_HOSTED_BY=Google Cloud in Mumbai;FINEPRINT_REQUESTS_ADDRESS_HEADER=Fastly-Client-IP"
 
 "${PYTHON:-python3}" ops/deploy/google/hosting.py "$project" "$site" --service app --region "$region"
+# A new version, and above all a new address, takes a moment to reach Google's servers near you.
+for _ in $(seq 30); do curl -sf -o /dev/null "https://$site.web.app/" && break; sleep 5; done
 "${PYTHON:-python3}" ops/scripts/smoke_test.py "https://$site.web.app" --scans

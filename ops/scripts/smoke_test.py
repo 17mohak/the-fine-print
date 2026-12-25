@@ -70,7 +70,10 @@ def main():
     status, headers, body = me.ask("GET", "/")
     assert status == 200 and b"They wrote the" in body and "default-src 'none'" in headers["Content-Security-Policy"]
     assert me.ask("GET", "/read")[0] == 200
-    passed("pages are served with the content policy")
+    status, _, body = me.ask("GET", "/sample/health-policy.pdf")
+    assert status == 200 and body == (SAMPLES / "health-policy.pdf").read_bytes(), f"sample policy: {status}"
+    assert me.ask("GET", "/no-such-page")[0] == 404
+    passed("pages and the sample policy are served, with the content policy")
 
     path, state = me.add("health-policy.pdf")
     assert state["stage"] == "READY", state

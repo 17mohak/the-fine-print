@@ -45,13 +45,15 @@ def main():
 
     headers = json.loads((pathlib.Path(__file__).with_name("headers.json")).read_text(encoding="utf-8"))
     files, contents = {}, {}
-    for path in sorted((ROOT / "web").rglob("*")):
-        if path.is_file() and path.name not in SKIP:
-            packed = gzip.compress(path.read_bytes(), mtime=0)
-            digest = hashlib.sha256(packed).hexdigest()
-            name = "/" + path.relative_to(ROOT / "web").as_posix()
-            files["/404.html" if name == "/error/404.html" else name] = digest
-            contents[digest] = packed
+    pages = {"/" + p.relative_to(ROOT / "web").as_posix(): p for p in sorted((ROOT / "web").rglob("*"))
+             if p.is_file() and p.name not in SKIP}
+    # The build puts the sample next to the pages in the same way (platform/app/build.gradle.kts).
+    pages["/sample/health-policy.pdf"] = ROOT / "data" / "samples" / "documents" / "health-policy.pdf"
+    for name, path in pages.items():
+        packed = gzip.compress(path.read_bytes(), mtime=0)
+        digest = hashlib.sha256(packed).hexdigest()
+        files["/404.html" if name == "/error/404.html" else name] = digest
+        contents[digest] = packed
 
     version = call("POST", f"{API}sites/{o.site}/versions", {"config": {
         "cleanUrls": True,
