@@ -2,7 +2,7 @@
 
 - **Prepared:** 2026-11-20. **Status: OPEN.** Nothing here states or infers the institution's policy.
 - **Sources:** DECISION_LOG D-20 and D-21 clause 8; CIA_REQUIREMENTS_MATRIX sections 0 and 1 (missing-information
-  list); OPUS_BUILD_HANDOVER section 0 rule 2.
+  list); BUILD_HANDOVER section 0 rule 2.
 - **Owner action:** review the draft request in section 4, edit it, and send it yourself. **It has not been sent.**
 
 ## 1. What is known (from the documents, not assumed)

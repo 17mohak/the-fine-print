@@ -1,6 +1,6 @@
 # ARCHITECTURE_OVERVIEW.md
 
-Status (D-21, recorded 2026-11-20): Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Opus handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. (v0.1 preserved in `_archive/architecture_v0.1/`.) 2026-11-20.
+Status (D-21, recorded 2026-11-20): Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Build handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. (v0.1 preserved in `_archive/architecture_v0.1/`.) 2026-11-20.
 Labels: VERIFIED FACT · RESEARCH FINDING · TECHNICAL RECOMMENDATION · ASSUMPTION · OPEN QUESTION · DEFERRED DECISION.
 
 ## 0. Change summary v0.1 → v0.2
@@ -11,7 +11,7 @@ Labels: VERIFIED FACT · RESEARCH FINDING · TECHNICAL RECOMMENDATION · ASSUMPT
 | 3 | Encryption/security | Key hierarchy for originals, derived text, assertions, case evidence; envelope encryption, rotation, crypto-shredding, tenant context, RLS enforcement, job isolation; search consequence of encrypted text stated | SECURITY_AND_PRIVACY §3–§6, SYSTEM_DESIGN §2 |
 | 4 | Canonicalisation/provenance | Code-point offsets, three text layers, reversible edit-map, grapheme alignment, bbox mapping, anchor invalidation, test catalogue | SYSTEM_DESIGN §2, §5 |
 | 5 | Regulatory knowledge | Verification ladder V0–V4; deterministic evaluation allowed only from reviewed official-host rules; mirror = informational | SYSTEM_DESIGN §7 |
-| 6 | CIA authorship | Explicit student/Opus boundary; no Opus-written assessed bodies until faculty confirms; missing items visible | CIA matrix §0, §6; handover §0, §17 |
+| 6 | CIA authorship | Explicit student/engineering boundary; no engineering-written assessed bodies until faculty confirms; missing items visible | CIA matrix §0, §6; handover §0, §17 |
 | 7 | Consistency | Roadmap re-cut into Platform phases P0–P7 + CIA Track C; stale references fixed across all documents; handover has a decision-rights table | ROADMAP; handover §24 |
 | 8 | Technology decisions | Ownership/readiness columns (now / owner / faculty / legal / security) | TECHNOLOGY_DECISIONS |
 | 9 | Review | Second review performed; unresolved issues listed | DECISION_LOG §Review v0.2 |

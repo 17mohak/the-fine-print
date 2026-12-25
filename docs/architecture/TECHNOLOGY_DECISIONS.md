@@ -1,9 +1,9 @@
 # TECHNOLOGY_DECISIONS.md
 
-v0.2.1 — Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Opus handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. Individual technology recommendations remain PROVISIONAL (decision #8 adopted by owner direction; **G0 requires owner confirmation of versions (#2)**); nothing here is a made decision unless §A says "decidable now".** (v0.1 in `_archive/architecture_v0.1/`.) 2026-11-20. Versions are ASSUMPTIONS to confirm on build start.
+v0.2.1 — Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Build handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. Individual technology recommendations remain PROVISIONAL (decision #8 adopted by owner direction; **G0 requires owner confirmation of versions (#2)**); nothing here is a made decision unless §A says "decidable now".** (v0.1 in `_archive/architecture_v0.1/`.) 2026-11-20. Versions are ASSUMPTIONS to confirm on build start.
 
 ## A. Decision readiness (who must decide)
-Legend: **NOW** = can be settled by owner approval of this architecture (low regret, reversible) · **OWNER** = needs owner input · **FACULTY** = needs faculty input · **LEGAL** = needs legal review · **SEC** = needs security specialist · **ADR** = Opus may decide within approved architecture via ADR (no silent architecture change).
+Legend: **NOW** = can be settled by owner approval of this architecture (low regret, reversible) · **OWNER** = needs owner input · **FACULTY** = needs faculty input · **LEGAL** = needs legal review · **SEC** = needs security specialist · **ADR** = the build engineer may decide within approved architecture via ADR (no silent architecture change).
 | # | Decision | Recommendation (provisional) | Readiness | Blocked by |
 |---|---|---|---|---|
 | 1 | Backend language | Java (CIA-mandated) | **NOW** (fact from CIA guide) | — |

@@ -1,6 +1,6 @@
 # PROJECT_FOUNDATION.md — THE FINE PRINT
 
-**Version v3.3 · 2026-11-20 · Authoritative.** **D-21 RECORDED 2026-11-20.** Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Opus handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. v3.0 snapshot: `_archive/architecture_v0.1/PROJECT_FOUNDATION.v0.1.md`. Supersedes `Gate1B/07_PROJECT_FOUNDATION.md` (v2; snapshot in `_archive/`, stub left in place). Historical research is retained unchanged in `Gate1B/`. Labels used: **[VERIFIED FACT] [RESEARCH FINDING] [TECHNICAL RECOMMENDATION] [ASSUMPTION] [OPEN QUESTION] [DEFERRED DECISION]**.
+**Version v3.3 · 2026-11-20 · Authoritative.** **D-21 RECORDED 2026-11-20.** Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Build handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. v3.0 snapshot: `_archive/architecture_v0.1/PROJECT_FOUNDATION.v0.1.md`. Supersedes `Gate1B/07_PROJECT_FOUNDATION.md` (v2; snapshot in `_archive/`, stub left in place). Historical research is retained unchanged in `Gate1B/`. Labels used: **[VERIFIED FACT] [RESEARCH FINDING] [TECHNICAL RECOMMENDATION] [ASSUMPTION] [OPEN QUESTION] [DEFERRED DECISION]**.
 
 ## 1. Vision (unchanged)
 **THE FINE PRINT — your personal consumer intelligence platform.** *Understand what you agree to. Know what you're entitled to. Know what to do next.* India-first. A comprehensive platform, not an insurance app, PDF summariser, grievance chatbot or generic AI assistant.
@@ -33,7 +33,7 @@ Evidence before conclusions; original document = source of truth; every importan
 | Architecture & build preparation | **AUTHORISED** (owner) |
 | Architecture | **APPROVED v0.2.1 direction** (D-21, 2026-11-20), subject to unresolved decisions, limitations and review gates (v0.1/v0.2 superseded) |
 | Build handover | **READY FOR P0 ONLY** (v0.2.1); P1+ and Track C not authorised |
-| Implementation | **AUTHORISED FOR TRACK P, P0 ONLY** (D-21); to be performed by a separate Claude Opus session; **not begun**; P1–P7 and Track C C0–C3 NOT AUTHORISED |
+| Implementation | **AUTHORISED FOR TRACK P, P0 ONLY** (D-21); to be performed by a separate build session; **not begun**; P1–P7 and Track C C0–C3 NOT AUTHORISED |
 Gate position: Gate 1B incomplete on opportunity evidence; Gates 2–3 not formally convened (superseded by owner waiver for sequencing only); **Gate 4 (architecture): direction APPROVED v0.2.1 with gates (D-21); Gate 5 (build): authorised for P0 ONLY; G0 (version confirmation) and G0-SEC (security-specialist review) precede P1.**
 
 ## 6. Validation protocols — retained as deferred research assets
@@ -54,7 +54,7 @@ Gate position: Gate 1B incomplete on opportunity evidence; Gates 2–3 not forma
 ## 8. Scope boundaries and non-goals
 Not: legal advice; outcome predictions; commission-funded steering; automated portal submission without a verified authorised integration; reliance on an LLM answer without evidence; narrowing to one domain without approval. Internal foundations may be built now; **real users, real sensitive documents and consequential workflows require the production-critical items in RESEARCH_BACKLOG.md §C (legal, security, privacy) first.**
 
-## 9. Key decisions → DECISION_LOG.md. Outstanding risks → DECISION_LOG.md §Risks and OPUS_BUILD_HANDOVER.md §23.
+## 9. Key decisions → DECISION_LOG.md. Outstanding risks → DECISION_LOG.md §Risks and BUILD_HANDOVER.md §23.
 
 ## 10. Document map
-Root: PROJECT_FOUNDATION, ARCHITECTURE_OVERVIEW, SYSTEM_DESIGN, TECHNOLOGY_DECISIONS, CIA_REQUIREMENTS_MATRIX, SECURITY_AND_PRIVACY, PRODUCT_EXPERIENCE_SPEC, IMPLEMENTATION_ROADMAP, OPUS_BUILD_HANDOVER, DECISION_LOG, RESEARCH_BACKLOG. History: `Gate1B/` (WS01–WS03 and Docs 01–12; unmodified except dated change notes).
+Root: PROJECT_FOUNDATION, ARCHITECTURE_OVERVIEW, SYSTEM_DESIGN, TECHNOLOGY_DECISIONS, CIA_REQUIREMENTS_MATRIX, SECURITY_AND_PRIVACY, PRODUCT_EXPERIENCE_SPEC, IMPLEMENTATION_ROADMAP, BUILD_HANDOVER, DECISION_LOG, RESEARCH_BACKLOG. History: `Gate1B/` (WS01–WS03 and Docs 01–12; unmodified except dated change notes).

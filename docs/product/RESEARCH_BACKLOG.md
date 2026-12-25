@@ -1,6 +1,6 @@
 # RESEARCH_BACKLOG.md
 
-**v0.2.1 · 2026-11-20** — status: Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Opus handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. (phase references use roadmap v0.2 numbering: Track P P0-P7, Track C C0-C3). v0.1 in `_archive/architecture_v0.1/`.
+**v0.2.1 · 2026-11-20** — status: Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Build handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. (phase references use roadmap v0.2 numbering: Track P P0-P7, Track C C0-C3). v0.1 in `_archive/architecture_v0.1/`.
 
 Status 2026-11-20. Research continues in parallel; it blocks only where stated. Host-class discipline: OFFICIAL / MIRROR / SECONDARY recorded for every source (Gate1B/02 convention).
 

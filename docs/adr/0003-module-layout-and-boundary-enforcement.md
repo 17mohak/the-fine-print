@@ -4,7 +4,7 @@
 - **Date:** 2026-11-20
 - **Phase / authorisation:** Track P, P0 (D-21)
 - **Decision owner:** Engineering (within approved module boundaries)
-- **Related:** OPUS_BUILD_HANDOVER sections 7–8; ARCHITECTURE_OVERVIEW sections 2, 4, 5; IMPLEMENTATION_ROADMAP P0 acceptance
+- **Related:** BUILD_HANDOVER sections 7–8; ARCHITECTURE_OVERVIEW sections 2, 4, 5; IMPLEMENTATION_ROADMAP P0 acceptance
 
 ## Context
 P0 acceptance requires mechanical enforcement of three rules:

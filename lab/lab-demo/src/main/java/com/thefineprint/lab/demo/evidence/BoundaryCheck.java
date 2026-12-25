@@ -14,7 +14,7 @@ import java.util.Set;
  *
  * <p><b>What this is not.</b> It is <i>not</i> Unicode UAX #29 grapheme segmentation, and it does not implement
  * Indic syllable rules. The platform specification requires a pinned segmenter for that (SYSTEM_DESIGN 2.1,
- * D-26); this demo has none and adds no dependency. Instead each boundary gets one of three answers:
+ * D-26); this demo has none and adds no dependency. Instead each boundary gets one of four answers:
  * <ul>
  *   <li>{@link Status#SAFE}: both neighbours are in scripts this check covers and no joining rule applies;</li>
  *   <li>{@link Status#SPLITS_CHARACTER}: a rule shows the boundary falls inside a character sequence;</li>

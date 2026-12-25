@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Starts the lab-3 Evidence Integrity Lab demo (lab-demo) on loopback and opens it in the default browser.
+  Starts the Evidence Integrity Lab demo (lab-demo) on loopback and opens it in the default browser.
 
 .DESCRIPTION
   - Finds the repository root from this script's location.

@@ -4,7 +4,7 @@
 - **Date:** 2026-11-20
 - **Phase / authorisation:** Track P, P0 (D-21: "Docker Compose dev stack with stubs")
 - **Decision owner:** Engineering
-- **Related:** TECHNOLOGY_DECISIONS #13, #22; OPUS_BUILD_HANDOVER section 19; ARCHITECTURE_OVERVIEW section 4; ADR-0005
+- **Related:** TECHNOLOGY_DECISIONS #13, #22; BUILD_HANDOVER section 19; ARCHITECTURE_OVERVIEW section 4; ADR-0005
 
 ## Context
 P0 needs Postgres, an object store, a development IdP and a worker stub, but must not implement RLS, tenant

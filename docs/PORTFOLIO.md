@@ -41,7 +41,7 @@ Both now fail. It is still not full word segmentation: `covered` matches inside 
 with 15 bits and a step of 5, a key could reach only 3 positions. The step is now chosen coprime with the filter size,
 and a test covers every size from 1 to 400.
 
-**Being honest about speed.** The in-repository KMP loses to Java's `indexOf` by 9–20× on ordinary text. It wins on
+**Being honest about speed.** The in-repository KMP loses to Java’s `indexOf` by 9–20× on ordinary text (up to 10⁵ characters). It wins on
 adversarial text. The Bloom filter saves memory and costs time. These numbers are in the repository as measured.
 
 ## Decisions

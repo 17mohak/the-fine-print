@@ -5,7 +5,7 @@ info:
   summary: OpenAPI skeleton (Track P, P0). No business operations are defined or authorised yet.
   description: |
     Skeleton only, per IMPLEMENTATION_ROADMAP P0 and D-21. It fixes the cross-cutting conventions from
-    SYSTEM_DESIGN section 12 and OPUS_BUILD_HANDOVER section 11 so later phases add operations consistently:
+    SYSTEM_DESIGN section 12 and BUILD_HANDOVER section 11 so later phases add operations consistently:
 
     - All operations live under `/api/v1`.
     - Errors are RFC 9457 problem details (`application/problem+json`, which supersedes RFC 7807) carrying a
@@ -16,7 +16,7 @@ info:
 
     Resource groups planned in later phases (not defined here): documents, agreements, understand, provenance,
     commitments, cases, knowledge, account. `/algo/*` endpoints never belong to this API (they exist only in the
-    separate lab-demo application, which is not authorised).
+    separate lab-demo application).
 servers:
   - url: /api/v1
     description: Same-origin, versioned base path

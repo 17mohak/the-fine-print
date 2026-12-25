@@ -4,7 +4,7 @@
 - **Date:** YYYY-MM-DD
 - **Phase / authorisation:** e.g. Track P, P0 (D-21)
 - **Decision owner:** Engineering (within approved architecture) | OWNER | FACULTY | LEGAL | SEC
-  (see TECHNOLOGY_DECISIONS section A and OPUS_BUILD_HANDOVER section 24)
+  (see TECHNOLOGY_DECISIONS section A and BUILD_HANDOVER section 24)
 - **Related:** DECISION_LOG entries, governing-document sections, other ADRs
 
 ## Context

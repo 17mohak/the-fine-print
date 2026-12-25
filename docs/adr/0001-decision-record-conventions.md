@@ -4,7 +4,7 @@
 - **Date:** 2026-11-20
 - **Phase / authorisation:** Track P, P0 (D-21: "ADR template")
 - **Decision owner:** Engineering
-- **Related:** DECISION_LOG.md; OPUS_BUILD_HANDOVER sections 24–25; TECHNOLOGY_DECISIONS section A
+- **Related:** DECISION_LOG.md; BUILD_HANDOVER sections 24–25; TECHNOLOGY_DECISIONS section A
 
 ## Context
 The handover requires "ADR for every non-trivial decision" and forbids silent architecture changes. Owner,

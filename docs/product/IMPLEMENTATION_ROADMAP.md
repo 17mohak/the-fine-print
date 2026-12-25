@@ -1,6 +1,6 @@
 # IMPLEMENTATION_ROADMAP.md
 
-v0.2.1 — Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Opus handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. Each of P1–P7 and C0–C3 needs its own recorded authorisation; P1 additionally needs G0 passed and G0-SEC findings addressed or consciously accepted by the owner. (v0.1 in `_archive/architecture_v0.1/`; **phases renumbered** — see mapping.) 2026-11-20. Durations are not given: team capacity and CIA dates are unknown [OPEN].
+v0.2.1 — Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Build handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. Each of P1–P7 and C0–C3 needs its own recorded authorisation; P1 additionally needs G0 passed and G0-SEC findings addressed or consciously accepted by the owner. (v0.1 in `_archive/architecture_v0.1/`; **phases renumbered** — see mapping.) 2026-11-20. Durations are not given: team capacity and CIA dates are unknown [OPEN].
 
 **Renumbering (v0.1 → v0.2):** old P1 (algo-engine + CIA slice) → **Track C**; old P2 → **P1**; P3 → **P2**; P4 → **P3**; P5 → **P4**; P6 → **P5**; P7 → **P6**; P8 → **P7**. Any reference to "Phase 8/Phase 2…" in older documents is stale; this file is authoritative.
 
@@ -49,7 +49,7 @@ Accept: all SECURITY §10 gates closed with evidence; owner sign-off. **Real use
 ### C0 — Faculty inputs and scope approval
 Obtain: CO definitions/unit mapping, actual dates, AI-assistance policy, team size, faculty approval of the slice. Output: signed-off proposal (Deliverable A). Blocks C1 authorship model.
 ### C1 — Student implementation of assessed algorithms (`cia-algorithms`)
-Students implement A1 (KMP; suffix array + LCP), A2 (Bloom filter incl. hash), A3 (heap), A4 (DSU) behind the `core-api` SPIs; students author tests, baselines and benchmarks. Opus may provide only what the CIA matrix §0 allows.
+Students implement A1 (KMP; suffix array + LCP), A2 (Bloom filter incl. hash), A3 (heap), A4 (DSU) behind the `core-api` SPIs; students author tests, baselines and benchmarks. the build engineer may provide only what the CIA matrix §0 allows.
 ### C2 — `cia-demo` integration and evidence
 Runnable app (no DB server, network, LLM or worker): UI panels for quote verification, Bloom explorer with exact-confirmation, scheduler timeline, document families; synthetic data + DATA.md; JMH results committed; README reproducible from clean checkout.
 Accept: ≥5 tests per algorithm incl. boundary + property tests vs reference; ≥3 benchmark sizes + baseline per algorithm; honest results (including baseline wins); Bloom no-false-negative property and FPR within declared band; demo works offline.

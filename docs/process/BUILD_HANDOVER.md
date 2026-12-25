@@ -1,9 +1,9 @@
-# OPUS_BUILD_HANDOVER.md — THE FINE PRINT
+# BUILD_HANDOVER.md — THE FINE PRINT
 
-**Status (D-21 recorded 2026-11-20): Opus handover READY FOR P0 ONLY (v0.2.1); for P1+ and Track C it remains a draft that is NOT authorised.** Architecture: **APPROVED v0.2.1 direction**, subject to unresolved decisions, limitations and review gates. Implementation: **AUTHORISED FOR TRACK P, P0 ONLY.** Consumer validation: **WAIVED AS A DEVELOPMENT GATE, NOT PASSED.** Prepared by Claude Sonnet (planning session), 2026-11-20. (v0.1 in `_archive/architecture_v0.1/`.)
+**Status (D-21 recorded 2026-11-20): Build handover READY FOR P0 ONLY (v0.2.1); for P1+ and Track C it remains a draft that is NOT authorised.** Architecture: **APPROVED v0.2.1 direction**, subject to unresolved decisions, limitations and review gates. Implementation: **AUTHORISED FOR TRACK P, P0 ONLY.** Consumer validation: **WAIVED AS A DEVELOPMENT GATE, NOT PASSED.** Prepared by Claude Sonnet (planning session), 2026-11-20. (v0.1 in `_archive/architecture_v0.1/`.)
 Labels: VERIFIED FACT · RESEARCH FINDING · TECHNICAL RECOMMENDATION · ASSUMPTION · OPEN QUESTION · DEFERRED DECISION.
 
-## 0. Read first — hard rules for the Opus session
+## 0. Read first — hard rules for the build session
 1. **Authorisation (D-21, recorded 2026-11-20): you may work on Track P, P0 ONLY.** **P0 scope (exact):** infrastructure only — repository skeleton, Gradle modules, CI (build, tests, ArchUnit, dependency/secret scan, SBOM), ADR template, `core-api` SPI interfaces/DTOs (no logic), OpenAPI skeleton, Docker Compose dev stack with stubs, commit-attribution rules; **empty placeholders only for `cia/`**. **P0 exclusions (exact):** P0 must **not** implement encryption/key management, RLS/tenant context, the worker or broker, canonicalisation/provenance logic, search indexes, production `QuoteVerifier` adapters, or any assessed algorithm. **P1–P7: NOT AUTHORISED. Track C C0–C3: NOT AUTHORISED for implementation.** **G0:** at the end of P0 the owner must confirm exact versions (#2) and the D-20 path before anything further is considered; **G0-SEC:** a security-specialist review of the encryption/key, RLS/tenant-context and worker-isolation designs is required **before P1 implements those controls**; P1 also needs its own recorded authorisation. No real personal documents or sensitive data anywhere. If asked to do anything outside P0, stop and ask the owner. Do not infer authorisation from this document.
 2. **CIA authorship:** until the owner records faculty's written AI-assistance policy (D-20), **do not write, fix, complete, paste or "improve" the bodies of assessed algorithms** (KMP, suffix array/LCP, Bloom filter and its hash function, heap, DSU, matching) **or their tests, baselines, benchmarks, complexity/correctness text, report or viva material.** If asked, stop and raise the question. Infrastructure outside `cia-algorithms`/`cia-bench` is allowed after approval (CIA matrix §0).
 3. **No silent architecture decisions.** Use the decision-rights table (§24). Anything marked OWNER/FACULTY/LEGAL/SEC is *not yours to decide*: ask, record the answer, continue.
@@ -64,10 +64,10 @@ fineprint/
 ```
 
 ## 9. Technology choices
-TECHNOLOGY_DECISIONS §A lists readiness per decision. Opus may set exact versions and library picks only where marked **ADR**; everything marked OWNER/FACULTY/LEGAL/SEC is unresolved (KMS, hosting/region, IdP, LLM providers, OCR vendor for cloud, search architecture, retention).
+TECHNOLOGY_DECISIONS §A lists readiness per decision. the build engineer may set exact versions and library picks only where marked **ADR**; everything marked OWNER/FACULTY/LEGAL/SEC is unresolved (KMS, hosting/region, IdP, LLM providers, OCR vendor for cloud, search architecture, retention).
 
 ## 10. Database and data model
-SYSTEM_DESIGN §11 (entities) + §5 (provenance) + SECURITY §3/§6 (keys, RLS) are the spec. Conventions: `user_id` + **FORCE RLS** on user tables, non-owner role, `set_config('app.user_id', …, true)` per transaction; encrypted payload columns vs plaintext metadata as classified; append-only assertions/audit; UUIDv7; paise money; JSONB `schema_id@version`. Opus authors Flyway DDL, RLS policies, schema lint and a data dictionary at **P1 only, after G0-SEC**, and presents them at gate G1.
+SYSTEM_DESIGN §11 (entities) + §5 (provenance) + SECURITY §3/§6 (keys, RLS) are the spec. Conventions: `user_id` + **FORCE RLS** on user tables, non-owner role, `set_config('app.user_id', …, true)` per transaction; encrypted payload columns vs plaintext metadata as classified; append-only assertions/audit; UUIDv7; paise money; JSONB `schema_id@version`. the build engineer authors Flyway DDL, RLS policies, schema lint and a data dictionary at **P1 only, after G0-SEC**, and presents them at gate G1.
 
 ## 11. API contracts
 SYSTEM_DESIGN §12: `/api/v1` REST (documents, agreements, understand, provenance, commitments, cases, knowledge, account); RFC 7807 errors with `traceId`; cursor pagination; `Idempotency-Key`; no content in errors; object bytes streamed through the API. **Worker broker protocol** (mTLS, single-use job token; lease/input/result/heartbeat/fail). `/algo/*` exists only in `cia-demo`.
@@ -88,7 +88,7 @@ SECURITY_AND_PRIVACY v0.2 is binding: key hierarchy and envelope encryption cove
 CIA_REQUIREMENTS_MATRIX is binding for Track C. Source = faculty guide only; gaps listed in §0 above.
 
 ## 17. Algorithm specifications and benchmarks (Track C — student-authored)
-Specs in CIA matrix §4 (A1 KMP + suffix array/LCP; A2 Bloom; A3 heap; A4 DSU; A5 optional). **Opus does not implement these bodies** (§0 rule 2). Opus may provide (post-approval, disclosed): SPI interfaces, `cia-demo` scaffolding without algorithm logic, build config, CI. Production uses boring adapters; promotion criteria in ARCHITECTURE_OVERVIEW §2; default = no promotion.
+Specs in CIA matrix §4 (A1 KMP + suffix array/LCP; A2 Bloom; A3 heap; A4 DSU; A5 optional). **the build engineer does not implement these bodies** (§0 rule 2). the build engineer may provide (post-approval, disclosed): SPI interfaces, `cia-demo` scaffolding without algorithm logic, build config, CI. Production uses boring adapters; promotion criteria in ARCHITECTURE_OVERVIEW §2; default = no promotion.
 
 ## 18. Testing strategy
 Unit + property (jqwik) vs reference for **platform** code; canonicalisation/anchor catalogue (§2.7, incl. G1–G10, P1–P2, L0 immutability and pinned-segmenter checks); ephemeral-index tests (two-user partition canaries, byte bound, TTL/LRU eviction, rebuild, no plaintext index on disk, budget-exhaustion fallback); contract tests (OpenAPI, worker broker); two-user isolation + RLS schema lint + pooled-connection test; key-rotation and crypto-shred tests; restore-replay test; golden-corpus metrics (extraction, citation precision/recall, abstention precision, deadline correctness) with owner-set thresholds; injection red-team; rule-effective-date and verification-ladder tests (no sub-V3 deterministic output); ArchUnit; Playwright e2e incl. failure/abstention; axe accessibility; network test for worker; load tests before P7. CIA tests/benchmarks are student-authored (§0).
@@ -110,7 +110,7 @@ Per phase in the roadmap with evidence artefacts; no milestone is done without e
 **Risks:** unvalidated demand; general-AI parity; legal boundaries (practice of law, insurance advice); mirror-sourced rules; Indic OCR quality; cost per document; CIA/product scope tension; academic-integrity ambiguity; insider-with-key-access and plaintext-in-memory residual risks; small-team capacity; search-architecture trade-off.
 
 ## 24. Decision-rights table and questions
-| Category | Opus may decide (record an ADR) | Opus must **propose and wait** | **Blocked — ask owner/faculty/legal/security** |
+| Category | the build engineer may decide (record an ADR) | the build engineer must **propose and wait** | **Blocked — ask owner/faculty/legal/security** |
 |---|---|---|---|
 | Libraries/versions | exact versions within pinned stack; test libs; queue library (#17) | swapping framework/DB | — |
 | Internal design | class/package design inside approved module boundaries; DDL details; API field naming | new module, changed boundary, new service, new datastore | — |

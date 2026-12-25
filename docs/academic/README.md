@@ -9,7 +9,7 @@ screen labels have changed since.
 
 | File | What it is |
 |---|---|
-| [CONTRIBUTIONS.md](CONTRIBUTIONS.md) | Authorship record and disclosures as submitted |
+| [CONTRIBUTIONS.md](CONTRIBUTIONS.md) | Authorship record and AI-assistance disclosure as submitted |
 | [CIA_REQUIREMENTS_MATRIX.md](CIA_REQUIREMENTS_MATRIX.md) | Course requirements and how they were interpreted |
 | [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) | Deliverables and rubric mapped to evidence |
 | [VIVA.md](VIVA.md) | Oral-examination preparation |
