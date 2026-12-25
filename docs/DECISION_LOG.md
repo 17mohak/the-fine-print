@@ -177,3 +177,9 @@ D-21 was drafted in this log on 2026-11-20 and recorded the same day after the o
 - **Changed from the approved design, for this release:** nothing is stored, so there is no database, encryption at rest or row-level security; the document worker is written in Java; the web application uses no framework.
 - **Still not authorised:** public deployment, spending, sending documents to a model provider without the reader's consent, and P4-P7 (reminders, cases, integrations, accounts).
 - **Still required before the public uses it:** the security-specialist review (G0-SEC), a legal and privacy review for India, and accuracy measured on real policies. None has been done.
+
+### D-35 · 2026-12-25 · Put the first version online · **owner decision**
+- **What the owner directed:** publish release v0.1.0 and deploy the application on Google Cloud, from the owner's account, at an address as plain as possible.
+- **Effect:** public at `https://thefineprint.web.app` (`fineprint` was taken). This supersedes "public deployment" under "Still not authorised" in D-34, for this address only.
+- **Done without:** the security-specialist review (G0-SEC), the legal and privacy review for India, and accuracy measured on real policies. They are still outstanding. The site says that it is an early version and that no outside specialist has checked its security.
+- **Cost:** the free-trial credit of the owner's Google Cloud account. Paying beyond it is not authorised.

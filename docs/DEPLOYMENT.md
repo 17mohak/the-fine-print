@@ -1,8 +1,8 @@
 # Deployment
 
-> **This release should not be offered to the public yet.** An independent security review, a legal and privacy review
-> for India, and accuracy measured on real policies are outstanding. Use this to run it for yourself or a small group who
-> know that.
+> **Before you open it to others:** there has been no independent security review and no legal or privacy review for
+> India, and accuracy on real policies has not been measured. The owner has put an early version online knowing this
+> (D-35 in the [decision log](DECISION_LOG.md)); the site says so where people add a file.
 
 ## With Docker
 
@@ -32,6 +32,31 @@ start it again afterwards.
 3. Restrict who can reach it (firewall, VPN or a login in the proxy) until the reviews above are done.
 4. Turn off swap, core dumps and memory snapshots on the host: they could write documents to a disk.
 5. Start it, then run the smoke test without `--insecure`.
+
+## On Google Cloud: how thefineprint.web.app runs
+
+- **Firebase Hosting** serves the pages from `web/` and passes `/api` on.
+- **Cloud Run** in Mumbai runs the container: one instance at most, because documents live in its memory, and none when
+  nobody visits. The first visitor after a pause waits some seconds, and the page says so.
+- The application's network has no way out to the internet. It runs as a service identity without any permission.
+- Google's own request log, which holds addresses and document numbers, is switched off for the service.
+
+To publish a new version, commit it, sign in with `gcloud auth login`, and run:
+
+```bash
+bash ops/deploy/google/deploy.sh thefineprint-web thefineprint
+```
+
+It builds the image, starts it, publishes the pages and runs the smoke test. Open documents are erased by an update.
+
+One-time steps for a new project: link billing; enable the services `run`, `cloudbuild`, `artifactregistry`, `firebase`,
+`firebasehosting` and `compute`; add Firebase and create the site; create the image repository `app`; create the network
+`sealed` with the subnet `sealed-asia-south1` and no route to the internet beyond the default (no Cloud NAT); remove the
+Editor role from the default service account; exclude the log `run.googleapis.com/requests` from the `_Default` sink.
+
+Limits to know: someone who calls the Cloud Run address directly can pretend to have another address and so avoid the
+per-visitor limits; the limits on size, memory and simultaneous work still hold. An idle instance may be stopped after
+about 15 minutes, which erases documents earlier than the 30 minutes.
 
 ## Without Docker
 

@@ -3,8 +3,8 @@
 What the software does today. The longer-term design for a service that *keeps* documents is a different document:
 [SECURITY_AND_PRIVACY](architecture/SECURITY_AND_PRIVACY.md).
 
-> **No independent security review has been done**, and no legal or privacy review for India. Both are required before
-> the service is offered to the public.
+> **No independent security review has been done**, and no legal or privacy review for India. The public site is an early
+> version and says so.
 
 ## What happens to a document
 
@@ -14,6 +14,7 @@ What the software does today. The longer-term design for a service that *keeps* 
 | For how long? | Until you remove it, end the session, or 30 minutes pass without use. Two hours at most. A restart erases everything |
 | Who can open it? | Only the browser that added it, through a random 256-bit cookie. The service keeps only a hash of it |
 | Is it sent to anyone? | No. If the operator has connected a language model, the reader is asked for each document, and is told who the provider is |
+| Whose computers? | The public site runs on Google Cloud in Mumbai. Files travel through Google's network and are held in the memory of a machine there |
 | What is logged? | Stage, size in pages, duration, and a request number. No content, no file names, no addresses, no document numbers |
 | Analytics, tracking | None. One cookie, needed for the above |
 

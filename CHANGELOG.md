@@ -4,6 +4,12 @@ Versions follow [Semantic Versioning](https://semver.org/). While the first numb
 with any minor version. A version is marked with a tag `vX.Y.Z` on `main`; the number is set in `gradle.properties` and
 `api/openapi.yaml`.
 
+## Unreleased
+
+- Online at <https://thefineprint.web.app>.
+- Settings and scripts for running behind Firebase Hosting on Cloud Run.
+- The page says when the service has to start first, that this is an early version, and whose computers it runs on.
+
 ## 0.1.0 (25 December 2026)
 
 First working release, for one's own computer or a small, informed group.
