@@ -38,6 +38,9 @@ public final class Canonicaliser {
 
     private static final Pattern HYPHENATED = Pattern.compile("(?U)\\b(\\w+-\\w+)\\b");
 
+    private static final Pattern PAGE_NUMBER =
+            Pattern.compile("(?i)(?:page\\s*)?[-–|]?\\s*\\d{1,4}\\s*(?:(?:of|/|\\|)\\s*\\d{1,4})?\\s*[-–|]?");
+
     /** Prefixes after which insurance and contract wording keeps the hyphen: co-payment, pre-existing, non-medical. */
     private static final Set<String> HYPHEN_PREFIXES =
             Set.of("co", "pre", "non", "post", "re", "self", "sub", "in", "out", "day", "anti", "mid", "multi", "well");
@@ -66,6 +69,7 @@ public final class Canonicaliser {
             lines.addAll(lines(page));
         }
         Set<Line> running = runningLines(lines, document.pages().size());
+        lines.stream().filter(l -> isPageNumber(l, document.pages().get(l.page() - 1).height())).forEach(running::add);
         Set<String> hyphenated = new HashSet<>();
         for (Line line : lines) {
             Matcher m = HYPHENATED.matcher(line.text());
@@ -144,10 +148,15 @@ public final class Canonicaliser {
                 || first == 0x200C || first == 0x200D;
     }
 
+    private static boolean isPageNumber(Line line, float pageHeight) {
+        boolean margin = line.y1() < pageHeight * 0.08f || line.y0() > pageHeight * 0.92f;
+        return margin && PAGE_NUMBER.matcher(line.text()).matches();
+    }
+
     /** Lines near the top or bottom edge that repeat, apart from their digits, on many pages. */
     private static Set<Line> runningLines(List<Line> lines, int pageCount) {
         if (pageCount < 3) {
-            return Set.of();
+            return new HashSet<>();
         }
         Map<Integer, List<Line>> byPage = new HashMap<>();
         lines.forEach(l -> byPage.computeIfAbsent(l.page(), p -> new ArrayList<>()).add(l));

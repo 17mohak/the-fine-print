@@ -64,6 +64,14 @@ class CanonicaliserTest {
     }
 
     @Test
+    void leavesAPageNumberOutOfAShortDocument() {
+        String blankLines = "\n".repeat(53);
+        CanonicalDocument document = canonical("Cover starts here.\n24 beds" + blankLines + "Page 1 of 1");
+        assertThat(document.text()).contains("24 beds").doesNotContain("Page 1");
+        assertThat(document.runningLines()).hasSize(1);
+    }
+
+    @Test
     void aPassageAcrossPagesKeepsBothPlaces() {
         CanonicalDocument document = canonical("Cover starts on the first page and", "ends on the second page.");
         Span span = find(document, "first page and ends on");

@@ -1,6 +1,7 @@
 package com.thefineprint.docworker;
 
 import java.io.IOException;
+import java.text.Bidi;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -46,33 +47,54 @@ final class PageTextReader extends PDFTextStripper {
             overLimit = true;
             return;
         }
-        // The reader treats a printed space as part of the word, so one "word" can be a whole line.
-        List<List<TextPosition>> groups = splitAtSpaces(positions);
-        String[] parts = text.strip().split("(?U)\\s+");
-        if (parts.length != groups.size()) {
-            add(text.strip(), positions);
-            return;
-        }
-        for (int i = 0; i < parts.length; i++) {
-            add(parts[i], groups.get(i));
+        if (Bidi.requiresBidi(text.toCharArray(), 0, text.length())) {
+            addRightToLeft(text, positions);
+        } else {
+            addWords(positions);
         }
     }
 
-    private static List<List<TextPosition>> splitAtSpaces(List<TextPosition> positions) {
-        List<List<TextPosition>> groups = new ArrayList<>();
-        List<TextPosition> current = new ArrayList<>();
+    /**
+     * What PDFBox hands over as one string can be a whole line: printed spaces are part of it, and so are cells that
+     * were drawn out of order. One glyph can also stand for a letter and the space after it.
+     */
+    private void addWords(List<TextPosition> positions) {
+        StringBuilder word = new StringBuilder();
+        List<TextPosition> glyphs = new ArrayList<>();
+        TextPosition previous = null;
         for (TextPosition p : positions) {
-            if (!p.getUnicode().isBlank()) {
-                current.add(p);
-            } else if (!current.isEmpty()) {
-                groups.add(current);
-                current = new ArrayList<>();
+            if (previous != null && p.getXDirAdj() < previous.getXDirAdj() - p.getFontSizeInPt()) {
+                flush(word, glyphs);
+                pendingBreak = Math.max(pendingBreak, 1);
             }
+            for (int cp : p.getUnicode().codePoints().toArray()) {
+                if (Character.isWhitespace(cp) || Character.isSpaceChar(cp)) {
+                    flush(word, glyphs);
+                } else {
+                    word.appendCodePoint(cp);
+                    if (glyphs.isEmpty() || glyphs.getLast() != p) {
+                        glyphs.add(p);
+                    }
+                }
+            }
+            previous = p;
         }
-        if (!current.isEmpty()) {
-            groups.add(current);
+        flush(word, glyphs);
+    }
+
+    private void flush(StringBuilder word, List<TextPosition> glyphs) {
+        if (!word.isEmpty()) {
+            add(word.toString(), glyphs);
         }
-        return groups;
+        word.setLength(0);
+        glyphs.clear();
+    }
+
+    /** PDFBox has already put these into reading order, so its text is used and all words share the line's box. */
+    private void addRightToLeft(String text, List<TextPosition> positions) {
+        for (String word : text.strip().split("(?U)\\s+")) {
+            add(word, positions);
+        }
     }
 
     private void add(String text, List<TextPosition> positions) {

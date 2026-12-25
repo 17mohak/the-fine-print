@@ -41,6 +41,12 @@ class MainTest {
         assertThat(lines.getLast()).isEqualTo("{\"type\":\"end\"}");
     }
 
+    @Test
+    void keepsDevanagariWordsWholeAndApart() throws IOException {
+        assertThat(extract(sample("health-policy-hindi.pdf")).get(1)).contains("[\"स्वास्थ्य\",", "[\"बीमा\",",
+                "[\"पॉलिसी\",", "[\"छत्तीस\",", "[\"होंगे।\",");
+    }
+
     @ParameterizedTest
     @CsvSource({"encrypted.pdf,ENCRYPTED", "damaged.pdf,MALFORMED"})
     void namesTheReasonWhenAFileCannotBeRead(String file, String code) throws IOException {

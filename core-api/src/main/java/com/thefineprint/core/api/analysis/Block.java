@@ -18,4 +18,10 @@ public record Block(int id, Span span, String text, Kind kind, String clauseId, 
         /** A line of a table of contents: never treated as a provision. */
         CONTENTS
     }
+
+    /** The document position of a part of {@link #text}, given as ordinary Java string indexes. */
+    public Span locate(int from, int to) {
+        int start = span.start() + text.codePointCount(0, from);
+        return new Span(start, start + text.codePointCount(from, to));
+    }
 }
