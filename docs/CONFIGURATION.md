@@ -10,6 +10,9 @@ becomes `FINEPRINT_UPLOADS_MAX_PAGES`. The container reads them from `ops/deploy
 | `SERVER_ADDRESS` | `127.0.0.1` | Who can connect. The container sets `0.0.0.0` |
 | `SERVER_FORWARD_HEADERS_STRATEGY` | none | `native` behind a proxy, so that limits count visitors and not the proxy. **Never without a proxy** |
 | `FINEPRINT_SECURE_COOKIES` | `false` | Must be `true` whenever people connect over https |
+| `FINEPRINT_COOKIE_NAME` | empty | Only for a host that passes on one cookie name, such as `__session` on Firebase Hosting |
+| `FINEPRINT_PUBLIC_ADDRESS` | empty | `https://name`, when a host in front changes the `Host` header. Only pages from this address may then change anything |
+| `FINEPRINT_HOSTED_BY` | empty | Who runs the computers; shown where people add a file |
 | `FINEPRINT_UPLOADS_MAX_FILE_SIZE` | `15MB` | Largest file |
 | `FINEPRINT_UPLOADS_MAX_PAGES` | `150` | |
 | `FINEPRINT_UPLOADS_MAX_CHARACTERS` | `1000000` | |
@@ -32,6 +35,7 @@ becomes `FINEPRINT_UPLOADS_MAX_PAGES`. The container reads them from `ops/deploy
 | `FINEPRINT_OCR_TIME_LIMIT` | `45s` | Per document |
 | `FINEPRINT_REQUESTS_PER_MINUTE` | `600` | Per visitor address |
 | `FINEPRINT_REQUESTS_UPLOADS_PER_TEN_MINUTES` | `30` | Per visitor address |
+| `FINEPRINT_REQUESTS_ADDRESS_HEADER` | empty | Header with the visitor's address. **Only behind a host that always sets it** |
 
 If you change the times or limits, the introduction page still states 30 minutes and two hours; edit `web/index.html` too.
 

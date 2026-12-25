@@ -271,6 +271,7 @@ components:
             maximumMinutes: {type: integer}
         readsScans: {type: boolean, description: Whether text on scanned pages can be recognised here.}
         modelProvider: {type: [string, 'null'], description: Name of the connected model provider, if there is one.}
+        hostedBy: {type: [string, 'null'], description: 'Who runs the computers this service is on, if the operator says so.'}
         expiresAt: {type: [string, 'null'], format: date-time}
         documents:
           type: array

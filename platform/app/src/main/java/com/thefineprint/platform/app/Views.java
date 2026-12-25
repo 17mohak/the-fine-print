@@ -27,7 +27,8 @@ final class Views {
     private Views() {
     }
 
-    record Workspace(Limits limits, boolean readsScans, String modelProvider, Instant expiresAt,
+    record Workspace(Limits limits, boolean readsScans, String modelProvider, String hostedBy,
+            Instant expiresAt,
             List<Status> documents) {
     }
 

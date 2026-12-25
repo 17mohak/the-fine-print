@@ -95,6 +95,7 @@ class DocumentController {
         return new Views.Workspace(new Views.Limits(limits.maxFileBytes(), settings.uploads().maxPages(),
                 limits.maxDocumentsPerWorkspace(), limits.idleTime().toMinutes(), limits.maximumTime().toMinutes()),
                 worker.readsScans(), reviewer.map(ClauseReview::providerName).orElse(null),
+                settings.hostedBy().isBlank() ? null : settings.hostedBy(),
                 owner.flatMap(store::expiry).orElse(null),
                 owner.map(store::list).orElse(List.of()).stream().map(Views.Status::of).toList());
     }

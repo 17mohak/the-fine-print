@@ -2,6 +2,9 @@
 # FINEPRINT_UPLOADS_MAX_PAGES=80. See docs/CONFIGURATION.md and .env.example.
 fineprint:
   secure-cookies: false            # set to true whenever the service is reached over https
+  cookie-name: ""                  # empty = a safe default
+  public-address: ""               # https://name, only when a host in front changes the Host header
+  hosted-by: ""                    # who runs the computers, told to visitors, such as "Google Cloud in Mumbai"
   uploads:
     max-file-size: 15MB
     max-pages: 150
@@ -29,6 +32,7 @@ fineprint:
   requests:                        # per visitor address
     per-minute: 600
     uploads-per-ten-minutes: 30
+    address-header: ""             # header with the visitor's address, only behind a host that always sets it
   model:                           # optional; empty endpoint = no document text ever leaves this service
     endpoint: ""
     api-key: ""

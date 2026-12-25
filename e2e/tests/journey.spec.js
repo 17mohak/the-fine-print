@@ -263,6 +263,14 @@ test('a document that has expired is explained', async ({ page }) => {
   await expect(page.getByLabel('Choose a PDF')).toBeEnabled();
 });
 
+test('a service that has to wake up says so, then carries on', async ({ page }) => {
+  await page.route('**/api/v1/workspace', async r => { await new Promise(done => setTimeout(done, 2000)); await r.continue(); });
+  await page.goto('/read');
+  await expect(page.getByText('The service is starting')).toBeVisible();
+  await expect(page.getByText('Drop a PDF here')).toBeVisible();
+  await expect(page.getByText('No outside specialist has checked its security yet')).toBeVisible();
+});
+
 test('when the service cannot be reached, the page says so', async ({ page }) => {
   page.expectsErrors = true;
   await page.route('**/api/v1/workspace', r => r.abort());

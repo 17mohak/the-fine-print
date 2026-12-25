@@ -6,8 +6,8 @@ The Fine Print is a web application for people in India who have to live with a 
 of a health policy. It finds the waiting periods, limits, exclusions, deadlines and vague wording, explains each in
 plain words, and says openly what the document does *not* settle.
 
-> **Status: version 0.1.0, first working release.** It runs on your own computer or server. There is no public website
-> yet. The readings have been tested on specimen policies written for this project, **not yet on insurers' real ones**.
+> **Try it: [thefineprint.web.app](https://thefineprint.web.app).** This is an early version. No outside specialist has
+> checked its security yet, so start with the sample policy. The readings have been tested on specimen policies written for this project, **not yet on insurers' real ones**.
 > It is a reading aid. It is not legal, financial or medical advice.
 
 ![A finding, the words it comes from, and those words marked in the policy](docs/images/app/finding.png)
@@ -95,7 +95,7 @@ visitor (with scans), checks that it cannot reach the internet, and scans for kn
 See [testing](docs/TESTING.md).
 
 **Not done yet:** accuracy on real policies, a specialist's security review, a legal and privacy review for India, and
-tests with readers. These come before any public use.
+tests with readers. The public site says so.
 
 ## What else is here
 

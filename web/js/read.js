@@ -35,12 +35,17 @@ const problemOf = e => (e instanceof Problem ? e : (console.error(e), new Proble
 
 async function start(problem) {
   const here = screen('start', 'Add a document');
+  // A service that nobody used for a while has to start first.
+  const slow = setTimeout(() => here === visit && show(main, h('div', { class: 'start' }, h('h1', null, 'Add your policy'),
+    h('p', { class: 'lead', role: 'status' }, 'The service is starting. This takes a few seconds when nobody has used it for a while.'))), 700);
   try {
     workspace = await api.workspace();
   } catch (e) {
+    clearTimeout(slow);
     if (here === visit) show(main, h('div', { class: 'start' }, h('h1', null, 'Add your policy'), trouble(problemOf(e)), h('button', { class: 'button', type: 'button', onclick: () => start() }, 'Try again')));
     return;
   }
+  clearTimeout(slow);
   if (here !== visit) return;
   const { limits } = workspace;
   const input = h('input', { type: 'file', id: 'file', accept: 'application/pdf,.pdf', class: 'unseen', onchange: () => input.files[0] && add(input.files[0]) });
@@ -68,9 +73,11 @@ async function start(problem) {
     workspace.documents.length > 0 && openDocuments(),
     h('div', { class: 'promise' }, h('h2', null, 'What happens to your file'), h('ul', null,
       h('li', null, 'It is held in memory, never written to a disk.'),
-      h('li', null, `It is erased when you remove it, after ${limits.idleMinutes} minutes without use, or after ${limits.maximumMinutes / 60} hours at the latest.`),
+      h('li', null, `It is erased when you remove it, after ${limits.idleMinutes} minutes without use, or after ${limits.maximumMinutes / 60} hours at the latest. If the service restarts, it is gone sooner.`),
       h('li', null, 'Only this browser can open it.'),
-      h('li', null, workspace.modelProvider ? `It is sent to ${workspace.modelProvider} only if you agree to that later.` : 'It is not sent to anyone.')))));
+      h('li', null, workspace.modelProvider ? `It is sent to ${workspace.modelProvider} only if you agree to that later.` : 'It is not passed on to anyone.'),
+      workspace.hostedBy && h('li', null, `This site runs on ${workspace.hostedBy}, so your file travels through their computers.`)),
+      h('p', { class: 'early' }, 'This is an early version. No outside specialist has checked its security yet, so think twice before adding a policy with details you would not want to risk.'))));
   main.querySelector('h1').focus({ preventScroll: true });
 }
 
