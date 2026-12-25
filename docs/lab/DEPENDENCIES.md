@@ -9,7 +9,7 @@ locked per module in `lab/*/gradle.lockfile` and every artefact's checksum is ve
 | Module | Runtime dependencies | Test / build-time only |
 |---|---|---|
 | `lab-algorithms` (assessed algorithms) | **none** beyond the JDK and the `core-api` module (enforced by the ArchUnit test `dependsOnlyOnTheJdkCoreAndCoreApi`) | JUnit Jupiter 6.1.3, AssertJ 3.27.7, ArchUnit 1.5.1 |
-| `lab-demo` (backend + UI) | Spring Boot 4.2.0 (`spring-boot-starter-webmvc`: embedded Tomcat 11.0.27, Jackson, Logback), `lab-algorithms` | `spring-boot-starter-test` (JUnit 6.1.3, AssertJ, Mockito 5.24.0) |
+| `lab-demo` (backend + UI) | Spring Boot 4.2.1 (`spring-boot-starter-webmvc`: embedded Tomcat 11.0.30, Jackson, Logback), `lab-algorithms` | `spring-boot-starter-test` (JUnit 6.1.3, AssertJ, Mockito 5.24.0) |
 | `lab-bench` (benchmarks) | `lab-algorithms`, JMH 1.37 (`jmh-core`, `jmh-generator-annprocess`) | JUnit, AssertJ |
 | Frontend | none: plain HTML/CSS/JavaScript, no npm, no CDN, no third-party scripts | — |
 

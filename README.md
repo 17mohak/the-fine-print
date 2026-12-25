@@ -89,7 +89,7 @@ node prototype/serve.mjs                 # http://localhost:5173
 python ops/scripts/replay_samples.py --check     # 28 recorded examples; needs the lab running
 ```
 
-Last run on 2026-12-23, Windows 11, JDK 21: 162 tests passed, 0 failed, 0 skipped; 28 of 28 examples matched. The
+Last run on 2026-12-25, Windows 11, JDK 21: 162 tests passed, 0 failed, 0 skipped; 28 of 28 examples matched. The
 prototype has no automated tests. CI also runs dependency, secret and attribution scans and a Compose smoke test.
 
 ## Stack and shape

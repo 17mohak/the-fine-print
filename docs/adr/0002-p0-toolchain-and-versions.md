@@ -81,3 +81,10 @@ No, apart from the object-store product (ADR-0005).
 - The PostgreSQL and Keycloak image findings (TOOLCHAIN_INVENTORY F-4, F-5) are recorded as **known, unresolved
   development-only findings**, to be reassessed before any use outside local development.
 - The revisit triggers above still apply. D-30's 4.2.x patch evaluation is still required before P1.
+
+## Addendum 2026-12-25: Spring Boot 4.2.0 to 4.2.1
+The CVE trigger above fired. OSV-Scanner reported GHSA-hjgg-fgrg-v37h (critical, Tomcat rewrite valve) against
+`tomcat-embed-core` 11.0.27, which Spring Boot 4.2.0 manages. The fix is in Tomcat 11.0.29; Spring Boot 4.2.1 manages
+11.0.30. The framework patch was taken rather than a Tomcat-only override, so the tested combination stays the one
+Spring releases together. It stays on the 4.2.x line chosen in D-30. Locks and checksums were regenerated from an empty
+cache, and nothing was suppressed.

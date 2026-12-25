@@ -1,7 +1,7 @@
 # This is a Gradle generated file for dependency locking.
 # Manual edits can break the build and are not advised.
 # This file is expected to be part of source control.
-# To regenerate this file, run: ./gradlew :cia:cia-algorithms:dependencies --write-locks
+# To regenerate this file, run: ./gradlew :lab:lab-algorithms:dependencies --write-locks
 com.tngtech.archunit:archunit:1.5.1=testCompileClasspath,testRuntimeClasspath
 net.bytebuddy:byte-buddy:1.18.3=testCompileClasspath,testRuntimeClasspath
 org.apiguardian:apiguardian-api:1.1.2=testCompileClasspath
