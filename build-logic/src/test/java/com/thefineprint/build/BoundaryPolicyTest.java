@@ -52,4 +52,12 @@ class BoundaryPolicyTest {
                 .isPresent();
         assertThat(BoundaryPolicy.moduleViolation(":platform:app", "org.junit", "junit-bom", "6")).isEmpty();
     }
+
+    @Test
+    void nothingMayDependOnTheDocumentWorker() {
+        assertThat(BoundaryPolicy.projectViolation(":platform:app", ":doc-worker")).isPresent();
+        assertThat(BoundaryPolicy.projectViolation(":platform:workerbroker", ":doc-worker")).isPresent();
+        assertThat(BoundaryPolicy.projectViolation(":doc-worker", ":doc-worker")).isEmpty();
+        assertThat(BoundaryPolicy.projectViolation(":platform:app", ":platform:workerbroker")).isEmpty();
+    }
 }

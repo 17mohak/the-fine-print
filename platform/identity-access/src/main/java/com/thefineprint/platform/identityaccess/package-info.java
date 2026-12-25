@@ -1,9 +1,7 @@
 /**
- * <b>identity-access</b> — PLACEHOLDER (Track P, P0).
+ * <b>identity-access</b>: anonymous workspaces. There are no accounts; a random token in a cookie is the only key to the
+ * documents uploaded with it.
  *
- * <p>Responsibility (ARCHITECTURE_OVERVIEW section 5): OIDC authentication, authorisation, TenantContext creation, consent records.
- * <p>Must not: store passwords.
- * <p>Status: no implementation is authorised under D-21. Planned phase: P1, which needs its own recorded
- * authorisation.
+ * <p>Must not: store passwords, or keep the token itself (only its hash is held).
  */
 package com.thefineprint.platform.identityaccess;

@@ -11,12 +11,16 @@ import java.util.Optional;
  *       classpath. Lab code must never reach the platform runtime classpath.</li>
  *   <li>A domain module ({@code :platform:domains:*}) may not resolve another domain module, directly or
  *       transitively.</li>
+ *   <li>No project may resolve {@code :doc-worker}. It parses untrusted files and runs only as a separate process
+ *       (ADR-0011).</li>
  * </ol>
  */
 public final class BoundaryPolicy {
 
     /** Reserved Maven group for any future lab artefacts. */
     public static final String LAB_GROUP = "com.thefineprint.lab";
+
+    static final String WORKER_PATH = ":doc-worker";
 
     static final String DOMAINS_PREFIX = ":platform:domains:";
 
@@ -59,6 +63,10 @@ public final class BoundaryPolicy {
         if (isLabProject(dependencyPath)) {
             return Optional.of(owner + " resolves lab project " + dependencyPath
                     + " (platform must never depend on lab-*; D-19/D-22)");
+        }
+        if (dependencyPath.equals(WORKER_PATH) && !owner.equals(WORKER_PATH)) {
+            return Optional.of(owner + " resolves " + WORKER_PATH
+                    + " (the document worker runs only as a separate process; ADR-0011)");
         }
         Optional<String> ownerDomain = domainOf(owner);
         Optional<String> depDomain = domainOf(dependencyPath);

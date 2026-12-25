@@ -1,9 +1,6 @@
 /**
- * <b>provenance</b> — PLACEHOLDER (Track P, P0).
+ * <b>provenance</b>: decides whether a quotation is really in the document and records exactly where.
  *
- * <p>Responsibility (ARCHITECTURE_OVERVIEW section 5): assertions, evidence anchors, verification through the production QuoteVerifier, anchor lifecycle.
- * <p>Must not: emit a DOCUMENT_FACT without a unique verified anchor.
- * <p>Status: no implementation is authorised under D-21. Planned phase: P1, which needs its own recorded
- * authorisation.
+ * <p>Must not: present anything as the document's words without a verified anchor (SYSTEM_DESIGN 5.3).
  */
 package com.thefineprint.platform.provenance;

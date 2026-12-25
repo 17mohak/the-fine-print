@@ -1,9 +1,7 @@
 /**
- * <b>canonical</b> — PLACEHOLDER (Track P, P0).
+ * <b>canonical</b>: turns the worker's words into one normalised reading text, and keeps the way back from every
+ * character to the page and word it came from (SYSTEM_DESIGN section 2, layer L1).
  *
- * <p>Responsibility (ARCHITECTURE_OVERVIEW section 5): L0 preservation and derivation of S0, grapheme segmentation, L1, L2, edit map, bbox mapping.
- * <p>Must not: mutate L0 or accept unvalidated worker output.
- * <p>Status: no implementation is authorised under D-21. Planned phase: P1, which needs its own recorded
- * authorisation.
+ * <p>Must not: change the worker's words, or accept unvalidated worker output.
  */
 package com.thefineprint.platform.canonical;
