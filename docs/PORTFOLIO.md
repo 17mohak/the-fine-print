@@ -2,68 +2,67 @@
 
 Created and maintained by Mohak Mandwani.
 
+![A finding with the words it comes from](images/app/finding.png)
+
 ## What it is
 
-An early-stage, India-first project to help people understand agreements that affect them: what they say, what they
-connect to, what cannot be known from them, and what to do next.
+A web application that reads an Indian health insurance policy with you. It marks the parts that decide what you are
+paid, explains each in plain words beside the document's own sentence, and lists what the document leaves open. You add
+a PDF, read, take a report, and the document is erased.
 
 ## Why this problem
 
-The documents that govern money and rights (health cover, loans, rent, warranties) are written by one side and read,
-if at all, under pressure by the other. The meaning of one clause often depends on two others and on a paper you may
-not have. A confident summary that skips that is worse than none.
+The documents that govern money and rights are written by one side and read, if at all, under pressure by the other. The
+meaning of one clause often depends on two others and on a paper you may not have. A confident summary that skips that
+is worse than none.
 
-## The vision
+## The idea that shaped everything
 
-Three pillars. **Understand** a document with every statement tied to its words. **Protect** yourself from missed
-dates and renewals, with reminders you confirm. **Act** with your evidence in order and a draft you send yourself.
+**A statement about a document is worth only as much as the words behind it.** So every finding carries a quotation, and
+every quotation is searched for in the document again before it is shown. If it is not there, character for character,
+the finding is dropped, whether it came from a rule or from a language model. The document's words and our reading of
+them never look alike on screen.
 
-## What exists today
+## Difficulties worth telling
 
-- **A working lab.** A Java server that checks a claimed quotation against a source, refuses matches that cut a word,
-  number or Indic syllable, screens clauses with its own Bloom filter, and states what it did not establish.
-  162 tests across the repository.
-- **A design prototype.** A public page and a case-file workspace on one synthetic policy. Scripted content.
-- **A platform skeleton.** Module boundaries enforced by the build, a development stack and CI. No features.
+**A match is not a quotation.** An early version "verified" `न` inside `नि`: the characters are there, the syllable is
+not. The same mistake exists in English, `30 days` inside `130 days`. The check now refuses to cut a word, a number or an
+Indic syllable.
 
-It has no users, no document upload, no OCR and no AI analysis.
+**From a sentence back to the page.** Search needs clean text; people trust the printed page. Every character of the
+clean text remembers the word and the place on the page it came from, through joined hyphens, removed page headers and
+Unicode normalisation. That is what lets a finding light up on the picture of the page, even across two pages.
 
-![Lab: a quotation rejected because it cuts a word](images/lab-part-of-word.png)
+**Opening files from strangers.** PDF readers are a classic way into a server. Here each PDF is opened by a separate
+program that lives for one job, with limited memory and time. In the container it cannot reach the internet. No other
+part of the code may even contain a PDF library; the build refuses it.
 
-## Technical challenges worth telling
+**Not keeping things.** The approved design had a database, encryption keys and object storage. For a first release
+without accounts, the safer answer was to store nothing. That removed most of the planned machinery.
 
-**A match is not a quotation.** Exact string matching found `न` inside `नि`: the characters are there, the syllable
-is not. The fix checks the boundaries of every match and answers "cannot establish" for scripts it does not cover.
-A later review showed the same mistake in English: `covered` matched inside `uncovered`, `30 days` inside `130 days`.
-Both now fail. It is still not full word segmentation: `covered` matches inside `non-covered`.
+**Saying "we can't tell".** The most useful finding in the sample is about something absent: the term that decides which
+costs are cut is never defined. Gaps are results here, not errors.
 
-**A probe sequence that looked fine.** The Bloom filter forced its double-hashing step to be odd. Odd is not coprime:
-with 15 bits and a step of 5, a key could reach only 3 positions. The step is now chosen coprime with the filter size,
-and a test covers every size from 1 to 400.
+**What testing on a scan showed.** Text recognition read a clean English scan well. On the Hindi one, "months" came out as
+meaningless letters, which loses a waiting period. So recognised text is always marked, and Hindi scans are described as
+unreliable.
 
-**Being honest about speed.** The in-repository KMP loses to Java’s `indexOf` by 9–20× on ordinary text (up to 10⁵ characters). It wins on
-adversarial text. The Bloom filter saves memory and costs time. These numbers are in the repository as measured.
+## Facts
 
-## Decisions
+- Java 21, Spring Boot, plain JavaScript without a framework, PDFBox, Tesseract. A modular monolith with rules about its
+  modules that the build enforces.
+- 35 rules for health policies. 311 service tests; browser tests at two screen sizes with keyboard and accessibility
+  checks; a container that CI uses like a visitor.
+- An earlier part of the project, the [Evidence Integrity Lab](../lab/README.md), implements string matching, a Bloom
+  filter and a disjoint-set structure from scratch, with measurements, including the ones where the standard library
+  wins. The product uses the standard library.
 
-- Nothing is shown as verified unless it is exactly there. Uncertainty is a visible state.
-- The product never files anything for you and never presents a reading as a legal determination.
-- Candidate dates are not treated as confirmed dates.
-- A regulatory rule is not quoted until an official source has been checked. None has been yet.
-- In-repository algorithms stay in the lab; the planned production code uses standard libraries.
-- Consumer research was waived as a gate to start building. It has **not** been passed.
+## What it has not shown
 
-## What the work shows
-
-- Narrow claims can be tested; broad ones mostly cannot. "This exact text occurs here" is checkable.
-- Unicode is where "exact match" stops being simple.
-- A passing test suite did not catch the English word-boundary defect. Probing with hostile inputs did.
-- Specifications run far ahead of software here. Keeping the two visibly apart is part of the work.
+It has no users. The rules have been tested on policies written for this project, so nobody knows yet how often they are
+right on real ones. No security specialist, lawyer or insurer has reviewed it. The language-model connection has never
+been used with a real provider.
 
 ## Next
 
-Talk to people who have faced a confusing policy or contract; test the prototype's language with them; get a native
-Hindi review; then, after a security review, build the smallest evidence core: one document in, every statement
-anchored to it.
-
-Run instructions are in the [README](../README.md).
+Measure on real policies with permission, correct the rules, then reviews, then readers.

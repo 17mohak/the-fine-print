@@ -48,7 +48,7 @@ async function start(problem) {
   const drop = h('div', { class: 'drop' }, icon('M10 14V3M5.5 7.5 10 3l4.5 4.5M3 13v4h14v-4'),
     h('p', { class: 'big' }, 'Drop a PDF here'), h('p', null, 'or'),
     input, h('label', { for: 'file', class: 'button main' }, 'Choose a PDF'),
-    h('p', { class: 'quiet' }, `Up to ${Math.round(limits.maxFileBytes / 1048576)} MB and ${limits.maxPages} pages. ${workspace.readsScans ? 'Scanned pages are read by text recognition.' : 'Scanned pages cannot be read here yet; they will be listed as unread.'}`));
+    h('p', { class: 'quiet' }, `Up to ${Math.round(limits.maxFileBytes / 1048576)} MB and ${limits.maxPages} pages. ${workspace.readsScans ? 'Scanned pages are read by text recognition, which makes mistakes.' : 'Scanned pages cannot be read here yet; they will be listed as unread.'}`));
   let depth = 0;
   drop.addEventListener('dragenter', () => { depth += 1; drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => { depth -= 1; if (!depth) drop.classList.remove('over'); });
