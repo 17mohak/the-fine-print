@@ -7,10 +7,15 @@ fail() { echo "FAILED $1"; exit 1; }
 
 [ "$(inside id -u)" = 10001 ] || fail "runs as root"
 echo "ok   runs as an ordinary user"
-if inside touch /app/x 2>/dev/null; then fail "can write to its own program folder"; fi
-echo "ok   file system is read-only"
-if inside timeout 5 bash -c 'exec 3<>/dev/tcp/1.1.1.1/443' 2>/dev/null; then fail "can reach the internet"; fi
-echo "ok   no way out to the internet"
+id=$("${compose[@]}" ps -q app)
+[ "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}} {{.HostConfig.CapDrop}}' "$id")" = "true [ALL]" ] || fail "file system or privileges"
+# /var/tmp is writable for everyone in the image, so only the read-only file system can refuse this.
+if inside touch /var/tmp/x 2>/dev/null; then fail "can write outside /tmp"; fi
+echo "ok   file system is read-only, no privileges"
+out='exec 3<>/dev/tcp/1.1.1.1/443'
+timeout 5 bash -c "$out" 2>/dev/null || fail "this machine has no internet, so the next check would prove nothing"
+if inside timeout 5 bash -c "$out" 2>/dev/null; then fail "can reach the internet"; fi
+echo "ok   no way out to the internet, while this machine has one"
 [ -z "$(inside find /tmp -type f -not -path '*/tomcat*' -not -path '*/hsperfdata*')" ] || { inside find /tmp -type f; fail "files left in /tmp"; }
 echo "ok   nothing left in the temporary folder"
 logs=$("${compose[@]}" logs app --no-color)
