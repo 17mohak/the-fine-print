@@ -1,10 +1,11 @@
 # Contributing
 
-The Fine Print is early. The most useful contributions right now:
+The Fine Print is at its first working release. The most useful contributions right now:
 
+- Wording from a health policy that is missed or explained wrongly. Retype the sentence; do not attach the policy.
 - A quotation that the lab verifies but should not, or rejects but should accept.
-- Hindi or other Indian-language review of the samples and the prototype.
-- Criticism of the prototype: what is confusing, what you would not trust.
+- Review by native readers of Hindi or another Indian language.
+- Criticism of the application: what is confusing, what you would not trust.
 
 Open an issue before a large change. No licence has been chosen yet, so ask before sending substantial code.
 
@@ -13,13 +14,14 @@ Open an issue before a large change. No licence has been chosen yet, so ask befo
 - **Synthetic data only.** Never put a real policy, contract, identifier or personal detail in an issue or commit.
 - **No invented claims.** No fabricated rules, deadlines, citations, users or metrics.
 - **Say what is real.** Mock behaviour must be labelled as mock.
-- Platform phases beyond the current scaffolding wait for a recorded decision in
+- Reminders, accounts, stored documents and anything sent on a person's behalf wait for a recorded decision in
   [DECISION_LOG.md](docs/DECISION_LOG.md). The platform never depends on [`lab/`](lab/README.md).
 
 ## Workflow
 
 - Branch from `main`; small commits with imperative subjects.
-- Run `./gradlew build` before pushing. CI must be green.
+- Run `./gradlew build` before pushing, and the [browser tests](e2e/README.md) after a change to `web/`. CI must be green.
+- A new rule needs an example that must be found and one that must not.
 - Dependency changes follow [the local setup guide](docs/runbooks/local-setup.md#updating-dependencies).
 
 ## Commit attribution

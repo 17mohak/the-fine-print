@@ -9,6 +9,7 @@ written for this project. None of them is a real contract.
 | `rental-agreement.pdf` | A document the reader can read but does not interpret |
 | `health-policy-hindi.pdf` | Devanagari text layer |
 | `scanned-policy.pdf` | Two pages that are only images |
+| `scanned-hindi.pdf` | One page in Hindi that is only an image |
 | `mixed-scan.pdf` | One page with text, one that is only an image |
 | `encrypted.pdf` | Needs a password (`synthetic`) |
 | `blank.pdf` | One empty page |

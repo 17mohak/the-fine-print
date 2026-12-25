@@ -45,6 +45,15 @@ test('a finding leads to its exact words in the text and on the page', async ({ 
   await expect(page.locator('.clause.arrived')).toBeInViewport();
 });
 
+test('the printed page opens at the passage, not at its top', async ({ page }) => {
+  await choose(page, 'health-policy.pdf');
+  await ready(page);
+  await page.getByRole('button', { name: /A costlier room reduces other costs too/ }).first().click();
+  await page.getByRole('button', { name: 'Show in the document' }).click();
+  await page.getByRole('button', { name: 'Pages', exact: true }).click();
+  await expect(page.locator('.picture').nth(2).locator('.region').first()).toBeInViewport();
+});
+
 test('notes beside the text open their finding', async ({ page }) => {
   await choose(page, 'health-policy.pdf');
   await ready(page);
@@ -158,6 +167,20 @@ test('a scanned page is reported as unread', async ({ page }) => {
   await part(page, 'Findings');
   await page.getByRole('tab', { name: /Can’t tell/ }).click();
   await expect(page.locator('.panel')).toContainText('Page 2 not fully read');
+});
+
+test('text recognised from a picture is never called a word-for-word match', async ({ page }) => {
+  await page.route('**/analysis', async route => {
+    const response = await route.fetch();
+    const report = await response.json();
+    for (const f of report.findings) f.evidence.recognisedFromImage = true;
+    await route.fulfill({ response, json: report });
+  });
+  await choose(page, 'health-policy.pdf');
+  await ready(page);
+  await page.getByRole('button', { name: /Your share of each claim.*20%/ }).first().click();
+  await expect(page.locator('.panel .said')).toContainText('Recognised from a picture of the page');
+  await expect(page.locator('.panel .said')).not.toContainText('word for word');
 });
 
 test('the report stands on its own', async ({ page }) => {

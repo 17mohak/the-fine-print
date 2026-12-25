@@ -1,11 +1,13 @@
 // Runs the packaged application, as it would run in production, and drives it with a real browser.
 import { defineConfig, devices } from '@playwright/test';
-import { readdirSync } from 'node:fs';
+import { readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const libs = resolve(root, 'platform/app/build/libs');
-const jar = () => resolve(libs, readdirSync(libs).find(f => f.endsWith('.jar') && !f.endsWith('-plain.jar')));
+// The newest one: an older version's file may still be there.
+const jar = () => readdirSync(libs).filter(f => f.endsWith('.jar') && !f.endsWith('-plain.jar')).map(f => resolve(libs, f))
+  .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
 
 const service = (port, extra = {}) => ({
   command: `java -Xmx768m -jar "${jar()}"`,

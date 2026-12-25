@@ -21,12 +21,16 @@ export function groups(findings) {
 export const basis = r => (r.basis === 'DEFINES_TERM' ? `Defines “${r.because}”`
   : r.basis === 'REFERS_TO' ? 'This passage refers to it' : 'It refers to this passage');
 
+/** What our check of a quotation is worth: text recognised from a picture can itself be wrong. */
+const match = passage => (!passage.recognisedFromImage ? 'Matches the document word for word.'
+  : passage.verified ? 'Recognised from a picture of the page. Compare it with the page before relying on it.'
+    : 'Recognised from a picture of the page with some doubt. Compare it with the page.');
+
 export function said(passage) {
   return h('div', { class: 'said' }, h('span', { class: 'kind' }, 'The document says'),
     h('blockquote', { lang: language(passage.quote) }, `“${passage.quote}”`),
     h('p', { class: 'quiet' }, [passage.clauseTitle, pages(passage.pageFrom, passage.pageTo)].filter(Boolean).join(', '), '. ',
-      passage.verified ? 'Matches the document word for word.'
-        : 'Recognised from a picture of the page with some doubt. Compare it with the page.'));
+      match(passage)));
 }
 
 export class Panel {
@@ -188,7 +192,8 @@ export class Panel {
     const unread = a.unreadPages.length > 0 && h('p', null, `${a.unreadPages.length === 1 ? 'Page' : 'Pages'} ${a.unreadPages.join(', ')} could not be read, so the words may still be there.`);
     switch (a.outcome) {
       case 'FOUND_ONCE': case 'FOUND_SEVERAL':
-        return h('div', { class: 'said' }, h('span', { class: 'kind' }, a.places.length === 1 ? 'Yes, word for word' : `Yes, word for word, in ${a.places.length} places`), h('ul', { class: 'links' }, a.places.map(place)));
+        return h('div', { class: 'said' }, h('span', { class: 'kind' }, a.places.length === 1 ? 'Yes, word for word' : `Yes, word for word, in ${a.places.length} places`),
+          a.places.some(p => p.recognisedFromImage) && h('p', null, 'Some of this text was recognised from a picture of the page. Compare it with the page.'), h('ul', { class: 'links' }, a.places.map(place)));
       case 'FOUND_UNCERTAIN_READING':
         return h('div', { class: 'unknown' }, h('span', { class: 'kind' }, 'Probably'), h('p', null, 'These words were recognised from a picture of the page, with some doubt. Compare them with the page.'), h('ul', { class: 'links' }, a.places.map(place)));
       case 'CUTS_A_WORD':

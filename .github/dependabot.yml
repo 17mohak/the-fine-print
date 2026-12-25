@@ -1,0 +1,20 @@
+# Monthly, grouped. A Gradle update also needs new checksums before CI can pass:
+# docs/runbooks/local-setup.md#updating-dependencies
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 3
+    groups: {gradle: {patterns: ["*"]}}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    groups: {actions: {patterns: ["*"]}}
+  - package-ecosystem: docker
+    directory: /
+    schedule: {interval: monthly}
+  - package-ecosystem: npm
+    directory: /e2e
+    schedule: {interval: monthly}
+    groups: {browser-tests: {patterns: ["*"]}}

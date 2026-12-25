@@ -1,136 +1,128 @@
 ![The Fine Print](docs/images/banner.png)
 
-**Understand what you agree to. Know what you're entitled to. Know what to do next.**
+**Read your health insurance policy with the important parts marked, each tied to the exact words and the page they are on.**
 
-The Fine Print is an India-first project about the documents people accept without really being able to read them:
-insurance policies, loan and credit terms, rental agreements, warranties, subscriptions. The aim is to show what a
-document says, what depends on what, what cannot be known from it, and what you can do next.
+The Fine Print is a web application for people in India who have to live with a document they did not write. Add the PDF
+of a health policy. It finds the waiting periods, limits, exclusions, deadlines and vague wording, explains each in
+plain words, and says openly what the document does *not* settle.
 
-> **Status: early stage.** You can run a tool that checks whether a quotation is really in a text, and click through a
-> design prototype on a made-up policy. There is **no** document upload, OCR, AI analysis, live data or user account
-> yet. Nothing here is legal or financial advice.
+> **Status: version 0.1.0, first working release.** It runs on your own computer or server. There is no public website
+> yet. The readings have been tested on specimen policies written for this project, **not yet on insurers' real ones**.
+> It is a reading aid. It is not legal, financial or medical advice.
+
+![A finding, the words it comes from, and those words marked in the policy](docs/images/app/finding.png)
 
 ## The problem
 
-The terms that matter are rarely in one place. A waiting period points to a definition; the definition points to a
-date; a proportionate-deduction clause changes what a room-rent limit really costs. A fluent summary can hide exactly
-that, and can quote words the document never used. So this project starts from a stricter rule: **every claim about a
-document should be traceable to its exact words, and "we can't tell" should be a normal answer.**
+The terms that decide what you are paid are rarely in one place. A room-rent limit looks harmless until another clause
+says that a costlier room reduces the rest of the bill too, using a term the document never defines. A fluent summary
+can hide exactly that, or quote words that are not there.
 
-## Who it is for
+So the rule here is stricter: **every statement about a document leads to its exact words, our reading is kept visibly
+apart from those words, and "we can't tell" is a normal answer.**
 
-People in India dealing with an agreement that affects their money or rights, often in more than one language, and
-without a lawyer on call. That is the intended audience. No user research has been done yet.
+## What you can do with it
 
-## Three pillars, and where they stand
-
-![Understand, Protect, Act: current status](docs/images/pillars.png)
-
-| | Intended | Today |
-|---|---|---|
-| **Understand** | Clauses in plain words, linked to what they depend on | Exact quotation checking works (lab). Plain-words reading is scripted in the prototype |
-| **Protect** | Renewals, notice periods and dates you must not miss | Specified only; one interface in code |
-| **Act** | Gather evidence, draft your own summary or complaint | Prototype screens only. It would never file anything for you |
-
-**The journey being designed:** bring a document → see its clauses with their sources → ask what one means for you →
-see what is unknown and which paper would settle it → prepare your own draft. Today only the second half can be seen,
-and only as a prototype on one synthetic policy.
-
-## What is in this repository
-
-| Part | Where | State |
-|---|---|---|
-| **Evidence Integrity Lab**: Java server and browser UI | [`lab/`](lab/README.md) | **Working** |
-| **Design prototype**: public page and "case file" workspace | [`prototype/`](prototype/README.md) | **Clickable mock**, scripted content |
-| **Platform**: module boundaries, shared types, dev stack, CI | `platform/`, `core-api/`, `ops/` | **Scaffolding**; no product features |
-| **Product and architecture documents** | [`docs/`](docs/README.md) | Specifications and decisions; mostly unbuilt |
-
-## See it
-
-### The lab, working
-
-A quotation that exists only inside a longer word is refused, with the reason:
-
-![The lab rejecting a quotation that cuts a word](docs/images/lab-part-of-word.png)
-
-The same check works on Devanagari. `दावे` without its vowel sign looks almost right, but would split a syllable:
-
-![The lab rejecting a Hindi quotation that splits a syllable](docs/images/lab-hindi-syllable.png)
-
-### The prototype, illustrative
-
-Synthetic policy, synthetic person. Every explanation below is fixed example text; nothing is analysed.
+1. **Add a PDF** by choosing or dropping it. No account.
+2. **Read it** as clean text with marks and margin notes, or as the printed pages with the passages highlighted.
+3. **Open a finding** to see what the document says, our reading of it, what to check, and the clauses it depends on.
+4. **See what is missing**: subjects not found, papers and clauses mentioned but absent, terms used but never defined.
+5. **Search**, list every amount, period and date, and **check whether a quotation is really in the document**.
+6. **Take a report** to print, save as PDF, or download as one file.
+7. **Remove the document.** It is erased at once, or by itself after 30 minutes without use.
 
 | | |
 |---|---|
-| ![Public page](docs/images/prototype-public.png) Public page: a policy marked up like a proof | ![Workspace](docs/images/prototype-workspace.png) Workspace: a clause, one reading of it, and what cannot be told |
-| ![Investigate](docs/images/prototype-investigate.png) Each kind of statement is labelled and styled differently | ![Prepare](docs/images/prototype-prepare.png) Evidence in hand, evidence missing, and a draft marked not submitted |
+| ![Introduction](docs/images/app/introduction.png) The introduction | ![Pages](docs/images/app/pages.png) The same passage on the printed page |
+| ![Open questions](docs/images/app/open-questions.png) What the file cannot tell you | ![Report](docs/images/app/report.png) The report |
+
+## What it reads
+
+| Document | What you get |
+|---|---|
+| Indian health insurance policy in English | Everything above |
+| Any other PDF with text | Text, search, figures and quotation checks. No explanations |
+| PDF in Hindi | The same, without explanations |
+| Scanned pages | Read by text recognition in the container version, and marked as such. Usable for clean English scans; Hindi scans still lose important words |
+| Locked or damaged PDF | Refused, with the reason |
+
+Details and limits: [supported documents](docs/SUPPORTED_DOCUMENTS.md).
 
 ## Run it
 
-**Prototype** (Node.js, no packages):
+With **JDK 21**, nothing else:
 
 ```bash
 git clone https://github.com/17mohak/the-fine-print.git
 cd the-fine-print
-node prototype/serve.mjs                 # http://localhost:5173
+./gradlew :platform:app:bootRun        # Windows: .\gradlew.bat :platform:app:bootRun
 ```
 
-**Lab** (JDK 21; no database, Docker or API key):
+Open <http://127.0.0.1:8080> and press **Try a sample policy**. There is a [five-minute tour](docs/WALKTHROUGH.md).
+
+With **Docker**, including text recognition for scans and https:
 
 ```bash
-./gradlew :lab:lab-demo:bootRun          # http://127.0.0.1:8090  ·  Windows: .\gradlew.bat
+docker compose -f ops/deploy/compose.yaml up -d --build --wait      # https://localhost
 ```
 
-## Test it
+Settings are in [CONFIGURATION](docs/CONFIGURATION.md). Read [DEPLOYMENT](docs/DEPLOYMENT.md) before letting other people
+use it.
 
-```bash
-./gradlew build                                  # 162 tests, including module-boundary rules
-python ops/scripts/replay_samples.py --check     # 28 recorded examples; needs the lab running
-```
-
-Last run on 2026-12-25, Windows 11, JDK 21: 162 tests passed, 0 failed, 0 skipped; 28 of 28 examples matched. The
-prototype has no automated tests. CI also runs dependency, secret and attribution scans and a Compose smoke test.
-
-## Stack and shape
-
-Java 21 · Spring Boot 4.2 · Gradle 9.9 (locked, checksum-verified) · JUnit, AssertJ, ArchUnit, JMH · plain HTML, CSS
-and JavaScript · Docker Compose for the development stack · GitHub Actions.
+## How it works
 
 ```
-prototype/      static design prototype (no backend)
-
-lab-demo ──► lab-algorithms ──► core-api ◄── platform/*
-lab-bench ──┘                    (shared types)   (skeleton modules)
-
-build-logic/ and architecture-tests/ forbid platform ──► lab
+browser ──► application (Java, Spring Boot) ──► document worker, one process per PDF
+            │  memory only, per visitor          (PDFBox, Tesseract; nothing else opens a PDF)
+            ▼
+   text with stable positions ─► clauses, definitions, references ─► 35 written rules ─► evidence check ─► you
 ```
 
-The planned platform is a modular monolith with a separate document worker. It is described in
-[the architecture overview](docs/architecture/ARCHITECTURE_OVERVIEW.md) and has not been built.
+- A finding is produced by a **written rule**, not by a model. Before it is shown, its quotation must be found in the
+  document again, character for character and without cutting a word or an Indic syllable. If not, it is dropped.
+- A **language model is optional and off**. If an operator connects one, the reader is asked for each document, and its
+  suggestions go through the same evidence check. It has been tested against a stand-in, not a real provider.
+- **Nothing is stored.** Documents live in memory and are never written to a disk or database by the service.
 
-## Roadmap
+More: [how it works](docs/HOW_IT_WORKS.md) · [privacy and security](docs/PRIVACY_AND_SECURITY.md) ·
+[decisions](docs/adr/README.md)
 
-1. **Now:** lab, prototype, scaffolding.
-2. **Next:** an evidence core that stores a document and anchors every statement to it. It needs a security review
-   first.
-3. **Then:** text extraction (including OCR) and clause structure, with Indian-language review.
-4. **Later:** Protect (dates and reminders you confirm) and Act (your evidence and your draft).
-5. **Before any real user:** hardening, and the consumer research that has not been done.
+## Tested
 
-Details and authorisation status: [roadmap](docs/product/IMPLEMENTATION_ROADMAP.md).
+311 automated tests for the services and module boundaries, and browser tests for the whole journey at desktop and
+phone size, including keyboard use and automated accessibility rules. CI also builds the container, uses it like a
+visitor (with scans), checks that it cannot reach the internet, and scans for known vulnerabilities and secrets.
+See [testing](docs/TESTING.md).
+
+**Not done yet:** accuracy on real policies, a specialist's security review, a legal and privacy review for India, and
+tests with readers. These come before any public use.
+
+## What else is here
+
+| | |
+|---|---|
+| [`platform/`](platform/), [`doc-worker/`](doc-worker/), [`web/`](web/README.md) | The product |
+| [`lab/`](lab/README.md) | The Evidence Integrity Lab: the project's own string-matching and set algorithms, measured. The product does not use it |
+| [`prototype/`](prototype/README.md) | The design explorations that came before the product |
+| [`docs/`](docs/README.md) | Documentation, decisions and the longer-term design |
+
+## Next
+
+1. Measure the readings on real policies, with permission, and correct the rules.
+2. Security review, then legal and privacy review.
+3. Tests with people who have had to use a policy, and a Hindi reading reviewed by native readers.
+4. Motor insurance, loans and rental agreements, each only once it is tested.
+
+The longer plan, including reminders and help with preparing a complaint, is in the
+[roadmap](docs/product/IMPLEMENTATION_ROADMAP.md). Changes are listed in the [changelog](CHANGELOG.md).
 
 ## Creator
 
-Created, owned and maintained by **Mohak Mandwani**.
-
-## Contributing
-
-Ideas, criticism of the prototype, Hindi review, and hard quotation-matching cases are welcome.
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please never include a real person's documents.
+Created, owned and maintained by **Mohak Mandwani**. Ideas, corrections and hard cases are welcome: see
+[CONTRIBUTING.md](CONTRIBUTING.md). Please never attach a real person's document.
 
 ## Licence
 
 **No licence has been chosen yet**, so the code and content are not licensed for reuse (all rights reserved). You are
-welcome to read it and run it locally to evaluate it. The bundled prototype fonts are under the SIL Open Font License;
-see [`prototype/fonts/licenses`](prototype/fonts/licenses/).
+welcome to read it and run it to evaluate it. The bundled fonts are under the SIL Open Font License
+([web](web/fonts/licenses/), [prototype](prototype/fonts/licenses/)).

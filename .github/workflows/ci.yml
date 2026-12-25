@@ -117,6 +117,25 @@ jobs:
           fetch-depth: 0
       - run: bash ops/scripts/check-commit-attribution.sh HEAD
 
+  container:
+    name: Container (build, confinement, scans, smoke test)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build and start
+        run: docker compose -f ops/deploy/compose.yaml up -d --build --wait --wait-timeout 240
+      - name: Use it like a visitor, including a scanned document
+        run: python3 ops/scripts/smoke_test.py https://localhost --insecure --scans
+      - name: Check how it is confined
+        run: bash ops/scripts/check-container.sh
+      - name: Logs on failure
+        if: failure()
+        run: docker compose -f ops/deploy/compose.yaml logs --no-color
+      - name: Tear down
+        if: always()
+        run: docker compose -f ops/deploy/compose.yaml down -v
+
   compose-smoke:
     name: Compose stack smoke test
     runs-on: ubuntu-24.04

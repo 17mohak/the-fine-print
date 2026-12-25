@@ -1,5 +1,9 @@
 # IMPLEMENTATION_ROADMAP.md
 
+> **Read this first (2026-12-25).** This is the approved longer-term design, kept as written; much of it is not built.
+> What version 0.1.0 does is in [HOW_IT_WORKS](../HOW_IT_WORKS.md). What was authorised and changed for it is in D-34 of the
+> [decision log](../DECISION_LOG.md).
+
 v0.2.1 — Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Build handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. Each of P1–P7 and C0–C3 needs its own recorded authorisation; P1 additionally needs G0 passed and G0-SEC findings addressed or consciously accepted by the owner. (v0.1 in `_archive/architecture_v0.1/`; **phases renumbered** — see mapping.) 2026-11-20. Durations are not given: team capacity and CIA dates are unknown [OPEN].
 
 **Renumbering (v0.1 → v0.2):** old P1 (algo-engine + CIA slice) → **Track C**; old P2 → **P1**; P3 → **P2**; P4 → **P3**; P5 → **P4**; P6 → **P5**; P7 → **P6**; P8 → **P7**. Any reference to "Phase 8/Phase 2…" in older documents is stale; this file is authoritative.

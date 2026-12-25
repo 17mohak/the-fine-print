@@ -1,0 +1,19 @@
+{
+	admin off
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 90s
+			idle 60s
+		}
+	}
+}
+
+{$SITE_ADDRESS} {
+	request_body {
+		max_size 16MB
+	}
+	# Answers are compressed by the application. Access is not logged here: the application logs requests without
+	# addresses, document numbers or names.
+	reverse_proxy app:8080
+}

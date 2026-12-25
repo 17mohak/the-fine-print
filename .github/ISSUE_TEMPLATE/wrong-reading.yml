@@ -1,0 +1,21 @@
+name: A document was read wrongly
+description: A finding is wrong or missing, a quotation is off, or text was garbled
+labels: [reading]
+body:
+  - type: markdown
+    attributes:
+      value: "**Please do not attach your policy or paste anything personal.** Issues are public. Retype only the sentence concerned, with names and numbers changed."
+  - type: textarea
+    id: wording
+    attributes: {label: The sentence in the document, description: Retyped, with anything personal replaced}
+    validations: {required: true}
+  - type: textarea
+    id: shown
+    attributes: {label: What The Fine Print showed}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: What you expected}
+  - type: input
+    id: kind
+    attributes: {label: Kind of document and language, placeholder: "Health policy, English, from a PDF with text"}

@@ -1,5 +1,9 @@
 # SYSTEM_DESIGN.md
 
+> **Read this first (2026-12-25).** This is the approved longer-term design, kept as written; much of it is not built.
+> What version 0.1.0 does is in [HOW_IT_WORKS](../HOW_IT_WORKS.md). What was authorised and changed for it is in D-34 of the
+> [decision log](../DECISION_LOG.md).
+
 v0.2.1 — Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Build handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. *This design describes P1+ components; none of them (encryption, RLS, worker/broker, canonicalisation, provenance, search index) may be implemented under the P0 authorisation.* (v0.1 in `_archive/architecture_v0.1/`.) 2026-11-20. Companion: ARCHITECTURE_OVERVIEW (structure, change summary), SECURITY_AND_PRIVACY (keys, RLS), CIA matrix.
 
 ## 1. Document lifecycle and states

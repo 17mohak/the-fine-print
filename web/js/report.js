@@ -12,7 +12,7 @@ export function reportView(status, content, r) {
         row('File', status.fileName), row('Pages', String(content.pages.length)),
         row('Recognised as', r.kind?.name ?? 'Not a kind of document we explain yet'),
         row('Report made', made), row('File fingerprint (SHA-256)', status.sha256)),
-      h('p', null, 'This report helps you read the document. It is not legal, financial or medical advice, and it cannot tell you whether a claim will be paid. Quotations were compared with the document word for word. The readings beside them are ours; where they differ, the document decides.')),
+      h('p', null, 'This report helps you read the document. It is not legal, financial or medical advice, and it cannot tell you whether a claim will be paid. Quotations were compared with the text of the document word for word. The readings beside them are ours; where they differ, the document decides.')),
 
     openQuestions(r) > 0 && h('section', null, h('h2', null, 'What this file does not settle'),
       r.unreadPages.length > 0 && h('div', { class: 'unknown' }, h('p', null, `Not fully read: ${r.unreadPages.length === 1 ? 'page' : 'pages'} ${r.unreadPages.join(', ')}. Nothing on them is part of this report.`)),

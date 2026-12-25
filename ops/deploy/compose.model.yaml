@@ -1,0 +1,5 @@
+# Adds a way out for the application, needed only when FINEPRINT_MODEL_ENDPOINT is set:
+#   docker compose -f ops/deploy/compose.yaml -f ops/deploy/compose.model.yaml up -d --build --wait
+services:
+  app:
+    networks: [inside, outside]

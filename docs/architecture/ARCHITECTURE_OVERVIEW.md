@@ -1,5 +1,9 @@
 # ARCHITECTURE_OVERVIEW.md
 
+> **Read this first (2026-12-25).** This is the approved longer-term design, kept as written; much of it is not built.
+> What version 0.1.0 does is in [HOW_IT_WORKS](../HOW_IT_WORKS.md). What was authorised and changed for it is in D-34 of the
+> [decision log](../DECISION_LOG.md).
+
 Status (D-21, recorded 2026-11-20): Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Build handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. (v0.1 preserved in `_archive/architecture_v0.1/`.) 2026-11-20.
 Labels: VERIFIED FACT · RESEARCH FINDING · TECHNICAL RECOMMENDATION · ASSUMPTION · OPEN QUESTION · DEFERRED DECISION.
 

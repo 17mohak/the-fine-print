@@ -1,5 +1,9 @@
 # SECURITY_AND_PRIVACY.md
 
+> **Read this first (2026-12-25).** This is the approved longer-term design, kept as written; much of it is not built.
+> What version 0.1.0 does is in [HOW_IT_WORKS](../HOW_IT_WORKS.md). What was authorised and changed for it is in D-34 of the
+> [decision log](../DECISION_LOG.md).
+
 **v0.2.1 — design requirements. Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Build handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. None of these controls is implemented or authorised for implementation in P0; G0-SEC is required before P1. No security review has been performed. Production security is NOT claimed to be solved; no DPDP or other compliance claim is made.** [LEGAL] / [SECSPEC] = needs specialist review. v0.1 in `_archive/architecture_v0.1/`. 2026-11-20.
 
 ## 1. What is protected (scope expanded in v0.2)

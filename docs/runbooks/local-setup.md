@@ -1,4 +1,4 @@
-# Local setup (P0)
+# Local setup
 
 Reproducible from a clean checkout. Commands assume a POSIX shell (Linux, macOS, or Git Bash on Windows). On
 Windows PowerShell, use `.\gradlew.bat` in place of `./gradlew`.
@@ -30,7 +30,7 @@ git config core.hooksPath ops/git-hooks   # optional: local commit-attribution h
 ```
 
 This compiles every module and runs every test: unit tests, the OpenAPI validation, the ArchUnit boundary rules,
-the boundary-plugin TestKit tests, `verifyBoundaries` in every module, and the app health test. Dependencies
+the boundary-plugin TestKit tests, `verifyBoundaries` in every module, and the whole service over HTTP. Dependencies
 are checked against `gradle/verification-metadata.xml`, and locked versions against `gradle.lockfile`s.
 
 Individual checks:
@@ -43,16 +43,20 @@ Individual checks:
 bash ops/scripts/check-commit-attribution.sh    # commit-attribution rules
 ```
 
-## 4. Run the application (optional)
+## 4. Run the application
 
 ```bash
-./gradlew :platform:app:bootRun
+./gradlew :platform:app:bootRun                 # http://127.0.0.1:8080
 curl http://127.0.0.1:8080/actuator/health      # {"status":"UP"}
 ```
 
-It listens on loopback only and exposes only the health endpoint. It has no database or IdP wiring in P0.
+It listens on loopback only and needs no database or Docker. To see changes to `web/` without restarting, set
+`SPRING_WEB_RESOURCES_STATIC_LOCATIONS=file:web/,classpath:/static/`. Browser tests: [e2e](../../e2e/README.md).
+Settings: [CONFIGURATION](../CONFIGURATION.md).
 
-## 5. Start the development stack (Docker)
+## 5. Start the development stack (Docker, not needed by version 0.1.0)
+
+A database, object store and identity provider for the planned service that keeps documents. Nothing uses them yet.
 
 ```bash
 cp ops/compose/.env.example ops/compose/.env

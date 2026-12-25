@@ -1,5 +1,9 @@
 # TECHNOLOGY_DECISIONS.md
 
+> **Read this first (2026-12-25).** This is the approved longer-term design, kept as written; much of it is not built.
+> What version 0.1.0 does is in [HOW_IT_WORKS](../HOW_IT_WORKS.md). What was authorised and changed for it is in D-34 of the
+> [decision log](../DECISION_LOG.md).
+
 v0.2.1 — Architecture **APPROVED v0.2.1 direction** (D-21, 2026-11-20, subject to unresolved decisions, limitations and review gates) · Implementation **AUTHORISED FOR TRACK P, P0 ONLY** (P1–P7 and Track C C0–C3 NOT AUTHORISED) · Build handover **READY FOR P0 ONLY** · Consumer validation **WAIVED AS A DEVELOPMENT GATE, NOT PASSED**. Individual technology recommendations remain PROVISIONAL (decision #8 adopted by owner direction; **G0 requires owner confirmation of versions (#2)**); nothing here is a made decision unless §A says "decidable now".** (v0.1 in `_archive/architecture_v0.1/`.) 2026-11-20. Versions are ASSUMPTIONS to confirm on build start.
 
 ## A. Decision readiness (who must decide)
