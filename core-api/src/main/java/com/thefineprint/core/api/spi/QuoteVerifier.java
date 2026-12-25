@@ -19,8 +19,8 @@ import java.util.List;
  *       caller, not by this interface.</li>
  * </ul>
  *
- * <p><b>Implementations:</b> none in P0. The production adapter is P1 work; assessed implementations belong
- * to Track C and must never be imported by the platform (ARCHITECTURE_OVERVIEW section 2).
+ * <p><b>Implementations:</b> none in P0. The production adapter is P1 work; in-house implementations belong
+ * to lab and must never be imported by the platform (ARCHITECTURE_OVERVIEW section 2).
  */
 public interface QuoteVerifier {
 

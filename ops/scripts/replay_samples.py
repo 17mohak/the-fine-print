@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Replay the sample requests in data/samples/requests against a running cia-demo and record or check responses.
+"""Replay the sample requests in data/samples/requests against a running lab-demo and record or check responses.
 
-Usage (the demo must be running: ./gradlew :cia:cia-demo:bootRun):
+Usage (the demo must be running: ./gradlew :lab:lab-demo:bootRun):
     python ops/scripts/replay_samples.py --check            # compare with data/samples/responses (exit 1 on any difference)
     python ops/scripts/replay_samples.py --record           # overwrite data/samples/responses with the live output
     python ops/scripts/replay_samples.py --base-url http://127.0.0.1:8095 --check

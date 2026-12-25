@@ -40,11 +40,11 @@ final class BoundaryRules {
     private BoundaryRules() {
     }
 
-    /** (a) Neither platform nor core-api may depend on the isolated CIA track. */
-    static ArchRule platformMustNotDependOnCia(String root) {
+    /** (a) Neither platform nor core-api may depend on the isolated algorithm lab. */
+    static ArchRule platformMustNotDependOnLab(String root) {
         return noClasses().that().resideInAnyPackage(root + ".platform..", root + ".core..")
-                .should().dependOnClassesThat().resideInAPackage(root + ".cia..")
-                .because("assessed CIA code must never be a platform dependency (D-19, D-22)")
+                .should().dependOnClassesThat().resideInAPackage(root + ".lab..")
+                .because("in-house lab code must never be a platform dependency (D-19, D-22)")
                 .allowEmptyShould(true);
     }
 
@@ -79,7 +79,7 @@ final class BoundaryRules {
     static ArchRule coreApiDependsOnlyOnJdk(String root) {
         return classes().that().resideInAPackage(root + ".core.api..")
                 .should().onlyDependOnClassesThat().resideInAnyPackage(root + ".core.api..", "java..")
-                .because("core-api is shared by the platform and the CIA track and must stay framework-free")
+                .because("core-api is shared by the platform and the algorithm lab and must stay framework-free")
                 .allowEmptyShould(true);
     }
 

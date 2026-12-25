@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" data-type="a" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE FINE PRINT — Refined direction · 04 Calm workspace (design exploration, synthetic)</title>
+<!-- STAGE 2c DESIGN EXPLORATION — not the product. Self-contained: fonts are served from ./fonts (SIL OFL 1.1), no network.
+     One document, one question, one discovery at a time. Typography variant: #type=a|b|c|d. Desk: #theme=light|dark.
+     All people, insurer, policy text and figures are SYNTHETIC. Every analysis is a STATIC demonstration, not live analysis.
+     No external rule text is cited; the "rule" kind is shown only as an unverified placeholder. -->
+<style>
+/* THE FINE PRINT — refined direction: tokens + provenance components (inlined into every page by build.mjs)
+   Exploration only. System fonts stand in for the production faces named in 03-system.html. */
+:root{
+  /* ---- colour: ivory / graphite / vermilion (+ two neutrals the provenance language needs) ---- */
+  --ivory:#f2f0e8; --ivory-2:#e8e4d6; --ivory-3:#d9d4c2; --paper:#faf8f1;
+  --graphite:#1a2023; --graphite-2:#4a545a; --graphite-3:#7d878c; --graphite-4:#b6bcbe;
+  --vermilion:#e2431b;            /* the platform's pen: marks, lines, attention (never body text) */
+  --pen:#a82d10;                  /* vermilion dark enough for text on ivory (6.0:1) */
+  --pen-wash:rgba(226,67,27,.10);
+  --clip:#dde3e2; --clip-edge:#9aa7a6;   /* "other paper": external sources */
+  /* ---- type ---- */
+  --display:"Bodoni MT Black","Bodoni 72 Black","Didot","Playfair Display",Georgia,serif;
+  --serif:"Sitka Text","Newsreader","Palatino Linotype",Georgia,serif;
+  --sans:"Bahnschrift","Barlow Semi Condensed","DIN Alternate","Segoe UI",Arial,sans-serif;
+  --mono:"Cascadia Mono","IBM Plex Mono",Consolas,ui-monospace,monospace;
+  --hand:"Segoe Script","Bradley Hand","Lucida Handwriting",cursive;
+  /* ---- space (4-pt base) ---- */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --hair:1px solid rgba(26,32,35,.22);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--graphite);font:17px/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+button{font:inherit;color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--graphite);color:var(--ivory);padding:8px 12px;z-index:99}.skip:focus{left:8px}
+.lbl{font:600 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.meta{font:500 11.5px/1.45 var(--mono);letter-spacing:.01em;color:var(--graphite-2)}
+.demo-flag{font:700 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--vermilion);color:var(--pen);padding:5px 8px;white-space:nowrap}
+
+/* ---- wordmark: Bodoni black + the insertion caret that says "something is missing here" ---- */
+.mark{display:inline-flex;align-items:baseline;gap:.28em;font:900 22px/1 var(--display);letter-spacing:-.01em;color:inherit;text-decoration:none;position:relative;white-space:nowrap}
+.mark i{position:absolute;left:calc(50% + .45em);bottom:-.38em;width:.36em;height:.36em;border-left:2.5px solid var(--vermilion);border-top:2.5px solid var(--vermilion);transform:rotate(45deg) translate(0,.02em);font-size:inherit}
+
+/* =====================  THE FIVE KINDS — "hands" and "stocks"  =====================
+   Never colour alone. Each kind differs in typeface, ground, rule and glyph; kinds are never mixed in one block.
+     says   PRINT      graphite roman on paper, solid left rule, bookmark-tab label
+     read   TYPED      mono tabular value on a label strip, anchor glyph
+     rule   CLIPPING   other paper stock (cool grey), perforated edge, DIN sans, seal slot (dashed = unverified)
+     view   PEN        italic serif in pen-red, vermilion tick rule, confidence ticks
+     told   PENCIL     grey serif in soft brackets, graphite wash
+     unk    WHITE-OUT  hatched ground, dashed outline, lacuna sign
+*/
+.st{position:relative;margin:0 0 var(--s3);padding:10px 14px 11px 16px;font-size:var(--fs-st,16px);line-height:1.5}
+.st .tag{display:inline-flex;align-items:center;gap:6px;font:var(--w-tag,700) var(--fs-tag,10px)/1 var(--sans);letter-spacing:var(--ls-tag,.14em);text-transform:var(--tt-tag,uppercase);margin:0 0 7px}
+.st .body{margin:0}
+.st .src{display:block;margin-top:7px;font:500 10.5px/1.4 var(--mono);color:var(--graphite-2);letter-spacing:.01em}
+.st .src b{font-weight:600;color:var(--graphite)}
+.st-says{border-left:3px solid var(--graphite);background:var(--paper)}
+.st-says .tag{background:var(--graphite);color:var(--ivory);padding:3px 7px 3px 6px}
+.st-says .body{font-style:normal}
+.st-says .body::before{content:"“";margin-right:1px}.st-says .body::after{content:"”"}
+.st-read{background:var(--ivory-2);border:1px solid var(--graphite-3);border-left:5px dotted var(--graphite)}
+.st-read .tag{border:1px solid var(--graphite);padding:2px 6px;font-family:var(--mono);font-weight:600;letter-spacing:.06em}
+.st-read .tag::before{content:"⌖";font-size:12px}
+.st-read .body{font:500 var(--fs-read,14px)/1.5 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.st-rule{--t:7px;background:var(--clip);border-top:3px double var(--graphite-2);padding:12px 14px calc(var(--t) + 12px) 16px;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--t)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--t)*2) var(--t) repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--t)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--t)*2) var(--t) repeat-x}
+.st-rule .tag{color:var(--graphite-2)}
+.st-rule .body{font:400 var(--fs-rule,14.5px)/1.45 var(--sans)}
+.st-rule .seal{position:absolute;right:10px;top:9px;display:flex;gap:6px;align-items:center;font:600 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--graphite-2)}
+.st-rule .seal svg{width:22px;height:22px}
+.st-view{border-left:2px solid var(--vermilion)}
+.st-view .tag{color:var(--pen)}
+.st-view .tag::before{content:"";width:7px;height:7px;border-left:2px solid var(--vermilion);border-top:2px solid var(--vermilion);transform:rotate(45deg) translate(1px,2px)}
+.st-view .body{font-style:italic;color:var(--pen)}
+.st-view .src{color:var(--pen)}
+.conf{display:inline-flex;gap:2px;margin-left:8px;vertical-align:1px}.conf i{width:12px;height:4px;background:transparent;border:1px solid var(--vermilion)}.conf i.f{background:var(--vermilion)}
+.st-told{background:rgba(26,32,35,.055);border-radius:3px;padding-left:20px}
+.st-told .tag{color:var(--graphite-2)}
+.st-told .body{color:var(--graphite-2)}
+.st-told .body::before{content:"(";font-size:1.5em;line-height:.6;margin-right:3px;color:var(--graphite-3);vertical-align:-1px}
+.st-told .body::after{content:")";font-size:1.5em;line-height:.6;margin-left:3px;color:var(--graphite-3);vertical-align:-1px}
+.st-unk{background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(26,32,35,.085) 6px 7px);border:1.5px dashed var(--graphite-2)}
+.st-unk .tag::before{content:"[ … ]";font:600 10px var(--mono);letter-spacing:0}
+.st-unk .body{font-style:italic}
+
+/* ---- line language for relationships (same everywhere) ---- */
+.ln{display:inline-block;width:38px;height:0;border-top:2.5px solid var(--graphite);vertical-align:middle}
+.ln.dash{border-top-style:dashed}.ln.dot{border-top-style:dotted;border-top-width:3px}
+.ln.gap{border-top:2.5px dotted var(--graphite-3)}
+.ln.gap::after{content:"";}
+.hatch{background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(26,32,35,.2) 5px 6px)}
+.vm{color:var(--pen)}
+
+/* ---- proof marks (CSS-only so they can be cloned into the loupe); activate with an ancestor .on ---- */
+.mk{position:relative}
+.mk.strike{background:linear-gradient(var(--vermilion),var(--vermilion)) 0 56%/0 2px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .5s var(--ease)}
+.on .mk.strike{background-size:100% 2px}
+.mk.ul{text-decoration:underline wavy transparent;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:text-decoration-color .4s}
+.on .mk.ul{text-decoration-color:var(--vermilion)}
+.mk.circ{display:inline-block;white-space:nowrap}
+.mk.circ::after{content:"";position:absolute;inset:3px -9px 3px -9px;border:2px solid var(--vermilion);border-radius:50%;clip-path:inset(-4px 100% -4px -4px);transition:clip-path .7s .1s var(--ease)}
+.on .mk.circ::after{clip-path:inset(-4px)}
+.mk .ins{position:absolute;left:0;bottom:100%;margin-bottom:.12em;white-space:nowrap;font:400 12px/1 var(--hand);color:var(--vermilion);opacity:0;transform:translateY(4px);transition:opacity .35s .3s,transform .35s .3s var(--ease)}
+.on .mk .ins{opacity:1;transform:none}
+.mk.caret{display:inline-block;width:0;vertical-align:baseline}
+.mk.caret::before{content:"";position:absolute;left:-4px;bottom:-1px;width:8px;height:8px;border-left:2px solid var(--vermilion);border-top:2px solid var(--vermilion);transform:rotate(45deg);opacity:0;transition:opacity .3s}
+.on .mk.caret::before{opacity:1}
+.mk .ins.r{left:auto;right:-10px}
+.on 
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Typography exploration: four treatments, one layout. Fonts are self-hosted from ./fonts (all SIL OFL 1.1; licence texts in ./fonts/licenses).
+   Latin subsets only: Devanagari is NOT rendered here (see 06-typography.html for coverage notes). */
+@font-face{font-family:"Bodoni Moda";font-weight:900;font-style:normal;font-display:swap;src:url(fonts/bodoni-moda-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/newsreader-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/newsreader-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/inter-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Gelasio";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/gelasio-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Gelasio";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/gelasio-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/old-standard-tt-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo Narrow";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/archivo-narrow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Caveat";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/caveat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/source-sans-3-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/literata-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/literata-latin-400-italic.woff2) format("woff2")}
+/* ---- Devanagari companions + IBM Plex Sans (added for the pairing study). Devanagari subsets only; Latin comes from the Latin faces above. */
+@font-face{font-family:"Rozha One";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/rozha-one-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:600;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Hind";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/hind-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hind";font-weight:600;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/hind-devanagari-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Devanagari";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/ibm-plex-sans-devanagari-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Devanagari";font-weight:600;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/ibm-plex-sans-devanagari-devanagari-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-style:normal;font-display:swap; src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-style:normal;font-display:swap; src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-style:italic;font-display:swap; src:url(fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Tiro Devanagari Hindi";font-weight:400;font-style:normal;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Tiro Devanagari Hindi";font-weight:400;font-style:italic;font-display:swap; unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF; src:url(fonts/tiro-devanagari-hindi-devanagari-400-italic.woff2) format("woff2")}
+html{font-synthesis:none}
+/* A · Editorial / Literary */
+[data-type=a]{
+  --display:"Bodoni Moda","Bodoni MT Black",Didot,"Playfair Display",Georgia,serif;--w-disp:900;--ls-disp:-.015em;--fs-q:30px;--fs-title:40px;
+  --serif:"Newsreader","Sitka Text","Iowan Old Style",Georgia,serif;--fs-doc:18.5px;--lh-doc:1.7;--fs-st:16.5px;--fs-lens:29px;
+  --sans:"Instrument Sans","Segoe UI",system-ui,sans-serif;--w-ui:600;--fs-ui:11px;--ls-ui:.12em;--tt-ui:uppercase;--fs-btn:11.5px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11px;--fs-read:13.5px;--fs-rule:14.5px;
+  --hand:"Newsreader","Sitka Text",Georgia,serif;--fs-hand:14px;--fst-hand:italic;--w-tag:600;--fs-tag:10px;--ls-tag:.14em;--tt-tag:uppercase}
+/* B · Swiss / Modernist */
+[data-type=b]{
+  --display:"Inter","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--w-disp:600;--ls-disp:-.03em;--fs-q:27px;--fs-title:38px;
+  --serif:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--fs-doc:16.5px;--lh-doc:1.62;--fs-st:15.5px;--fs-lens:26px;
+  --sans:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--w-ui:600;--fs-ui:11px;--ls-ui:.07em;--tt-ui:uppercase;--fs-btn:11.5px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11px;--fs-read:13px;--fs-rule:14px;
+  --hand:"Inter","Segoe UI",system-ui,sans-serif;--fs-hand:13px;--fst-hand:italic;--w-tag:600;--fs-tag:9.5px;--ls-tag:.1em;--tt-tag:uppercase}
+/* C · Investigative / Newspaper */
+[data-type=c]{
+  --display:"Old Standard TT","Bodoni MT",Georgia,"Times New Roman",serif;--w-disp:700;--ls-disp:-.01em;--fs-q:29px;--fs-title:42px;
+  --serif:"Gelasio",Georgia,"Times New Roman",serif;--fs-doc:17.5px;--lh-doc:1.64;--fs-st:16px;--fs-lens:27px;
+  --sans:"Archivo Narrow","Arial Narrow","Franklin Gothic Medium Cond",sans-serif;--w-ui:600;--fs-ui:12.5px;--ls-ui:.08em;--tt-ui:uppercase;--fs-btn:12.5px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11px;--fs-read:13.5px;--fs-rule:15.5px;
+  --hand:"Caveat","Segoe Script","Bradley Hand",cursive;--fs-hand:19px;--fst-hand:normal;--w-tag:600;--fs-tag:11px;--ls-tag:.1em;--tt-tag:uppercase}
+/* D · Humanist / Contemporary */
+[data-type=d]{
+  --display:"Literata","Sitka Heading",Georgia,serif;--w-disp:400;--ls-disp:-.015em;--fs-q:28px;--fs-title:38px;
+  --serif:"Source Sans 3","Segoe UI",system-ui,sans-serif;--fs-doc:18px;--lh-doc:1.66;--fs-st:16.5px;--fs-lens:27px;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;--w-ui:600;--fs-ui:13px;--ls-ui:.02em;--tt-ui:none;--fs-btn:14px;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;--fs-meta:11.5px;--fs-read:13.5px;--fs-rule:15px;
+  --hand:"Literata","Sitka Text",Georgia,serif;--fs-hand:14px;--fst-hand:italic;--w-tag:600;--fs-tag:12px;--ls-tag:.02em;--tt-tag:none}
+
+/* =========================================================================================================
+   PAIRINGS (brand/display + reading + interface + metadata, each with its Devanagari companion).
+   Display is shared: A's Bodoni Moda 900 for Latin, Rozha One for Devanagari. Roles:
+     --display  brand, hero, section intros, document title      --serif/--sans  reading + interface (one family)
+     --mono     metadata, references, ids                         --hand          annotation voice (italic where the script has one)
+   ========================================================================================================= */
+[data-type=p1],[data-type=p2],[data-type=p3]{
+  --display:"Bodoni Moda","Rozha One","Bodoni MT Black",Didot,Georgia,serif;--w-disp:900;--ls-disp:-.015em;--fs-title:40px;
+  --f-q:var(--sans);--w-q:600;--ls-q:-.012em;--fs-q:27px;--lh-q:1.22;
+  --w-ui:600;--fs-ui:11px;--ls-ui:.09em;--tt-ui:uppercase;--fs-btn:11.5px;--w-tag:600;--fs-tag:10px;--ls-tag:.1em;--tt-tag:uppercase;--fs-meta:11px;--fs-read:13.5px;--fs-rule:14.5px;--fst-hand:italic}
+/* P1 · A + B  — Inter reading, Noto Sans Devanagari */
+[data-type=p1]{
+  --serif:"Inter","Noto Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-doc:16.5px;--lh-doc:1.7;--fs-st:15.5px;--fs-lens:26px;
+  --sans:"Inter","Noto Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans Devanagari","Nirmala UI","Cascadia Mono",Consolas,monospace;
+  --hand:"Inter","Noto Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;--fs-hand:13px}
+/* P2 · A + D — Source Sans 3 reading + Hind; Literata with Tiro Devanagari Hindi as the warm accent voice */
+[data-type=p2]{
+  --serif:"Source Sans 3","Hind","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-doc:18px;--lh-doc:1.7;--fs-st:16.5px;--fs-lens:27px;
+  --sans:"Source Sans 3","Hind","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-ui:12px;--ls-ui:.07em;--fs-btn:12.5px;--fs-tag:11px;
+  --mono:"IBM Plex Mono","Hind","Nirmala UI","Cascadia Mono",Consolas,monospace;
+  --accent:"Literata","Tiro Devanagari Hindi","Sitka Text",Georgia,serif;
+  --hand:"Literata","Tiro Devanagari Hindi","Sitka Text",Georgia,serif;--fs-hand:14px}
+/* P3 · A + hybrid — IBM Plex Sans + IBM Plex Sans Devanagari + IBM Plex Mono (one engineered family across scripts and roles) */
+[data-type=p3]{
+  --serif:"IBM Plex Sans","IBM Plex Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;--fs-doc:17px;--lh-doc:1.7;--fs-st:16px;--fs-lens:26px;
+  --sans:"IBM Plex Sans","IBM Plex Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans Devanagari","Nirmala UI","Cascadia Mono",Consolas,monospace;
+  --hand:"IBM Plex Sans","IBM Plex Sans Devanagari","Nirmala UI","Segoe UI",sans-serif;--fs-hand:13px}
+
+
+/* ================= calm layer: the document is the hero ================= */
+html{--desk:#e9e5d8;--bar:#f2f0e8;--ink:var(--graphite);--dl:rgba(26,32,35,.2);--card-line:rgba(26,32,35,.3)}
+html[data-theme=dark]{--desk:#1a2023;--bar:#1a2023;--ink:#f2f0e8;--dl:#3a4448;--card-line:#000}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--desk);color:var(--graphite);overflow:hidden;font:var(--fs-doc,17px)/1.55 var(--serif)}
+.bar{height:56px;display:flex;align-items:center;gap:var(--s5);padding:0 var(--s5);background:var(--bar);color:var(--ink);border-bottom:1px solid var(--dl);position:relative;z-index:40}
+.bar .mark{color:var(--ink);font-size:19px}
+.pillars{display:flex;gap:var(--s6);margin:0 auto}
+.pillars button{background:none;border:0;border-bottom:2px solid transparent;color:inherit;opacity:.62;padding:8px 2px;cursor:pointer;font:var(--w-ui) var(--fs-ui)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui)}
+.pillars button:hover{opacity:1}.pillars button[aria-current=step]{opacity:1;border-bottom-color:var(--vermilion)}
+.pillars button:disabled{opacity:.3;cursor:default}
+.bar .right{display:flex;align-items:center;gap:var(--s4)}
+.bar .case{font:400 var(--fs-meta)/1.3 var(--mono);opacity:.7;max-width:200px;text-align:right}
+.tgl{background:none;border:1px solid currentColor;color:inherit;opacity:.7;font:var(--w-ui) 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;cursor:pointer}
+.tgl:hover{opacity:1}
+.bar .demo-flag{color:var(--pen);border-color:var(--vermilion);background:var(--paper);font-family:var(--mono)}
+.btn{font:var(--w-ui) var(--fs-btn)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);padding:13px 16px;border:1.5px solid var(--graphite);background:none;color:var(--graphite);cursor:pointer;text-align:left}
+.btn:hover{background:var(--graphite);color:var(--ivory)}
+.btn.pri{background:var(--graphite);color:var(--ivory);display:flex;justify-content:space-between;gap:var(--s4);flex:1}.btn.pri:hover{background:var(--pen);border-color:var(--pen)}
+.btn[disabled]{opacity:.35;cursor:default}
+.lnk{background:none;border:0;border-bottom:1px solid var(--vermilion);color:var(--pen);font:400 var(--fs-meta)/1.4 var(--mono);cursor:pointer;padding:0}
+
+/* ---- library: open a document ---- */
+#library{height:calc(100vh - 56px);overflow:auto;display:grid;place-items:center;padding:var(--s7) var(--s5)}
+.lib{max-width:640px;width:100%}
+.lib .eyebrow{font:500 var(--fs-meta) var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pen);margin:0 0 var(--s3)}
+.lib h1{font:var(--w-disp) var(--fs-title)/1.05 var(--display);letter-spacing:var(--ls-disp);margin:0 0 var(--s6);color:var(--graphite)}
+html[data-theme=dark] .lib h1{color:#f2f0e8}
+.docard{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--card-line);padding:var(--s5) var(--s5) var(--s5);cursor:pointer;color:var(--graphite);transition:transform .2s var(--ease)}
+.docard:hover{transform:translateY(-2px)}
+.docard .t{font:var(--w-q,var(--w-disp)) 24px/1.2 var(--f-q,var(--display));letter-spacing:var(--ls-q,var(--ls-disp));margin:0 0 4px}
+.docard .m{font:400 var(--fs-meta)/1.5 var(--mono);color:var(--graphite-2)}
+.docard .w{margin:var(--s4) 0 0;font-size:calc(var(--fs-st) - .5px);color:var(--graphite);display:flex;gap:var(--s4);align-items:center;justify-content:space-between}
+.docard .w span:first-child{font-style:var(--fst-hand);color:var(--pen)}
+.docard .go{font:var(--w-ui) var(--fs-btn) var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);border-bottom:2px solid var(--vermilion);padding-bottom:2px}
+.docard.dash{border-style:dashed;background:transparent;cursor:default;margin-top:var(--s3);color:var(--graphite-2)}.docard.dash:hover{transform:none}
+html[data-theme=dark] .docard.dash{color:#aab0b0;border-color:#59646a}
+
+/* ---- work ---- */
+.work{display:grid;grid-template-columns:minmax(0,1fr) 420px;height:calc(100vh - 56px)}
+.docarea{position:relative;min-height:0;min-width:0}
+.docscroll{height:100%;overflow:auto;padding:var(--s7) var(--s6) 180px;scrollbar-width:thin}
+.doc{position:relative;max-width:760px;margin:0 auto;background:var(--paper);border:1px solid var(--card-line);padding:56px 64px 72px 84px;color:var(--graphite)}
+.dh{margin:0 0 var(--s6);padding:0 0 var(--s4);border-bottom:1.5px solid var(--graphite)}
+.dh .k{font:400 var(--fs-meta)/1.5 var(--mono);color:var(--graphite-2);letter-spacing:.02em;margin:0 0 6px}
+.dh h1{font:var(--w-disp) var(--fs-title)/1.04 var(--display);letter-spacing:var(--ls-disp);margin:0 0 6px}
+.dh .m{font:400 var(--fs-meta)/1.5 var(--mono);color:var(--graphite-2)}
+#gutter{position:absolute;left:0;top:0;width:84px;height:100%;pointer-events:none;overflow:visible}
+.cl{position:relative;padding:var(--s3) 0 0;margin:0 0 var(--s2);transition:background .4s,opacity .4s}
+.cl .hd{display:flex;gap:var(--s3);align-items:baseline;width:100%;background:none;border:0;padding:0 0 5px;text-align:left;cursor:pointer;color:inherit}
+.cl .num{font:400 var(--fs-meta) var(--mono);color:var(--graphite-2);min-width:46px}
+.cl h3{margin:0;font:var(--w-ui) var(--fs-ui)/1.3 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);color:var(--graphite-2);flex:1}
+.cl .pg{font:400 var(--fs-meta) var(--mono);color:var(--graphite-3)}
+.cl .txw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .42s var(--ease)}
+.cl .txw>div{overflow:hidden}
+.cl .txt{margin:0 0 var(--s3);font-size:var(--fs-doc);line-height:var(--lh-doc);color:var(--graphite-2);max-width:62ch}
+.cl:hover .txt{color:var(--graphite)}
+.cl mark{background:none;color:inherit;border-bottom:2px solid var(--vermilion);padding-bottom:1px}
+.cl mark.rl{border-bottom-color:var(--graphite);background:rgba(26,32,35,.06)}
+.cl mark.a{border-bottom:2px dotted var(--vermilion);background:rgba(226,67,27,.1)}
+.cl mark.pulse{animation:mp 1.4s var(--ease)}@keyframes mp{0%{background:rgba(226,67,27,.45)}}
+.cl.sel{background:var(--pen-wash);margin-left:-22px;margin-right:-18px;padding-left:22px;padding-right:18px}
+.cl.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--vermilion)}
+.cl.sel .num,.cl.sel h3,.cl.sel .txt{color:var(--graphite)}
+.cl.rel{box-shadow:inset 2px 0 0 var(--graphite);margin-left:-22px;padding-left:22px}
+.cl.rel .txt,.cl.rel h3{color:var(--graphite)}
+.cl.strip .txw{grid-template-rows:0fr}.cl.strip .txt{opacity:0}
+.cl.strip{opacity:.42}.cl.strip .hd::after{content:"";}
+.cl.strip.next{opacity:1;box-shadow:inset 2px 0 0 var(--graphite-3)}
+.cl.strip.next .hd::after{content:"next in the thread";font:400 var(--fs-meta) var(--mono);color:var(--pen)}
+.cl.worthy:not(.sel)::after{content:"";position:absolute;left:-26px;top:20px;width:8px;height:8px;border-left:2px solid var(--vermilion);border-top:2px solid var(--vermilion);transform:rotate(45deg)}
+.closely{position:absolute;right:10px;top:8px;opacity:0;font:var(--w-ui) 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--paper);border:1px solid var(--graphite);padding:6px 8px;cursor:pointer;transition:opacity .2s}
+.cl.sel:hover .closely,.closely:focus-visible{opacity:1}
+.cl sup.anc{font:400 10px var(--mono);color:#fff;background:var(--vermilion);border-radius:50%;width:15px;height:15px;display:inline-grid;place-items:center;vertical-align:5px;margin-left:2px;line-height:1}
+.lac{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}.lac.on{grid-template-rows:1fr}.lac>div{overflow:hidden}
+.lac .st{margin:2px 0 var(--s3);font-style:var(--fst-hand);position:relative}
+.lac .st::before{content:"⌃";position:absolute;left:-20px;top:4px;font:400 16px var(--mono);color:var(--vermilion);font-style:normal}
+.backchip{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:15;background:var(--graphite);color:var(--ivory);border:0;padding:9px 14px;font:var(--w-ui) var(--fs-btn)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);cursor:pointer}
+
+/* ---- the explainer ---- */
+.exp{padding:var(--s5) var(--s5) var(--s7) 0;overflow:auto;min-height:0;scrollbar-width:thin}
+.card{background:var(--paper);border:1px solid var(--card-line);padding:22px 22px 18px;color:var(--graphite)}
+.xt{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin:0 0 4px}
+.pill{font:var(--w-ui) var(--fs-ui)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);color:var(--pen)}
+.qn{display:flex;align-items:center;gap:6px;font:400 var(--fs-meta)/1 var(--mono);color:var(--graphite-2)}
+.qn button{width:26px;height:26px;border:1px solid var(--graphite-3);background:none;cursor:pointer;color:var(--graphite)}.qn button:hover:not([disabled]){background:var(--graphite);color:var(--ivory)}.qn button[disabled]{opacity:.3;cursor:default}
+.qt{font:var(--w-q,var(--w-disp)) var(--fs-q)/var(--lh-q,1.1) var(--f-q,var(--display));letter-spacing:var(--ls-q,var(--ls-disp));margin:8px 0 14px;color:var(--graphite)}
+.allq{position:relative}
+.allq .menu{position:absolute;right:0;top:34px;background:var(--paper);border:1.5px solid var(--graphite);width:320px;z-index:30;padding:6px 0}
+.allq .menu button{display:flex;gap:var(--s3);width:100%;text-align:left;background:none;border:0;padding:8px 14px;cursor:pointer;font:400 calc(var(--fs-st) - 1px)/1.3 var(--serif);color:var(--graphite)}
+.allq .menu button:hover{background:var(--ivory-2)}.allq .menu button[aria-current=true]{background:var(--ivory-2)}
+.allq .menu b{font:400 var(--fs-meta) var(--mono);color:var(--pen);min-width:18px}
+.allq .menu i{display:block;font:var(--w-ui) 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--graphite-3);padding:8px 14px 2px;font-style:normal}
+.depth{display:flex;gap:var(--s4);margin:0 0 var(--s4);border-bottom:1px solid rgba(26,32,35,.18)}
+.depth button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:5px 0 7px;cursor:pointer;color:var(--graphite-2);font:var(--w-ui) var(--fs-ui)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui)}
+.depth button:hover{color:var(--graphite)}.depth button[aria-current=true]{color:var(--graphite);border-bottom-color:var(--vermilion)}
+.acts{display:flex;gap:var(--s3);margin-top:var(--s4)}
+.inv{margin-top:var(--s5);padding-top:var(--s4);border-top:1.5px solid var(--graphite);animation:rise .45s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.inv>*{animation:rise .45s var(--ease) both}.inv>*:nth-child(2){animation-delay:.06s}.inv>*:nth-child(3){animation-delay:.12s}.inv>*:nth-child(4){animation-delay:.18s}
+.lead{font-size:calc(var(--fs-st) - .5px);margin:0 0 var(--s3);color:var(--graphite-2)}
+.xfoot{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid rgba(26,32,35,.14);display:flex;justify-content:space-between;gap:var(--s3);align-items:center;font:400 var(--fs-meta)/1.4 var(--mono);color:var(--graphite-2)}
+.xfoot details summary{cursor:pointer;list-style:none;color:var(--pen)}.xfoot details summary::-webkit-details-marker{display:none}
+.xfoot details[open]{width:100%}.xfoot .ink{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:10.5px}
+.st[data-c]{cursor:pointer}
+.st[data-c]:hover{outline:1px solid var(--graphite-3)}
+.st .src .lnk{margin-left:4px}
+.st-view .body,.st-unk .body{font-style:var(--fst-hand);font-family:var(--accent,var(--serif))}
+.st-view .body{font-size:calc(var(--fs-st) + var(--hs,0px))}
+.exp .st{margin-bottom:var(--s2)}
+/* hops, chain, rows */
+.hop{background:var(--paper);border:1px solid var(--graphite-3);margin:0 0 var(--s2)}
+.hop>button{display:flex;gap:var(--s3);align-items:center;width:100%;text-align:left;background:none;border:0;padding:9px 12px;cursor:pointer;font:var(--w-ui) var(--fs-ui)/1.2 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);color:var(--graphite)}
+.hop>button em{font:var(--fst-hand) 400 var(--fs-hand)/1.2 var(--hand);text-transform:none;letter-spacing:0;color:var(--pen)}
+.hop .bdy{padding:0 8px 8px}
+.hop .bdy .st{margin:0}
+.follow{display:flex;justify-content:space-between;gap:var(--s4);width:100%;text-align:left;margin-top:var(--s3);background:none;border:1.5px dashed var(--graphite);padding:12px 14px;cursor:pointer;font:var(--w-ui) var(--fs-btn)/1.25 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);color:var(--graphite)}
+.follow:hover{background:var(--graphite);color:var(--ivory);border-style:solid}
+.follow.end{background:var(--graphite);color:var(--ivory);border-style:solid}.follow.end:hover{background:var(--pen)}
+.chain .op{display:flex;align-items:center;gap:var(--s2);margin:-3px 0;height:28px;padding-left:14px}
+.chain .op::before{content:"";align-self:stretch;border-left:2.5px dotted var(--vermilion)}
+.chain .op.q::before{border-left-color:var(--graphite-3)}
+.chain .op span{font:400 10px var(--mono);letter-spacing:.14em;color:var(--pen)}
+.chain .op i{font:var(--fst-hand) 400 var(--fs-hand) var(--hand);color:var(--graphite-2)}
+.tl{background:var(--paper);border:1px solid var(--graphite-3);padding:10px 10px 4px;margin-bottom:var(--s3)}.tl svg{width:100%;height:auto;display:block}.tl text{font-family:var(--mono)}.tl .bar2{transition:all .7s var(--ease)}
+.sw{display:flex;align-items:center;gap:var(--s3);font:var(--w-ui) var(--fs-btn)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);background:none;border:1.5px solid var(--graphite);padding:8px 10px;cursor:pointer;margin:0 0 var(--s3);color:var(--graphite)}
+.sw .tk{width:28px;height:14px;border:1.5px solid var(--graphite);position:relative}.sw .tk::after{content:"";position:absolute;left:1px;top:1px;width:9px;height:9px;background:var(--graphite);transition:.25s}
+.sw[aria-pressed=true]{border-color:var(--vermilion);color:var(--pen)}.sw[aria-pressed=true] .tk{border-color:var(--vermilion)}.sw[aria-pressed=true] .tk::after{left:15px;background:var(--vermilion)}
+.calc{background:var(--paper);border:1px solid var(--graphite-3);padding:12px 14px 14px;margin-bottom:var(--s3)}
+.calc label{display:flex;justify-content:space-between;font:var(--w-ui) var(--fs-ui)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);margin:var(--s2) 0 2px}
+.calc label output{font:400 13px var(--mono);letter-spacing:0;text-transform:none;color:var(--pen)}
+.calc input[type=range]{width:100%;accent-color:var(--vermilion)}
+.bill{height:30px;border:1.5px solid var(--graphite);display:flex;margin:var(--s3) 0 6px;background:var(--paper)}.bill i{display:block;height:100%;transition:width .35s var(--ease)}
+.bill .pay{background:var(--graphite)}.bill .cut{background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(226,67,27,.7) 5px 6px);border-left:1.5px solid var(--vermilion)}
+.calc .res{display:flex;justify-content:space-between;font:400 12px var(--mono);gap:var(--s3);flex-wrap:wrap}.calc .res b{color:var(--pen);font-weight:400}
+.cn{background:var(--paper);border:1px solid var(--graphite-3);margin:0 0 var(--s2)}
+.cn>button{display:grid;grid-template-columns:22px 1fr;gap:var(--s3);width:100%;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;color:var(--graphite)}
+.cn .tick{width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font:400 11px var(--mono);margin-top:2px}
+.cn.cond .tick{border-style:dashed;color:var(--pen)}.cn.no .tick{color:var(--pen)}
+.cn.no{border:1.5px dashed var(--graphite-2);background:repeating-linear-gradient(-45deg,var(--paper) 0 6px,rgba(26,32,35,.06) 6px 7px)}
+.cn .c{display:block;font:400 calc(var(--fs-st) - .5px)/1.4 var(--serif)}.cn .v{display:block;font:var(--w-ui) 10.5px/1.3 var(--sans);letter-spacing:.06em;text-transform:var(--tt-ui);color:var(--graphite-2);margin-top:3px}
+.cn .sups{padding:0 12px 10px 46px}
+.sup{display:flex;gap:var(--s2);align-items:baseline;width:100%;background:none;border:0;text-align:left;padding:4px 0;cursor:pointer;font:400 11.5px/1.4 var(--mono);color:var(--graphite)}
+.sup:hover{background:rgba(26,32,35,.05)}
+.sup .an{font:400 10px var(--mono);color:#fff;background:var(--vermilion);border-radius:50%;width:15px;height:15px;display:inline-grid;place-items:center;flex:none}
+.sup .k{font:var(--w-ui) 9px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:2px 5px;white-space:nowrap}
+.k-says{background:var(--graphite);color:var(--ivory)}.k-read{border:1px solid var(--graphite)}.k-view{color:var(--pen);border:1px solid var(--vermilion)}.k-told{background:rgba(26,32,35,.1);color:var(--graphite-2);border-radius:8px}.k-unk{border:1px dashed var(--graphite-2)}
+.ur{background:var(--paper);border:1.5px dashed var(--graphite-2);margin:0 0 var(--s2);background-image:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(26,32,35,.06) 6px 7px)}
+.ur>button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;font:var(--fst-hand) 400 calc(var(--fs-st) - .5px)/1.4 var(--serif);color:var(--graphite)}
+.ur .ins{padding:0 12px 12px;font:400 calc(var(--fs-st) - 1px)/1.5 var(--serif)}
+.ur .ins p{margin:0 0 6px}.ur .ins b{font:var(--w-ui) 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--pen);display:block;margin-top:6px;font-weight:var(--w-ui)}
+.ur .ins .have{margin-top:8px;display:flex;gap:8px;align-items:center}
+.chk{display:inline-flex;gap:8px;align-items:center;font:var(--w-ui) var(--fs-ui)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);background:none;border:1.5px solid var(--graphite);padding:7px 9px;cursor:pointer;color:var(--graphite)}
+.chk .bx{width:14px;height:14px;border:1.5px solid var(--graphite);display:grid;place-items:center;font:400 10px var(--mono);color:var(--ivory)}.chk[aria-pressed=true] .bx{background:var(--graphite)}
+.need{display:flex;gap:var(--s3);padding:7px 0;border-bottom:1px solid rgba(26,32,35,.14);font-size:calc(var(--fs-st) - .5px);line-height:1.35}
+.need .b{width:12px;height:12px;border:1.5px dashed var(--graphite-2);margin-top:5px;flex:none}.need.have .b{border-style:solid;background:var(--graphite)}
+details.routes{margin-top:var(--s3);border-top:1px solid rgba(26,32,35,.2)}
+details.routes summary{cursor:pointer;padding:10px 0;font:var(--w-ui) var(--fs-ui)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);color:var(--graphite-2);list-style:none}
+details.routes summary::before{content:"▸ "}details.routes[open] summary::before{content:"▾ "}
+
+/* ---- read closely: the three layers ---- */
+.lensview{position:absolute;inset:0;background:var(--paper);z-index:20;display:flex;flex-direction:column;border-right:1px solid var(--card-line);animation:fade .25s both}
+@keyframes fade{from{opacity:0}}
+.lv-bar{display:flex;gap:var(--s4);justify-content:space-between;align-items:center;padding:14px var(--s5);border-bottom:1.5px solid var(--graphite);flex-wrap:wrap}
+.lv-bar .meta{font:400 var(--fs-meta)/1.4 var(--mono);color:var(--graphite-2)}
+.seg{display:flex;border:1.5px solid var(--graphite)}
+.seg button{background:none;border:0;border-right:1.5px solid var(--graphite);padding:9px 13px;cursor:pointer;color:var(--graphite);font:var(--w-ui) var(--fs-btn)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui)}
+.seg button:last-child{border-right:0}.seg button[aria-selected=true]{background:var(--graphite);color:var(--ivory)}
+.lv-body{flex:1;overflow:auto;display:grid;align-content:center;justify-items:center;padding:var(--s7) var(--s6)}
+.lv-in{max-width:680px;width:100%}
+.lv-text{margin:0;font:400 var(--fs-lens)/2.35 var(--serif);color:var(--graphite);text-wrap:pretty}
+.lv-text .chip{display:inline-block;line-height:1.3;padding:1px 8px 2px;margin:0 1px;vertical-align:baseline;white-space:normal}
+.chip small{display:block;font:400 11px/1.3 var(--mono);letter-spacing:0}
+.chip.read{background:var(--ivory-2);border:1px solid var(--graphite-3);border-left:5px dotted var(--graphite);font-family:var(--mono);font-size:.74em;font-variant-numeric:tabular-nums}
+.chip.link{border-bottom:2px solid var(--vermilion);cursor:pointer}
+.chip.told{background:rgba(26,32,35,.07);border-radius:3px;color:var(--graphite-2)}
+.chip.unk{border:1.5px dashed var(--graphite-2);background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(26,32,35,.08) 5px 6px)}
+.lv-text .mk .ins{font:var(--fst-hand) 400 calc(var(--fs-hand) + 3px)/1 var(--hand);bottom:100%;margin-bottom:.1em;color:var(--pen)}
+.lv-foot{margin-top:var(--s6);max-width:560px}
+.lv-hint{font:400 var(--fs-meta)/1.5 var(--mono);color:var(--graphite-2);margin-top:var(--s4)}
+
+/* ---- prepare ---- */
+#prep{height:calc(100vh - 56px);overflow:auto;padding:var(--s6) var(--s6) var(--s8)}
+.prep-in{max-width:1080px;margin:0 auto}
+.prep-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s5)}
+.prep h2{font:var(--w-disp) var(--fs-title)/1.05 var(--display);letter-spacing:var(--ls-disp);margin:0;color:var(--graphite)}
+html[data-theme=dark] .prep h2,html[data-theme=dark] .prep .lead2{color:#f2f0e8}
+.prep .lead2{font-size:var(--fs-st);max-width:60ch;margin:6px 0 0;color:var(--graphite-2)}
+.pgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s6);align-items:start}
+.pcard{background:var(--paper);border:1px solid var(--card-line);padding:22px;color:var(--graphite)}
+.pcard h3{font:var(--w-ui) var(--fs-ui)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);margin:0 0 var(--s4);color:var(--graphite-2)}
+.ev{display:grid;grid-template-columns:22px 1fr;gap:var(--s3);width:100%;text-align:left;background:none;border:1px solid var(--graphite-3);padding:10px 12px;margin:0 0 var(--s2);cursor:pointer;color:var(--graphite)}
+.ev .bx{width:18px;height:18px;border:2px solid var(--graphite);margin-top:2px;display:grid;place-items:center;font:400 12px var(--mono);color:var(--ivory)}.ev[aria-pressed=true] .bx{background:var(--graphite)}
+.ev:not([aria-pressed=true]){border-style:dashed}.ev b{display:block;font:400 calc(var(--fs-st) + .5px)/1.3 var(--serif);font-weight:400}.ev small{display:block;font:400 10.5px/1.45 var(--mono);color:var(--graphite-2);margin-top:2px}
+.prog{display:flex;gap:var(--s3);align-items:center;font:400 12px var(--mono);margin:0 0 var(--s3)}.prog i{flex:1;height:5px;border:1px solid var(--graphite);position:relative}.prog i b{position:absolute;left:0;top:0;bottom:0;background:var(--graphite);transition:width .35s var(--ease)}
+.pack .dr{font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pen);border:1.5px solid var(--vermilion);display:inline-block;padding:3px 6px;margin-bottom:8px}
+.pack h4{margin:0 0 4px;font:var(--w-q,var(--w-disp)) 22px/1.2 var(--f-q,var(--display));letter-spacing:var(--ls-q,var(--ls-disp))}
+.pack h5{font:var(--w-ui) var(--fs-ui)/1 var(--sans);letter-spacing:var(--ls-ui);text-transform:var(--tt-ui);margin:14px 0 4px;color:var(--graphite-2)}
+.pack ul{margin:0;padding-left:18px;font-size:var(--fs-st)}.pack li{margin:2px 0}
+.pack .yours{font:var(--fst-hand) 400 var(--fs-st)/1.45 var(--serif);color:var(--graphite-2);border-top:1px dashed var(--graphite-3);margin-top:14px;padding-top:10px}
+#trace{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+#trace path{fill:none;stroke:var(--vermilion);stroke-width:2.2;stroke-linecap:round}#trace circle{fill:var(--vermilion)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ivory);color:var(--graphite);border-left:4px solid var(--vermilion);font:var(--w-ui) var(--fs-btn)/1.3 var(--sans);padding:10px 14px;opacity:0;transition:all .3s var(--ease);z-index:95;pointer-events:none;max-width:90vw}.toast.on{opacity:1;transform:translate(-50%,0)}
+.typesw{position:fixed;left:14px;bottom:12px;z-index:60;display:flex;align-items:center;gap:6px;background:var(--graphite);color:var(--ivory);padding:6px 8px;font:400 10px/1 var(--mono);letter-spacing:.06em}
+.typesw button{background:none;border:1px solid #6d777b;color:inherit;font:inherit;padding:5px 7px;cursor:pointer}.typesw button[aria-pressed=true]{background:var(--ivory);color:var(--graphite)}
+#threshold{position:fixed;inset:0;z-index:80;background:var(--ivory);color:var(--graphite);display:grid;place-items:center;padding:var(--s7)}
+#threshold p{max-width:22ch;margin:0;font:400 clamp(30px,4.6vw,66px)/1.12 var(--serif);letter-spacing:-.015em}
+#threshold .c{position:relative;display:inline-block}#threshold .c::after{content:"";position:absolute;inset:-2px -12px;border:3px solid var(--vermilion);border-radius:50%}
+
+@media (max-width:1000px){
+  body{overflow:auto}html,body{height:auto}
+  .bar{position:sticky;top:0}.bar .case,.bar .demo-flag{display:none}.pillars{gap:var(--s4)}
+  .work{display:block;height:auto}.docarea{height:auto}.docscroll{height:auto;padding:var(--s4) var(--s3) 62vh;overflow:visible}
+  .doc{padding:28px 18px 40px 54px}#gutter{width:54px}
+  .exp{position:fixed;left:0;right:0;bottom:0;max-height:56vh;padding:8px;background:var(--desk);border-top:1px solid var(--card-line);z-index:35}
+  .lensview{position:fixed;top:56px;left:0;right:0;bottom:0}.lv-body{padding:var(--s5) var(--s4)}
+  .pgrid{grid-template-columns:1fr}#library,#prep{height:auto}
+  .typesw{bottom:auto;top:62px;left:auto;right:8px}
+}
+/* phones: the header was wider than the screen, which stretched the whole layout */
+@media (max-width:560px){.bar{gap:10px;padding-left:12px;padding-right:12px}.bar .right{display:none}.pillars{gap:10px;margin-left:auto}.pillars button{letter-spacing:.06em;font-size:11px}}
+</style>
+<script>
+/* THE FINE PRINT — exploration preferences shared by every page (inlined by build.mjs into each file's <head>).
+   Pairing (typography), language sample and desk colour are stored in localStorage and applied before first paint,
+   so the landing page, the workspace and the review pages always agree. URL hash parameters (#type=…&lang=…&theme=…)
+   override for that page load only and are never stored; the comparison frames rely on that.  No network. */
+(function () {
+  var KEY = 'fp.prefs', D = { type: 'p3', theme: 'light', lang: 'en' };
+  function hp(k) { var m = location.hash.match(new RegExp('[#&]' + k + '=([^&]+)')); return m && m[1]; }
+  var P = {}; for (var k in D) P[k] = D[k];
+  try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var k2 in s) if (k2 in D) P[k2] = s[k2]; } catch (e) {}
+  var HT = hp('type'), HTH = hp('theme'), HL = hp('lang');
+  var E = {
+    type: /^(a|b|c|d|p1|p2|p3)$/.test(HT || '') ? HT : P.type,
+    theme: HTH === 'dark' || HTH === 'light' ? HTH : P.theme,
+    lang: HL === 'hi' || HL === 'en' ? HL : P.lang
+  };
+  var chromeOff = hp('chrome') === '0';
+  var http = location.protocol.indexOf('http') === 0;
+  var ROUTES = [['Publication', '/', '01-public.html'], ['Workspace', '/app', '04-workspace-calm.html'], ['Visual system', '/review/system', '03-system.html'], ['Before / after', '/review/before-after', '05-compare.html'], ['Pairings', '/review/pairings', '07-pairings.html'], ['India-first checks', '/review/india', '08-india-typography.html'], ['Review hub', '/review', '00-review.html']];
+
+  function i18n(lang) {
+    var dict = window.FP_I18N || {};
+    [].forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+      var d = dict[el.dataset.i18n];
+      el.innerHTML = lang === 'hi' && d ? d : el.dataset.en;
+      if (lang === 'hi' && d) el.setAttribute('lang', 'hi'); else el.removeAttribute('lang');
+    });
+  }
+  function apply(p, silent) {
+    var r = document.documentElement;
+    if (!r.hasAttribute('data-fixed-type')) r.setAttribute('data-type', p.type);
+    r.setAttribute('data-theme', p.theme);
+    r.setAttribute('lang', p.lang === 'hi' ? 'hi' : 'en');
+    i18n(p.lang);
+    markButtons(p);
+    if (!silent) document.dispatchEvent(new CustomEvent('fp:prefs', { detail: p }));
+  }
+  function save(patch) {
+    for (var k in patch) { P[k] = patch[k]; E[k] = patch[k]; }
+    try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
+    apply(E);
+  }
+  function markButtons(p) {
+    [].forEach.call(document.querySelectorAll('#fp-prefs [data-pref]'), function (b) { b.setAttribute('aria-pressed', String(p[b.dataset.pref] === b.dataset.val)); });
+  }
+  window.FP = { prefs: function () { return E; }, set: save, i18n: function () { i18n(E.lang); } };
+  apply(E, true);
+
+  var css = '#fp-prefs{position:fixed;left:14px;bottom:14px;z-index:9999;font:500 12px/1.4 "IBM Plex Mono",Consolas,monospace;color:#f2f0e8}' +
+    '#fp-prefs .t{width:42px;height:42px;border-radius:50%;border:1.5px solid #f2f0e8;background:#1a2023;color:#f2f0e8;cursor:pointer;font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 0 0 3px rgba(242,240,232,.9)}' +
+    '#fp-prefs .t:hover{background:#a82d10}' +
+    '#fp-prefs .p{position:absolute;left:0;bottom:54px;width:300px;background:#1a2023;border:1px solid #6d777b;padding:14px 14px 12px}' +
+    '#fp-prefs .p[hidden]{display:none}' +
+    '#fp-prefs b{display:block;font:600 10px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9bdb9;margin:12px 0 6px}#fp-prefs b:first-child{margin-top:0}' +
+    '#fp-prefs .row{display:flex;gap:6px;flex-wrap:wrap}' +
+    '#fp-prefs button.o{background:none;border:1px solid #6d777b;color:inherit;font:inherit;padding:6px 8px;cursor:pointer}#fp-prefs button.o[aria-pressed=true]{background:#f2f0e8;color:#1a2023;border-color:#f2f0e8}' +
+    '#fp-prefs .nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}#fp-prefs .nav a{color:#ffb39e;text-decoration:none;border-bottom:1px solid transparent}#fp-prefs .nav a:hover{border-color:#ffb39e}' +
+    '#fp-prefs small{display:block;margin-top:10px;color:#9aa3a7;font-size:10.5px}' +
+    '@media (max-width:1000px){#fp-prefs{left:auto;right:12px;bottom:auto;top:64px}#fp-prefs .p{left:auto;right:0;bottom:auto;top:52px}}' +
+    '@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}';
+  function build() {
+    if (document.getElementById('fp-prefs')) return;
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    i18n(E.lang);
+    if (chromeOff) return;
+    var d = document.createElement('div'); d.id = 'fp-prefs';
+    function opt(pref, val, label, lang) { return '<button class="o" data-pref="' + pref + '" data-val="' + val + '"' + (lang ? ' lang="' + lang + '"' : '') + ' aria-pressed="false">' + label + '</button>'; }
+    d.innerHTML = '<button class="t" aria-expanded="false" aria-controls="fp-p" title="Reading preferences (exploration)">Aa</button><div class="p" id="fp-p" hidden role="group" aria-label="Reading preferences">' +
+      '<b>Typography pairing</b><div class="row">' + opt('type', 'p1', '1 · A+B') + opt('type', 'p2', '2 · A+D') + opt('type', 'p3', '3 · A+hybrid') + '</div>' +
+      '<b>Language sample</b><div class="row">' + opt('lang', 'en', 'English') + opt('lang', 'hi', 'हिन्दी', 'hi') + '</div>' +
+      '<b>Desk behind the page</b><div class="row">' + opt('theme', 'light', 'Light') + opt('theme', 'dark', 'Dark') + '</div>' +
+      '<b>Go to</b><div class="nav">' + ROUTES.map(function (r) { return '<a href="' + (http ? r[1] : r[2]) + '">' + r[0] + '</a>'; }).join('') + '</div>' +
+      '<small>Exploration control, not part of the product design. Saved in this browser only.</small></div>';
+    document.body.appendChild(d);
+    var t = d.querySelector('.t'), p = d.querySelector('.p');
+    t.addEventListener('click', function () { var o = p.hidden; p.hidden = !o; t.setAttribute('aria-expanded', String(o)); });
+    d.addEventListener('click', function (e) { var b = e.target.closest('[data-pref]'); if (b) { var patch = {}; patch[b.dataset.pref] = b.dataset.val; save(patch); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) { p.hidden = true; t.setAttribute('aria-expanded', 'false'); t.focus(); } });
+    markButtons(E);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  addEventListener('storage', function (e) { if (e.key === KEY && e.newValue) { try { var n = JSON.parse(e.newValue); for (var k in D) if (n[k]) { P[k] = n[k]; E[k] = n[k]; } apply(E); } catch (x) {} } });
+})();
+
+</script>
+</head>
+<body>
+<a class="skip" href="#exp">Skip to the explanation</a>
+<header class="bar">
+  <a class="mark" href="01-public.html" aria-label="The Fine Print — back to the publication">The Fine<span> Print</span><i aria-hidden="true"></i></a>
+  <nav class="pillars" id="pillars" aria-label="Understand, Protect, Act">
+    <button data-p="U">Understand</button><button data-p="P">Protect</button><button data-p="A">Act</button></nav>
+  <div class="right"><span class="case" id="casetxt">Case file · synthetic</span><button class="tgl" id="theme" title="Switch the desk behind the page">Desk: light</button><span class="demo-flag">Demonstration</span></div>
+</header>
+
+<main id="library">
+  <div class="lib">
+    <p class="eyebrow">Your agreements</p>
+    <h1>One document at a time.</h1>
+    <button class="docard" id="openDoc">
+      <p class="t">Aarogya Select — health insurance</p>
+      <div class="m">Kaveri Assure (synthetic) · policy holder Asha Rao (synthetic) · pages held 7 of 42</div>
+      <div class="w"><span>Two passages worth a look</span><span class="go">Open →</span></div>
+    </button>
+    <div class="docard dash"><p class="t" style="font-size:19px">Bring a document</p><div class="m">Not available in this demonstration. It runs on a made-up policy only.</div></div>
+  </div>
+</main>
+
+<main class="work" id="work" hidden>
+  <section class="docarea" id="docarea" aria-label="The policy document">
+    <div class="docscroll" id="docscroll">
+      <article class="doc" id="doc">
+        <svg id="gutter" aria-hidden="true"></svg>
+        <header class="dh"><p class="k">Kaveri Assure · Aarogya Select · synthetic</p><h1>Policy wording</h1><p class="m">Pages held: 9, 11, 14, 15, 17, 18, 22 of 42 · Schedule (p.2) not uploaded</p></header>
+        <div id="clauses"></div>
+      </article>
+    </div>
+    <button class="backchip" id="backchip" hidden>↑ Back to your passage</button>
+    <div class="lensview" id="lens" hidden></div>
+  </section>
+  <aside class="exp" id="exp" aria-label="Explanation"></aside>
+</main>
+
+<main id="prep" hidden></main>
+<svg id="trace" aria-hidden="true"></svg>
+<div class="toast" id="toast" role="status"></div>
+
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function inr(n){return Math.round(n).toLocaleString('en-IN')}
+  var root=document.documentElement;
+  function param(k){var m=location.hash.match(new RegExp('[#&]'+k+'=([^&]+)'));return m&&m[1]}
+
+  /* ================= SYNTHETIC DOCUMENT ================= */
+  var CL=[
+   {id:'2.7',t:'Definitions — pre-existing disease',pg:9,x:'“Pre-existing Disease” means any condition, ailment or injury that was diagnosed, treated or for which medical advice was received within forty-eight (48) months before the Policy Start Date.'},
+   {id:'3.4',t:'Room rent',pg:11,x:'Room rent is covered up to one per cent (1%) of the Sum Insured per day. Intensive care is covered up to two per cent (2%) of the Sum Insured per day.'},
+   {id:'4.2',t:'Waiting period — pre-existing disease',pg:14,x:'Claims arising from a Pre-existing Disease are not payable until thirty-six (36) continuous months of coverage have elapsed from the Policy Start Date.',worth:1},
+   {id:'6.3',t:'Notification',pg:15,x:'In an emergency admission the Insurer must be informed within forty-eight (48) hours of admission. Planned admissions must be notified at least three (3) days before admission.'},
+   {id:'8.1',t:'Proportionate deduction',pg:17,x:'Where the Insured occupies a room of a category higher than eligible under Clause 3.4, all associated medical expenses will be reduced in the same proportion as the room rent bears to the eligible room rent.',worth:1},
+   {id:'9.1',t:'Disclosure',pg:18,x:'The Insurer relies on the information in the Proposal Form. Failure to disclose a material fact may affect the admissibility of a claim.'},
+   {id:'11.2',t:'Renewal grace',pg:22,x:'Renewal premium must be received within thirty (30) days after the due date. Where it is not, continuity of coverage benefits, including waiting periods already served, will cease.'}];
+  var CLM={};CL.forEach(function(c){CLM[c.id]=c});
+
+  /* ================= the five kinds ================= */
+  var LANG='en';
+  var HI={'Understand':'समझें','Protect':'सुरक्षा','Act':'कदम','Read':'पढ़ें','Investigate':'जाँचें','Prepare':'तैयारी','All questions':'सभी प्रश्न','Investigate this':'इसकी जाँच करें','Next: ':'अगला: ','Collapse':'समेटें',
+    'Demonstration · static example, not live analysis':'प्रदर्शन · स्थिर उदाहरण, लाइव विश्लेषण नहीं','How to read the labels':'लेबल कैसे पढ़ें',
+    'Document says':'दस्तावेज़ में लिखा है','Read from document':'दस्तावेज़ से पढ़ा गया','Rule indicates · illustrative':'नियम के अनुसार · उदाहरण','Our reading':'हमारी व्याख्या','You told us':'आपने बताया','We can’t tell':'हम नहीं बता सकते','Assumed here':'यहाँ मान लिया गया',
+    'What does it say?':'इसमें क्या लिखा है?','What else does it touch?':'यह और किन बातों से जुड़ा है?','What would have to be true?':'क्या-क्या सच होना चाहिए?','When does it bite?':'यह कब असर दिखाएगा?','What backs this up?':'इसका आधार क्या है?','What can’t we tell?':'हम क्या नहीं बता सकते?','What do I need next?':'आगे मुझे क्या चाहिए?',
+    'Document says · printed':'दस्तावेज़ में लिखा · छपा हुआ','Read from it · typed':'दस्तावेज़ से पढ़ा · टाइप किया','Rule · other paper':'नियम · अन्य स्रोत','Our reading · pen, italic':'हमारी व्याख्या · क़लम','You told us · pencil':'आपने बताया · पेंसिल','We can’t tell · hatched':'हम नहीं बता सकते · धारीदार'};
+  function t(x){return LANG==='hi'&&HI[x]?HI[x]:x}
+  var TAGS={says:'Document says',read:'Read from document',rule:'Rule indicates · illustrative',view:'Our reading',told:'You told us',unk:'We can’t tell'};
+  var SEAL='<span class="seal"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-dasharray="3 2"/><text x="11" y="15" text-anchor="middle" font-size="10" fill="currentColor" font-family="monospace">?</text></svg>Unverified</span>';
+  function conf(c){var h='<span class="conf" role="img" aria-label="'+['','low','moderate','fairly confident'][c]+' confidence">';for(var i=1;i<=3;i++)h+='<i class="'+(i<=c?'f':'')+'"></i>';return h+'</span>'}
+  function st(k,body,src,o){o=o||{};var h='<div class="st st-'+k+'"'+(o.c?' data-c="'+o.c+'"':'')+(o.key?' data-key="'+o.key+'"':'')+'>';
+    if(k==='rule')h+=SEAL;h+='<span class="tag">'+t(o.tag||TAGS[k])+(k==='view'&&o.conf?conf(o.conf):'')+'</span><p class="body">'+body+'</p>';
+    if(src)h+='<span class="src">'+src+(o.c?' <button class="lnk" data-show="'+o.c+'|'+(o.key||'')+'">show in page ↗</button>':'')+'</span>';return h+'</div>'}
+  function sup(k){return '<span class="k k-'+k+'">'+({says:'says',read:'read',view:'reading',told:'you',unk:'can’t tell'})[k]+'</span>'}
+
+  /* ================= CASES (scripted, static) ================= */
+  var C42={id:'4.2',pick:'§4.2 · waiting period',
+   focus:{p:'not payable until thirty-six (36) continuous months of coverage have elapsed',k:'op'},
+   lens:{ext:[{p:'thirty-six (36) continuous months',kind:'read',t:'36 months',s:'waiting period'},{p:'Pre-existing Disease',kind:'link',c:'2.7',s:'defined in §2.7 →'},{p:'Policy Start Date',kind:'told',t:'14 Mar 2024',s:'not in these pages · you told us'}],
+         plain:[{p:'Claims arising from a Pre-existing Disease',ins:'if a condition you already had comes back'},{p:'are not payable until',ins:'nothing is paid until'},{p:'thirty-six (36) continuous months of coverage have elapsed',ins:'you’ve been covered for three years'}],conf:3},
+   hops:[{id:'2.7',rel:'what “pre-existing” means',cert:'doc',hl:'diagnosed, treated or for which medical advice was received',
+          t:st('says','… any condition, ailment or injury that was diagnosed, treated or for which medical advice was received within forty-eight (48) months before the Policy Start Date.','<b>§2.7 · p.9</b> · §4.2 relies on this defined term',{c:'2.7',key:'h0'})},
+         {id:'11.2',rel:'can restart the count',cert:'doc',hl:'including waiting periods already served, will cease',
+          t:st('says','… continuity of coverage benefits, including waiting periods already served, will cease.','<b>§11.2 · p.22</b> · if renewal is more than 30 days late',{c:'11.2',key:'h1'})},
+         {id:'9.1',rel:'turns on what you disclosed',cert:'read',hl:'Failure to disclose a material fact',
+          t:st('view','§9.1 never mentions §4.2. But what you told the insurer at purchase may decide whether a condition counts as pre-existing.','built from §9.1 + §2.7',{c:'9.1',key:'h2',conf:2})}],
+   concl:[{cls:'ok',text:'The policy sets a 36-month wait for pre-existing diseases.',verdict:'Backed by the document',sups:[['says','§4.2 · p.14 · verbatim ✓','4.2',1]],anc:[{c:'4.2',p:'not payable until thirty-six (36) continuous months of coverage have elapsed',n:1}]},
+          {cls:'cond',text:'A claim made before about 14 March 2027 may fall inside the wait.',verdict:'Backed — if your start date is right',sups:[['says','§4.2 · p.14 · verbatim ✓','4.2',1],['told','start date · entered by you',null],['view','month-counting · exact day not stated',null]],anc:[{c:'4.2',p:'not payable until thirty-six (36) continuous months of coverage have elapsed',n:1}]},
+          {cls:'no',text:'Your knee condition is “pre-existing”.',verdict:'Not established — we can’t tell',sups:[['unk','no evidence held · §2.7 needs the 2022 record','2.7',2]],anc:[{c:'2.7',p:'diagnosed, treated or for which medical advice was received',n:2}]}],
+   unk:[{id:'u1',q:'Does the 2022 knee consultation count as “diagnosed, treated or … medical advice”?',why:'It decides whether §4.2 applies to you at all.',blocks:'Blocks: “Your knee condition is pre-existing”',settle:'the 2022 record · the proposal form',ev:'rec',c:'2.7',lac:'Missing: the 2022 knee consultation record. It would show whether this applies.'},
+        {id:'u2',q:'Which day does the 36-month wait end?',why:'The document doesn’t say how months are counted. It matters if the procedure is near 14 March 2027.',blocks:'Blocks: the exact date on the calendar',settle:'the policy schedule (p.2) · the insurer in writing',ev:'sched',c:'4.2',lac:'Not stated: how the last day of the 36 months is counted.'},
+        {id:'u3',q:'What did you tell the insurer at purchase?',why:'§9.1 says non-disclosure may affect a claim.',blocks:'Blocks: whether §2.7 is argued at all',settle:'the proposal form',ev:'prop',c:'9.1',lac:'Missing: the proposal form you submitted.'}],
+   ev:[{id:'wording',n:'Policy wording, pages held',s:'pp. 9–22 · seven provisions',held:true,why:'what each provision says'},
+       {id:'sched',n:'Schedule of benefits (p.2)',s:'would replace what you told us: start date, sum insured',held:false,why:'start date · month-counting'},
+       {id:'rec',n:'2022 knee consultation record',s:'date · what was advised or treated',held:false,why:'whether §2.7 applies'},
+       {id:'prop',n:'Proposal form as submitted',s:'what you disclosed at purchase',held:false,why:'§9.1 disclosure'},
+       {id:'dx',n:'Doctor’s written diagnosis',s:'for the planned procedure',held:false,why:'what the procedure is for'}],
+   routes:'Ask whether §2.7 is being applied to the 2022 knee consultation, and how the 36 months are counted.',
+   sum:'A 36-month wait before claims for a pre-existing disease.'};
+  var C81={id:'8.1',pick:'§8.1 · room-rent deduction',
+   focus:{p:'all associated medical expenses will be reduced in the same proportion',k:'op'},
+   lens:{ext:[{p:'room of a category higher than eligible',kind:'link',c:'3.4',s:'limit set in §3.4 →'},{p:'all associated medical expenses',kind:'unk',t:'?',s:'“associated” is not defined'},{p:'eligible room rent',kind:'told',t:'₹5,000 / day',s:'1% × ₹5,00,000 · your Sum Insured'}],
+         plain:[{p:'Where the Insured occupies a room of a category higher than eligible',ins:'if you take a pricier room than your plan allows'},{p:'all associated medical expenses will be reduced in the same proportion',ins:'the bill shrinks by the same share — maybe all of it'}],conf:2},
+   hops:[{id:'3.4',rel:'sets the eligible rent',cert:'doc',hl:'one per cent (1%) of the Sum Insured per day',
+          t:st('says','Room rent is covered up to one per cent (1%) of the Sum Insured per day.','<b>§3.4 · p.11</b> · §8.1 points to this clause',{c:'3.4',key:'h0'})},
+         {id:'6.3',rel:'the moment to ask',cert:'read',hl:'at least three (3) days before admission',
+          t:st('view','Planned admissions must be notified at least 3 days before. That is the natural moment to ask which room is eligible.','built from §6.3 + §8.1',{c:'6.3',key:'h1',conf:2})}],
+   concl:[{cls:'cond',text:'Your eligible room rent is ₹5,000 a day.',verdict:'Backed — if your Sum Insured is right',sups:[['says','§3.4 · p.11 · verbatim ✓','3.4',1],['told','Sum Insured · entered by you',null]],anc:[{c:'3.4',p:'one per cent (1%) of the Sum Insured per day',n:1}]},
+          {cls:'ok',text:'A room above that limit triggers a proportional reduction.',verdict:'Backed by the document',sups:[['says','§8.1 · p.17 · verbatim ✓','8.1',2]],anc:[{c:'8.1',p:'all associated medical expenses will be reduced in the same proportion',n:2}]},
+          {cls:'no',text:'The reduction applies to your whole bill.',verdict:'Not established — we can’t tell',sups:[['says','§8.1 says “all associated medical expenses” …','8.1',2],['unk','… but “associated” is not defined']],anc:[{c:'8.1',p:'all associated medical expenses',n:2}]}],
+   unk:[{id:'u1',q:'Which charges are “associated medical expenses”?',why:'It decides how much of the bill the cut touches.',blocks:'Blocks: “The reduction applies to your whole bill”',settle:'the insurer’s written meaning',ev:'defn',c:'8.1',lac:'Not defined: which charges count as “associated medical expenses”.'},
+        {id:'u2',q:'What is the real daily rate of the room you would take?',why:'The ratio uses ₹8,000 only because you entered it.',blocks:'Blocks: the figure in the calculator',settle:'the hospital tariff · room categories',ev:'tariff',c:'3.4',lac:'Missing: the hospital’s room categories and daily rates.'}],
+   ev:[{id:'wording',n:'Policy wording, pages held',s:'pp. 9–22 · seven provisions',held:true,why:'what each provision says'},
+       {id:'sched',n:'Schedule of benefits (p.2)',s:'Sum Insured · room eligibility',held:false,why:'the 1% base'},
+       {id:'tariff',n:'Hospital tariff / room categories',s:'the daily rate of the room you’d take',held:false,why:'the ratio in the calculation'},
+       {id:'defn',n:'Insurer’s written meaning of “associated expenses”',s:'ask them; keep the reply',held:false,why:'whether the cut covers the whole bill'}],
+   routes:'Ask which charges count as “associated medical expenses”, and which room category you are eligible for.',
+   sum:'A room above your plan’s limit can shrink the bill.'};
+  var CASES={'4.2':C42,'8.1':C81};
+
+  /* ---- the seven questions, per case: concise answer + one observation (READ), and the detail (INVESTIGATE) ---- */
+  C42.Q=[
+   {p:'U',q:'What does it say?',ans:st('view','If a condition you already had comes back, the insurer may not pay for it until you’ve been covered for three years.','<b>§4.2 · p.14</b> · quote found verbatim in the source ✓',{c:'4.2',key:'op',conf:3}),
+    obs:st('unk','Whether your knee counts as “pre-existing”. It depends on a 2022 record we don’t hold.'),
+    inv:function(C){return st('says','Claims arising from a Pre-existing Disease are not payable until thirty-six (36) continuous months of coverage have elapsed from the Policy Start Date.','<b>§4.2 · p.14</b> · found verbatim ✓',{c:'4.2',key:'op'})+st('read','waiting_period = 36 months · applies to: pre-existing disease','read from §4.2 · confidence high (demo)',{c:'4.2',key:'op'})+'<button class="follow" data-act="lens"><span>Read it closely: original · extracted · our reading</span><span aria-hidden="true">⤢</span></button>'}},
+   {p:'U',q:'What else does it touch?',ans:st('view','Three other clauses change how this one works: §2.7 (what “pre-existing” means), §11.2 (renewals) and §9.1 (what you disclosed).','built from the cross-references in §4.2 and §11.2',{conf:3}),
+    obs:st('view','§11.2 can quietly restart the 36 months if a renewal is late.',null,{conf:3}),inv:function(C){return invHops(C)}},
+   {p:'P',q:'What would have to be true?',ans:st('view','For this clause to hold up a claim, five things must all be true.','built from §4.2, §2.7, §11.2 and your answers',{conf:2}),
+    obs:st('unk','One of them is unknown: whether the knee counts as “pre-existing”.'),
+    inv:function(){return '<p class="lead">Hover a link to see where it comes from.</p><div class="chain">'+
+      st('unk','The knee condition counts as “pre-existing” under §2.7.','turns on: the 2022 consultation · the proposal form',{c:'2.7',key:'h0'})+'<div class="op q"><span>AND</span></div>'+
+      st('told','Policy Start Date: 14 March 2024.','entered by you · the schedule (p.2) was not uploaded')+'<div class="op"><span>AND</span></div>'+
+      st('view','The claim is made before about 14 March 2027 — 36 months on.','arithmetic on §4.2 + your start date',{c:'4.2',key:'op',conf:2})+'<div class="op"><span>AND</span></div>'+
+      st('told','Renewals are paid within 30 days, so the count never restarts (§11.2).','assumed for this example',{tag:'Assumed here',c:'11.2',key:'h1'})+'<div class="op"><span>THEN</span><i>only the insurer decides</i></div>'+
+      st('view','The claim may not be payable under §4.2.','not a decision, not legal advice',{conf:2})+'</div>'}},
+   {p:'P',q:'When does it bite?',ans:st('view','The wait runs to about 14 March 2027 — three years after the start date you gave us.','built from §4.2 + your start date · exact day not stated',{conf:2}),
+    obs:st('unk','The policy doesn’t say how the last day is counted, so the end date is approximate.'),
+    inv:function(){return '<button class="sw" id="lapse" aria-pressed="false"><span class="tk"></span>What if the 2025 renewal is missed?</button><div class="tl" id="tlbox"></div><div id="tlnote"></div>'},bind:function(el){timeline(el)}},
+   {p:'P',q:'What backs this up?',ans:st('view','Two of our three conclusions are backed by evidence. One is not established.','built from the evidence under “Investigate”',{conf:3}),
+    obs:st('unk','Nothing we hold shows your knee condition is “pre-existing”. The 2022 record is missing.'),
+    inv:function(C){return '<p class="lead">Select a conclusion to trace its evidence into the page.</p>'+invConcl(C)}},
+   {p:'A',q:'What can’t we tell?',ans:st('view','There are three things we can’t tell from the pages we hold.','built from the gaps found in the previous questions',{conf:3}),
+    obs:st('unk','The biggest: whether your 2022 knee visit counts as “medical advice” under §2.7.'),
+    inv:function(C){return '<p class="lead">Select one to inspect it. It appears in the page where it matters.</p>'+invUnk(C)+st('rule','A separate external rule on waiting periods may apply. No rule text is loaded in this prototype; nothing is cited or relied on.','no source · placeholder for the verified-rules layer')}},
+   {p:'A',q:'What do I need next?',ans:st('view','To move forward you’d need these records. What you do with them is your decision.','built from the gaps in the previous question',{conf:3}),
+    obs:'<p class="note">We prepare the summary. You submit it yourself, on the official site. We never file for you.</p>',
+    inv:function(C){return invNeeds(C)},last:true}];
+  C81.Q=[
+   {p:'U',q:'What does it say?',ans:st('view','If you take a room above your plan’s limit, the insurer may shrink the bill — possibly the whole bill, not only the room charge.','<b>§8.1 · p.17</b> · quote found verbatim in the source ✓',{c:'8.1',key:'op',conf:2}),
+    obs:st('unk','Which charges count as “associated medical expenses”. The policy doesn’t define them.'),
+    inv:function(){return st('says','Where the Insured occupies a room of a category higher than eligible under Clause 3.4, all associated medical expenses will be reduced in the same proportion as the room rent bears to the eligible room rent.','<b>§8.1 · p.17</b> · found verbatim ✓',{c:'8.1',key:'op'})+'<button class="follow" data-act="lens"><span>Read it closely: original · extracted · our reading</span><span aria-hidden="true">⤢</span></button>'}},
+   {p:'U',q:'What else does it touch?',ans:st('view','Two other clauses bear on this one: §3.4 sets your room-rent limit and §6.3 is the moment to ask.','built from the cross-reference in §8.1',{conf:3}),
+    obs:st('view','Your limit is 1% of the Sum Insured a day — about ₹5,000 on the figure you gave us.',null,{conf:3}),inv:function(C){return invHops(C)}},
+   {p:'P',q:'What would have to be true?',ans:st('view','For a cut to apply, four things must all be true.','built from §8.1, §3.4 and your answers',{conf:2}),
+    obs:st('unk','One is unknown: which charges on your bill count as “associated”.'),
+    inv:function(){return '<p class="lead">Hover a link to see where it comes from.</p><div class="chain">'+
+      st('told','You take a room costing ₹8,000 a day.','entered by you · hospital rate not yet known')+'<div class="op"><span>AND</span></div>'+
+      st('says','Eligible room rent is 1% of the Sum Insured per day.','<b>§3.4 · p.11</b> · verbatim ✓',{c:'3.4',key:'h0'})+'<div class="op"><span>AND</span></div>'+
+      st('told','Sum Insured: ₹5,00,000.','entered by you · the schedule (p.2) was not uploaded')+'<div class="op"><span>SO</span><i>eligible rent ₹5,000 a day</i></div>'+
+      st('unk','The charges on your bill count as “associated medical expenses”.','§8.1 does not define the term',{c:'8.1',key:'op'})+'<div class="op q"><span>THEN</span></div>'+
+      st('view','Those charges may be paid at about 62.5%.','5,000 ÷ 8,000 · illustrative arithmetic',{conf:2})+'</div>'}},
+   {p:'P',q:'When does it bite?',ans:st('view','It bites at admission: the room you choose sets the cut. At ₹8,000 a day, about 62.5% could be paid.','illustrative arithmetic on your inputs',{conf:2}),
+    obs:st('unk','The hospital’s real daily rate isn’t known; ₹8,000 is the figure you entered.'),
+    inv:function(){return '<p class="lead">Move the sliders. <b>Illustrative arithmetic on your inputs.</b></p><div class="calc" id="calc"><label for="room">Room per day <output id="roomo"></output></label><input id="room" type="range" min="4000" max="12000" step="500" value="8000"><label for="bill">Associated expenses <output id="billo"></output></label><input id="bill" type="range" min="100000" max="500000" step="25000" value="300000"><div class="bill" role="img" aria-label="Share of the bill paid versus reduced"><i class="pay" id="pay"></i><i class="cut" id="cut"></i></div><div class="res"><span>Paid ≈ <b id="paid"></b></span><span>Reduced ≈ <b id="red"></b></span><span id="pct"></span></div></div>'},bind:function(el){calc(el)}},
+   {p:'P',q:'What backs this up?',ans:st('view','Three conclusions: two are backed (one with an assumption), and the big one is not established.','built from the evidence under “Investigate”',{conf:3}),
+    obs:st('unk','Nothing in the policy says whether “associated” means the whole bill.'),
+    inv:function(C){return '<p class="lead">Select a conclusion to trace its evidence into the page.</p>'+invConcl(C)}},
+   {p:'A',q:'What can’t we tell?',ans:st('view','Two gaps decide how much this could cost you.','built from the gaps found in the previous questions',{conf:3}),
+    obs:st('unk','The biggest: which charges are “associated medical expenses”.'),
+    inv:function(C){return '<p class="lead">Select one to inspect it.</p>'+invUnk(C)+st('rule','A separate external rule may govern room-rent limits. None is loaded here; nothing is cited.','no source · placeholder')}},
+   {p:'A',q:'What do I need next?',ans:st('view','To work out the real cost you’d need these records. What you do with them is your decision.','built from the gaps in the previous question',{conf:3}),
+    obs:'<p class="note">We prepare the summary. You submit it yourself, on the official site. We never file for you.</p>',
+    inv:function(C){return invNeeds(C)},last:true}];
+
+  /* ---- investigate builders ---- */
+  function invHops(C){var h='<p class="lead">Follow the thread, one clause at a time. The page opens each one as you go.</p>';
+    C.hops.forEach(function(r,i){if(i>=S.hops)return;var open=S.hopOpen===i;h+='<div class="hop" data-i="'+i+'"><button data-act="hop" data-i="'+i+'" aria-expanded="'+open+'"><span class="ln'+(r.cert==='read'?' dash':'')+'" style="width:26px"></span>§'+r.id+' <em>'+r.rel+'</em></button>'+(open?'<div class="bdy">'+r.t+'</div>':'')+'</div>'});
+    if(S.hops<C.hops.length){var n=C.hops[S.hops];h+='<button class="follow" data-act="follow"><span>'+(S.hops?'Next: ':'Start: ')+'§'+n.id+' — '+n.rel+'</span><span aria-hidden="true">→</span></button>'}
+    else h+='<button class="follow end" data-act="q" data-n="2"><span>What this means for you</span><span aria-hidden="true">→</span></button>';return h}
+  function invConcl(C){var h='';C.concl.forEach(function(c,i){var o=S.concl===i;h+='<div class="cn '+c.cls+'"><button data-act="concl" data-i="'+i+'" aria-expanded="'+o+'"><span class="tick" aria-hidden="true">'+(c.cls==='no'?'?':'✓')+'</span><span><span class="c">'+c.text+'</span><span class="v">'+c.verdict+'</span></span></button>';
+      if(o){h+='<div class="sups">';c.sups.forEach(function(s,j){h+='<button class="sup" '+(s[2]?'data-show="'+s[2]+'|a'+(s[3]||'')+'"':'')+'>'+(s[3]?'<span class="an">'+s[3]+'</span>':'')+sup(s[0])+'<span>'+s[1]+'</span></button>'});h+='</div>'}
+      h+='</div>'});return h}
+  function invUnk(C){var h='';C.unk.forEach(function(u){var o=S.unk===u.id,have=S.have[u.ev];h+='<div class="ur"><button data-act="unk" data-id="'+u.id+'" aria-expanded="'+o+'">'+u.q+'</button>';
+      if(o)h+='<div class="ins"><p>'+u.why+'</p><b>What it blocks</b><p>'+u.blocks.replace('Blocks: ','')+'</p><b>What would settle it</b><p>'+u.settle+'</p><div class="have"><button class="chk" data-act="have" data-id="'+u.ev+'" aria-pressed="'+(!!have)+'"><span class="bx">'+(have?'✓':'')+'</span>I have this</button><button class="lnk" data-act="prepare">Prepare →</button></div></div>';
+      h+='</div>'});return h}
+  function invNeeds(C){var h='<p class="lead">What would move this forward:</p>';C.ev.filter(function(e){return !e.held}).forEach(function(e){var hv=S.have[e.id];h+='<div class="need'+(hv?' have':'')+'"><span class="b"></span><span><span style="display:block">'+e.n+'</span><span class="meta" style="font:400 11px/1.4 var(--mono);color:var(--graphite-2)">settles: '+e.why+'</span></span></div>'});
+    h+='<details class="routes"><summary>Possible routes you might consider (illustrative)</summary>'+
+      st('rule','<b>1 · Ask the insurer to explain, in writing.</b> '+C.routes,'time limits and conditions not loaded · check your policy and the insurer’s own site',{tag:'Rule indicates · illustrative'})+
+      st('rule','<b>2 · Use the insurer’s grievance process</b> if the answer is unclear or unsatisfactory.','illustrative · channel details unverified',{tag:'Rule indicates · illustrative'})+
+      st('rule','<b>3 · An independent official route</b> may exist beyond the insurer. None is named or cited here.','no source loaded · confirm on the official site',{tag:'Rule indicates · illustrative'})+'</details>';
+    return h+'<button class="follow end" data-act="prepare"><span>Prepare an evidence summary</span><span aria-hidden="true">→</span></button>'}
+
+  /* ---- timeline + calculator (ported, restyled) ---- */
+  function timeline(el){var box=$('#tlbox',el),sw=$('#lapse',el),note=$('#tlnote',el),X0=16,X1=404,T0=2024,T1=2029,xs=function(y){return X0+(y-T0)/(T1-T0)*(X1-X0)};
+    var s='<svg viewBox="0 0 420 178" role="img" aria-label="Timeline: waiting period from 14 March 2024 to about 14 March 2027, with today marked"><defs><pattern id="h3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#e2431b" stroke-width="1.4"/></pattern></defs>';
+    for(var y=T0;y<=T1;y++)s+='<line x1="'+xs(y)+'" y1="98" x2="'+xs(y)+'" y2="108" stroke="#1a2023"/><text x="'+xs(y)+'" y="122" text-anchor="middle" font-size="9.5" fill="#4a545a">'+y+'</text>';
+    s+='<line x1="'+X0+'" y1="103" x2="'+X1+'" y2="103" stroke="#1a2023" stroke-width="1.6"/>';
+    [2025.2,2026.2,2027.2,2028.2].forEach(function(r){s+='<path d="M'+xs(r)+' 103 l-4.5 -11 h9z" fill="none" stroke="#1a2023" stroke-width="1.2"/>'});
+    s+='<rect class="bar2" id="bar" x="'+xs(2024.2)+'" y="56" width="'+(xs(2027.2)-xs(2024.2))+'" height="26" fill="#1a2023"/><text id="barl" x="'+(xs(2024.2)+8)+'" y="73" font-size="9.5" fill="#f2f0e8" letter-spacing=".04em">36-MONTH WAIT</text>'+
+      '<rect class="bar2" id="fz" x="'+(xs(2027.2)-5)+'" y="52" width="22" height="34" fill="url(#h3)" stroke="#e2431b" stroke-dasharray="3 2"/>'+
+      '<line x1="'+xs(2026.88)+'" y1="28" x2="'+xs(2026.88)+'" y2="112" stroke="#e2431b" stroke-width="2"/><text x="'+(xs(2026.88)-6)+'" y="22" text-anchor="end" font-size="9.5" fill="#a82d10">TODAY (DEMO) 20 NOV 2026</text>'+
+      '<g id="miss" opacity="0" style="transition:opacity .5s"><line x1="'+xs(2025.2)+'" y1="38" x2="'+xs(2025.2)+'" y2="112" stroke="#e2431b" stroke-width="2" stroke-dasharray="5 3"/><text x="'+(xs(2025.2)+5)+'" y="46" font-size="9" fill="#a82d10">RENEWAL MISSED</text><rect x="'+xs(2025.28)+'" y="56" width="'+(xs(2028.28)-xs(2025.28))+'" height="26" fill="url(#h3)" stroke="#e2431b" stroke-dasharray="4 3"/><text x="'+(xs(2025.28)+8)+'" y="73" font-size="9" fill="#a82d10">NEW COUNT? ≈ APR 2028</text></g>'+
+      '<circle cx="'+xs(2024.2)+'" cy="103" r="4.5" fill="#1a2023"/><text x="'+X0+'" y="140" font-size="9.5" fill="#1a2023">14 MAR 2024</text><text x="'+X0+'" y="152" font-size="9" fill="#4a545a">start · you told us</text>'+
+      '<text x="'+xs(2027.2)+'" y="140" text-anchor="middle" font-size="9.5" fill="#a82d10">≈ 14 MAR 2027</text><text x="'+xs(2027.2)+'" y="152" text-anchor="middle" font-size="9" fill="#4a545a">ends · exact day unknown</text></svg>';
+    box.innerHTML=s;
+    function set(on){sw.setAttribute('aria-pressed',on);$('#miss',box).setAttribute('opacity',on?1:0);$('#bar',box).setAttribute('width',on?xs(2025.2)-xs(2024.2):xs(2027.2)-xs(2024.2));$('#bar',box).setAttribute('fill',on?'#7d878c':'#1a2023');$('#fz',box).setAttribute('opacity',on?0:1);$('#barl',box).textContent=on?'SERVED':'36-MONTH WAIT';
+      note.innerHTML=on?st('view','§11.2 says waiting periods already served “will cease” if renewal is late, so the count could start again. A hypothetical, not a prediction.','built from §11.2 · how the insurer would treat a restart: we can’t tell',{c:'11.2',key:'h1',conf:2}):
+        st('read','36 months · 30 days’ grace · 3 days’ notice','read from §4.2 · §11.2 · §6.3')+st('view','The wait ends around 14 March 2027, the day a renewal falls due. The exact last day isn’t stated, so the end is hatched.','built from §4.2 + your start date',{conf:2});bindStatements(note)}
+    sw.addEventListener('click',function(){set(sw.getAttribute('aria-pressed')!=='true')});set(false)}
+  function calc(el){var r=$('#room',el),b=$('#bill',el);function u(){var room=+r.value,bill=+b.value,elig=5000,p=Math.min(1,elig/room),paid=bill*p;
+    $('#roomo',el).textContent='₹'+inr(room);$('#billo',el).textContent='₹'+inr(bill);$('#pay',el).style.width=(p*100)+'%';$('#cut',el).style.width=((1-p)*100)+'%';
+    $('#paid',el).textContent='₹'+inr(paid);$('#red',el).textContent='₹'+inr(bill-paid);$('#pct',el).textContent=room<=elig?'Within your limit: no cut':'Proportion: '+(p*100).toFixed(1)+'%'}
+    r.addEventListener('input',u);b.addEventListener('input',u);u()}
+
+  /* ================= STATE ================= */
+  var S={screen:'library',id:'4.2',q:0,depth:'read',hops:0,hopOpen:-1,concl:-1,unk:null,have:{},lens:null,layer:'orig',prevDepth:'read'};
+  var clEl={},MK={};
+  var docscroll=$('#docscroll'),doc=$('#doc'),gutter=$('#gutter'),expEl=$('#exp');
+
+  /* ---- document ---- */
+  CL.forEach(function(c){var d=document.createElement('article');d.className='cl'+(c.worth?' worthy':'');d.dataset.id=c.id;
+    d.innerHTML='<button class="hd" aria-label="Select clause '+c.id+' '+c.t+'"><span class="num">§'+c.id+'</span><h3>'+c.t+'</h3><span class="pg">p.'+c.pg+'</span></button><div class="txw"><div><p class="txt"></p><div class="lac"><div></div></div></div></div><button class="closely" tabindex="-1">Read closely ⤢</button>';
+    $('#clauses').appendChild(d);clEl[c.id]=d;
+    $('.hd',d).addEventListener('click',function(){selectClause(c.id)});
+    $('.closely',d).addEventListener('click',function(){openLens()});
+    $('.txt',d).addEventListener('click',function(){if(S.screen==='work'&&c.id!==S.id)selectClause(c.id)})});
+  function renderTxt(id){var t=CLM[id].x,ms=(MK[id]||[]).map(function(m){return {m:m,i:t.indexOf(m.p)}}).filter(function(x){return x.i>=0}).sort(function(a,b){return a.i-b.i});
+    var out='',pos=0;ms.forEach(function(x){if(x.i<pos)return;out+=esc(t.slice(pos,x.i))+'<mark'+(x.m.cls?' class="'+x.m.cls+'"':'')+' data-key="'+x.m.k+'">'+esc(x.m.p)+'</mark>'+(x.m.n?'<sup class="anc">'+x.m.n+'</sup>':'');pos=x.i+x.m.p.length});
+    $('.txt',clEl[id]).innerHTML=out+esc(t.slice(pos))}
+  function applyDoc(){var C=CASES[S.id],inv=S.depth==='investigate';MK={};
+    if(C){MK[S.id]=[{p:C.focus.p,cls:'',k:C.focus.k}];
+      if(inv&&S.q===1)C.hops.forEach(function(h,i){if(i<S.hops)(MK[h.id]=MK[h.id]||[]).push({p:h.hl,cls:'rl',k:'h'+i})});
+      if(inv&&S.q===4&&S.concl>-1)C.concl[S.concl].anc.forEach(function(a){var L=(MK[a.c]=MK[a.c]||[]),ex=L.filter(function(m){return m.p===a.p})[0];if(ex){ex.n=a.n;ex.k='a'+a.n}else L.push({p:a.p,cls:'a',k:'a'+a.n,n:a.n})});
+      if(inv&&S.q===2&&S.hopSel)C.hops.forEach(function(h,i){})}
+    CL.forEach(function(c){var d=clEl[c.id],isSel=c.id===S.id&&!!C,hi=C?C.hops.map(function(h){return h.id}).indexOf(c.id):-1,rev=C&&inv&&S.q===1&&hi>-1&&hi<S.hops,strip=false,next=false;
+      if(C&&inv&&S.q===1){strip=!(isSel||rev);next=hi===S.hops&&hi>-1}
+      d.classList.toggle('sel',isSel);d.classList.toggle('rel',!!rev);d.classList.toggle('strip',strip);d.classList.toggle('next',!!next);
+      d.classList.toggle('worthy',!!CASES[c.id]&&c.id!==S.id);
+      renderTxt(c.id);
+      var lac=$('.lac',d),has=false;if(C&&inv&&S.q===5&&S.unk){C.unk.forEach(function(u){if(u.id===S.unk&&u.c===c.id){has=true;$('div',lac).innerHTML=st('unk',u.lac)}})}
+      lac.classList.toggle('on',has);if(!has&&!lac.classList.contains('on'))$('div',lac).innerHTML=''});
+    buildGutter()}
+  function selectClause(id){if(S.screen!=='work')return;
+    if(CASES[id]){if(id!==S.id){S.id=id;S.q=0;S.depth='read';S.hops=0;S.hopOpen=-1;S.concl=-1;S.unk=null;S.have={}}else{S.depth='read'}applyAll();scrollDocTo(id)}
+    else{S.id=id;renderExpGeneric(id);applyDoc();scrollDocTo(id)}}
+  function scrollDocTo(id){var d=clEl[id];if(!d)return;if(innerWidth<=1000){window.scrollTo({top:Math.max(0,d.getBoundingClientRect().top+scrollY-110),behavior:reduce?'auto':'smooth'});return}var y=d.offsetTop+doc.offsetTop-Math.min(120,docscroll.clientHeight*.22);docscroll.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'})}
+
+  /* ---- gutter brackets (only while following a thread) ---- */
+  var gp=[];function ymid(id){var d=clEl[id],h=$('.hd',d);return d.offsetTop+h.offsetTop+h.offsetHeight/2}
+  function GW(){return parseFloat(getComputedStyle(doc).paddingLeft)||84}
+  function gd(h,i){var g=GW(),x=g-22,xl=Math.max(8,g-34-i*11);return 'M'+x+' '+ymid(S.id)+' H'+xl+' V'+ymid(h.id)+' H'+x}
+  function buildGutter(){gutter.innerHTML='';gp=[];var C=CASES[S.id];if(!(C&&S.depth==='investigate'&&S.q===1&&S.hops>0)){return}
+    gutter.setAttribute('height',doc.scrollHeight);
+    C.hops.slice(0,S.hops).forEach(function(h,i){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('fill','none');p.setAttribute('stroke','#e2431b');p.setAttribute('stroke-width','2');p.setAttribute('stroke-linecap','round');if(h.cert==='read')p.setAttribute('stroke-dasharray','6 5');gutter.appendChild(p);
+      var ch=document.createElementNS('http://www.w3.org/2000/svg','path');ch.setAttribute('fill','none');ch.setAttribute('stroke','#e2431b');ch.setAttribute('stroke-width','2');ch.setAttribute('stroke-linecap','round');gutter.appendChild(ch);
+      var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('r','4');dot.setAttribute('fill','#e2431b');gutter.appendChild(dot);
+      gp.push({h:h,i:i,p:p,ch:ch,dot:dot});updateGutter();
+      if(!reduce&&i===S.hops-1&&h.cert!=='read'){var L=p.getTotalLength();p.animate([{strokeDasharray:L+' '+L,strokeDashoffset:L},{strokeDasharray:L+' '+L,strokeDashoffset:0}],{duration:650,delay:250,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}
+      else if(!reduce&&i===S.hops-1){p.animate([{opacity:0},{opacity:1}],{duration:500,delay:250,fill:'backwards'})}})}
+  function updateGutter(){if(!gp.length)return;gutter.setAttribute('height',doc.scrollHeight);var g=GW();gp.forEach(function(x){x.p.setAttribute('d',gd(x.h,x.i));var yR=ymid(x.h.id);x.ch.setAttribute('d','M'+(g-27)+' '+(yR-5)+' L'+(g-21)+' '+yR+' L'+(g-27)+' '+(yR+5));x.dot.setAttribute('cx',g-22);x.dot.setAttribute('cy',ymid(S.id))})}
+  new ResizeObserver(function(){updateGutter()}).observe($('#clauses'));
+  addEventListener('resize',updateGutter);
+
+  /* ---- trace: a leader from a statement to its source in the page ---- */
+  var trace=$('#trace'),traceT;
+  function clearTrace(){trace.innerHTML='';clearTimeout(traceT)}
+  function target(c,k){var d=clEl[c];if(!d||d.classList.contains('strip'))return null;return (k&&d.querySelector('mark[data-key="'+k+'"]'))||d.querySelector('.txt')}
+  function drawTrace(from,c,k,hold){clearTrace();var to=target(c,k);if(!to||!from)return;var a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),ds=docscroll.getBoundingClientRect();
+    if(innerWidth<=1000)return;if(b.bottom<ds.top+20||b.top>ds.bottom-20)return;
+    var x1=a.left,y1=Math.min(a.bottom-10,Math.max(a.top+10,a.top+18)),x2=Math.min(b.right+6,ds.right-8),y2=b.top+Math.min(b.height/2,16),mx=(x1+x2)/2;
+    var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M'+x1+' '+y1+' C '+mx+' '+y1+', '+mx+' '+y2+', '+x2+' '+y2);trace.appendChild(p);
+    [[x1,y1],[x2,y2]].forEach(function(q){var c2=document.createElementNS('http://www.w3.org/2000/svg','circle');c2.setAttribute('cx',q[0]);c2.setAttribute('cy',q[1]);c2.setAttribute('r',4);trace.appendChild(c2)});
+    var m=to.tagName==='MARK'?to:null;if(m){m.classList.remove('pulse');void m.offsetWidth;m.classList.add('pulse')}
+    if(!reduce){var L=p.getTotalLength();p.animate([{strokeDasharray:L+' '+L,strokeDashoffset:L},{strokeDasharray:L+' '+L,strokeDashoffset:0}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'})}
+    if(hold)traceT=setTimeout(clearTrace,3200)}
+  function bindStatements(root){$$('.st[data-c]',root).forEach(function(s){s.addEventListener('mouseenter',function(){drawTrace(s,s.dataset.c,s.dataset.key,false)});s.addEventListener('mouseleave',clearTrace);s.addEventListener('focusin',function(){drawTrace(s,s.dataset.c,s.dataset.key,false)});
+      s.addEventListener('click',function(e){if(e.target.closest('button'))return;showSource(s,s.dataset.c,s.dataset.key)})});
+    $$('[data-show]',root).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var p=b.dataset.show.split('|');showSource(b,p[0],p[1])});b.addEventListener('mouseenter',function(){var p=b.dataset.show.split('|');drawTrace(b,p[0],p[1],false)});b.addEventListener('mouseleave',clearTrace)})}
+  function showSource(from,c,k){var d=clEl[c];if(!d)return;if(d.classList.contains('strip')){d.classList.remove('strip');d.dataset.manual='1'}
+    var y=d.offsetTop+doc.offsetTop-Math.min(120,docscroll.clientHeight*.22);docscroll.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+    setTimeout(function(){drawTrace(from,c,k,true)},reduce?0:420)}
+
+  /* ================= EXPLAINER ================= */
+  var PN={U:'Understand',P:'Protect',A:'Act'};
+  var HIQ1={'4.2':{ans:function(){return st('view','यदि कोई बीमारी आपको पहले से थी, तो पॉलिसी के लगातार 36 महीने पूरे होने तक उससे जुड़ा दावा देय नहीं हो सकता।','<b>§4.2 · p.14</b> · उद्धरण स्रोत में हू-ब-हू मिला ✓',{c:'4.2',key:'op',conf:3})},obs:function(){return st('unk','हम नहीं बता सकते कि आपका घुटना “पहले से मौजूद बीमारी” (Pre-existing Disease) माना जाएगा या नहीं। यह 2022 के उस रिकॉर्ड पर निर्भर है जो हमारे पास नहीं है।')}},
+    '8.1':{ans:function(){return st('view','यदि आप अपनी योजना की सीमा से महँगा कमरा लेते हैं, तो बीमा कंपनी बिल घटा सकती है — संभवतः पूरा बिल, केवल कमरे का किराया नहीं।','<b>§8.1 · p.17</b> · उद्धरण स्रोत में हू-ब-हू मिला ✓',{c:'8.1',key:'op',conf:2})},obs:function(){return st('unk','हम नहीं बता सकते कि “संबद्ध चिकित्सा खर्च” (associated medical expenses) में कौन-कौन से मद आते हैं। पॉलिसी में इनकी परिभाषा नहीं है।')}}};
+  function renderExp(){var C=CASES[S.id],Q=C.Q[S.q],n=C.Q.length;
+    var hi1=LANG==='hi'&&S.q===0&&HIQ1[S.id];var h='<div class="card"><div class="xt"><span class="pill">'+t(PN[Q.p])+'</span><span class="qn"><button data-act="prev" aria-label="Previous question"'+(S.q===0?' disabled':'')+'>‹</button><span>'+(LANG==='hi'?'प्रश्न '+(S.q+1)+' / '+n:'Question '+(S.q+1)+' of '+n)+'</span><button data-act="nextq" aria-label="Next question"'+(S.q===n-1?' disabled':'')+'>›</button></span></div>'+
+      '<div class="allq"><button class="lnk" data-act="allq" aria-expanded="'+(!!S.menu)+'">'+t('All questions')+'</button>'+(S.menu?menu(C):'')+'</div>'+
+      '<h2 class="qt">'+t(Q.q)+'</h2>'+
+      '<div class="depth" role="tablist" aria-label="How deep to go"><button data-act="depth" data-d="read" aria-current="'+(S.depth==='read')+'">'+t('Read')+'</button><button data-act="depth" data-d="investigate" aria-current="'+(S.depth==='investigate')+'">'+t('Investigate')+'</button><button data-act="prepare">'+t('Prepare')+'</button></div>'+
+      (hi1?hi1.ans():Q.ans)+'<div class="obs">'+(hi1?hi1.obs():Q.obs)+'</div>';
+    if(S.depth==='read')h+='<div class="acts"><button class="btn pri" data-act="depth" data-d="investigate"><span>'+t('Investigate this')+'</span><span aria-hidden="true">→</span></button></div>';
+    else{h+='<div class="inv">'+Q.inv(C)+'</div><div class="acts" style="margin-top:var(--s4)">'+(Q.last?'':'<button class="btn pri" data-act="nextq"><span>'+t('Next: ')+t(C.Q[S.q+1].q)+'</span><span aria-hidden="true">→</span></button>')+'<button class="btn" data-act="depth" data-d="read">'+t('Collapse')+'</button></div>'}
+    h+='<div class="xfoot"><span>'+t('Demonstration · static example, not live analysis')+'</span><details><summary>'+t('How to read the labels')+'</summary><div class="ink">'+['Document says · printed','Read from it · typed','Rule · other paper','Our reading · pen, italic','You told us · pencil','We can’t tell · hatched'].map(function(x){return '<span>'+t(x)+'</span>'}).join('')+'</div></details></div></div>';
+    expEl.innerHTML=h;bindStatements(expEl);if(Q.bind&&S.depth==='investigate')Q.bind(expEl)}
+  function menu(C){var h='<div class="menu" role="menu">',last='';C.Q.forEach(function(q,i){if(q.p!==last){h+='<i>'+t(PN[q.p])+'</i>';last=q.p}h+='<button data-act="q" data-n="'+i+'" aria-current="'+(i===S.q)+'"><b>'+(i+1)+'</b>'+t(q.q)+'</button>'});return h+'</div>'}
+  function renderExpGeneric(id){var c=CLM[id];expEl.innerHTML='<div class="card"><div class="xt"><span class="pill">Not analysed</span></div><h2 class="qt">§'+id+' — '+c.t+'</h2><div class="st st-says"><span class="tag">Document says</span><p class="body">'+esc(c.x)+'</p><span class="src"><b>§'+id+' · p.'+c.pg+'</b></span></div><div class="st st-unk"><span class="tag">We can’t tell</span><p class="body">This passage is not scripted in the prototype. In the real product we would read it the same way: what it says, what it touches, what we can’t tell.</p></div><div class="acts"><button class="btn pri" data-act="pick" data-id="4.2"><span>Waiting period §4.2</span><span>→</span></button><button class="btn pri" data-act="pick" data-id="8.1"><span>Room rent §8.1</span><span>→</span></button></div></div>';
+    $('#pillars').querySelectorAll('button').forEach(function(b){b.removeAttribute('aria-current')})}
+  function renderPillars(){var C=CASES[S.id],cur=C&&S.screen==='work'?C.Q[S.q].p:(S.screen==='prep'?'A':null);$$('#pillars button').forEach(function(b){b.textContent=t({U:'Understand',P:'Protect',A:'Act'}[b.dataset.p]);b.disabled=S.screen==='library';if(b.dataset.p===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
+  function applyAll(){renderPillars();renderExp();applyDoc();$('#casetxt').textContent='Asha Rao (synthetic) · '+CASES[S.id].pick}
+
+  /* ---- actions ---- */
+  expEl.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b){if(S.menu&&!e.target.closest('.allq')){S.menu=false;renderExp()}return}act(b.dataset.act,b)});
+  function act(a,b){var C=CASES[S.id],n=C.Q.length;
+    if(a==='prev'){go(S.q-1)}else if(a==='nextq'){go(S.q+1,S.depth)}else if(a==='allq'){S.menu=!S.menu;renderExp()}
+    else if(a==='q'){S.menu=false;go(+b.dataset.n)}
+    else if(a==='depth'){S.depth=b.dataset.d;resetDeep();applyAll();if(S.depth==='investigate'&&S.q===1&&!S.hops){}}
+    else if(a==='lens'){openLens()}
+    else if(a==='follow'){S.hops++;S.hopOpen=S.hops-1;applyAll();var h=C.hops[S.hops-1];scrollDocTo(h.id);setTimeout(function(){var el=$('.hop[data-i="'+(S.hops-1)+'"] button');el&&drawTrace(el,h.id,'h'+(S.hops-1),true)},reduce?0:600)}
+    else if(a==='hop'){var i=+b.dataset.i;S.hopOpen=S.hopOpen===i?-1:i;renderExp();scrollDocTo(C.hops[i].id)}
+    else if(a==='concl'){var j=+b.dataset.i;S.concl=S.concl===j?-1:j;applyAll();if(S.concl>-1){var c=C.concl[j];if(c.anc[0])scrollDocTo(c.anc[0].c)}}
+    else if(a==='unk'){var id=b.dataset.id;S.unk=S.unk===id?null:id;applyAll();if(S.unk){var u=C.unk.filter(function(x){return x.id===id})[0];scrollDocTo(u.c)}}
+    else if(a==='have'){S.have[b.dataset.id]=!S.have[b.dataset.id];renderExp()}
+    else if(a==='prepare'){openPrep()}
+    else if(a==='pick'){selectClause(b.dataset.id)}}
+  function resetDeep(){S.menu=false;if(S.depth!=='investigate'){S.hops=0;S.hopOpen=-1}S.concl=-1;S.unk=null;clearTrace()}
+  function go(q,depth){var C=CASES[S.id];S.q=Math.max(0,Math.min(C.Q.length-1,q));S.depth=depth||'read';S.hops=0;S.hopOpen=-1;S.concl=-1;S.unk=null;S.menu=false;clearTrace();applyAll();scrollDocTo(S.id);expEl.scrollTop=0}
+  $('#pillars').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;if(S.screen==='prep')closePrep(true);var C=CASES[S.id];var q=C.Q.map(function(x){return x.p}).indexOf(b.dataset.p);go(q)});
+
+  /* ================= READ CLOSELY (original · extracted · interpretation) ================= */
+  var lensEl=$('#lens');
+  function wrap(text,list,fn){var ms=list.map(function(m){return {m:m,i:text.indexOf(m.p)}}).filter(function(x){return x.i>=0}).sort(function(a,b){return a.i-b.i}),out='',pos=0;ms.forEach(function(x){if(x.i<pos)return;out+=esc(text.slice(pos,x.i))+fn(x.m);pos=x.i+x.m.p.length});return out+esc(text.slice(pos))}
+  function openLens(layer){var C=CASES[S.id];if(!C)return;S.lens=true;S.layer=layer||S.layer||'orig';renderLens();lensEl.hidden=false;var b=$('.seg [aria-selected=true]',lensEl);b&&b.focus()}
+  function closeLens(){S.lens=false;lensEl.hidden=true}
+  function renderLens(){var C=CASES[S.id],cl=CLM[S.id],L=C.lens,t=cl.x,body='',foot='';
+    if(S.layer==='orig'){body=esc(t);foot=st('says','Read in full above. Nothing added.','<b>§'+S.id+' · p.'+cl.pg+'</b> · quote found verbatim in the source ✓');
+      foot=foot.replace('<p class="body">Read in full above. Nothing added.</p>','<p class="body">This is exactly what the document says. Nothing is added or removed.</p>')}
+    else if(S.layer==='ext'){body=wrap(t,L.ext,function(m){if(m.kind==='link')return '<span class="chip link" data-c="'+m.c+'" tabindex="0" role="button">'+esc(m.p)+'<small>'+m.s+'</small></span>';return '<span class="chip '+m.kind+'">'+esc(m.p)+'<small>'+(m.t?m.t+' · ':'')+m.s+'</small></span>'});
+      foot=st('read','Values read from the passage; nothing is interpreted here.','typed labels · extraction confidence high (demo)')}
+    else{body=wrap(t,L.plain,function(m){return '<span class="mk strike">'+esc(m.p)+'<span class="ins">'+esc(m.ins)+'</span></span>'});
+      foot=st('view','Each correction is our reading. The original stays visible beneath it, so you can check us.','built from §'+S.id+' · not legal advice',{conf:L.conf})}
+    lensEl.innerHTML='<div class="lv-bar"><span class="meta">§'+S.id+' · p.'+cl.pg+' · '+cl.t+'</span><div class="seg" role="tablist" aria-label="Layer">'+[['orig','Original'],['ext','Extracted'],['plain','Our reading']].map(function(x){return '<button role="tab" data-l="'+x[0]+'" aria-selected="'+(S.layer===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><button class="btn" data-close>Close ✕</button></div>'+
+      '<div class="lv-body"><div class="lv-in"><p class="lv-text'+(S.layer==='plain'?' on':'')+'" id="lvt">'+body+'</p><div class="lv-foot">'+foot+'</div><p class="lv-hint">Switch layers to move from the words, to what we read out of them, to what we think they mean.</p></div></div>';
+    $$('.seg button',lensEl).forEach(function(b){b.addEventListener('click',function(){S.layer=b.dataset.l;renderLens();var x=$('.seg [aria-selected=true]',lensEl);x&&x.focus();if(S.layer==='plain'){var tt=$('#lvt');tt.classList.remove('on');void tt.offsetWidth;setTimeout(function(){tt.classList.add('on')},40)}})});
+    $('[data-close]',lensEl).addEventListener('click',closeLens);
+    $$('.chip.link',lensEl).forEach(function(c){c.addEventListener('click',function(){var id=c.dataset.c;closeLens();S.q=1;S.depth='investigate';S.hops=0;var C2=CASES[S.id];var i=C2.hops.map(function(h){return h.id}).indexOf(id);S.hops=Math.max(1,i+1);S.hopOpen=S.hops-1;applyAll();scrollDocTo(id)})});
+    if(S.layer==='plain'){var tt=$('#lvt');tt.classList.add('on')}}
+
+  /* ================= PREPARE ================= */
+  function openPrep(){S.prevDepth=S.depth;S.screen='prep';S.menu=false;clearTrace();closeLens();$('#work').hidden=true;$('#prep').hidden=false;renderPrep();renderPillars()}
+  function closePrep(skip){S.screen='work';$('#prep').hidden=true;$('#work').hidden=false;if(!skip){applyAll();scrollDocTo(S.id)}else{renderPillars()}}
+  function renderPrep(){var C=CASES[S.id],cl=CLM[S.id],held=C.ev.filter(function(e){return e.held||S.have[e.id]}),miss=C.ev.filter(function(e){return !(e.held||S.have[e.id])});
+    var h='<div class="prep-in"><div class="prep-top"><div><h2>Prepare · '+C.pick+'</h2><p class="lead2">Tick what you already hold; the summary updates. It’s a draft for you to review. Nothing is sent anywhere.</p></div><button class="btn" id="backdoc">← Back to the document</button></div><div class="pgrid"><div class="pcard"><h3>Evidence</h3><div class="prog"><span>'+held.length+' of '+C.ev.length+' in hand</span><i><b style="width:'+(100*held.length/C.ev.length)+'%"></b></i></div>';
+    C.ev.forEach(function(e){var on=e.held||S.have[e.id];h+='<button class="ev" data-id="'+e.id+'" aria-pressed="'+(!!on)+'"'+(e.held?' disabled':'')+'><span class="bx">'+(on?'✓':'')+'</span><span><b>'+e.n+'</b><small>'+e.s+' · settles: '+e.why+'</small></span></button>'});
+    h+='<details class="routes" style="margin-top:var(--s4)"><summary>Possible routes you might consider (illustrative)</summary>'+st('rule','<b>1 · Ask the insurer to explain, in writing.</b> '+C.routes,'time limits and conditions not loaded · check your policy and the insurer’s own site',{tag:'Rule indicates · illustrative'})+st('rule','<b>2 · Use the insurer’s grievance process</b> if the answer is unclear or unsatisfactory.','illustrative · channel details unverified',{tag:'Rule indicates · illustrative'})+st('rule','<b>3 · An independent official route</b> may exist beyond the insurer. None is named or cited here.','no source loaded · confirm on the official site',{tag:'Rule indicates · illustrative'})+'</details></div>'+
+      '<div class="pcard pack"><h3>Draft summary</h3><span class="dr">Draft · not submitted</span><h4>Issue summary — §'+S.id+' '+cl.t.toLowerCase()+'</h4><h5>What the policy says (verbatim)</h5><ul><li>“'+esc(cl.x)+'” — §'+S.id+', p.'+cl.pg+'</li></ul><h5>What we think it means (our reading)</h5><ul><li>'+C.sum+' <i>Not legal advice.</i></li></ul><h5>Evidence in hand</h5><ul>'+held.map(function(e){return '<li>'+e.n+'</li>'}).join('')+'</ul><h5>Still missing</h5><ul>'+(miss.length?miss.map(function(e){return '<li>'+e.n+' — settles: '+e.why+'</li>'}).join(''):'<li>Nothing on this list.</li>')+'</ul><p class="yours">In the real product you would review and edit this, then submit it yourself on the official site. We never file for you, and nothing here is a legal determination.</p></div></div></div>';
+    $('#prep').innerHTML=h;$('#backdoc').addEventListener('click',function(){closePrep()});
+    $$('.ev',$('#prep')).forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;S.have[b.dataset.id]=!S.have[b.dataset.id];renderPrep()})})}
+
+  /* ================= boot, theme, type, threshold ================= */
+  $('#openDoc').addEventListener('click',function(){enter(false)});
+  function enter(fromHero){S.screen='work';$('#library').hidden=true;$('#work').hidden=false;S.q=0;S.depth='read';applyAll();scrollDocTo(S.id);
+    if(fromHero&&!reduce){var o=document.createElement('div');o.id='threshold';o.innerHTML='<p>Claims arising from a Pre-existing Disease are not payable until <span class="c">thirty-six (36) continuous months</span> of coverage have elapsed from the Policy Start Date.</p>';document.body.appendChild(o);
+      setTimeout(function(){var t=$('.txt',clEl['4.2']).getBoundingClientRect();var kf=[{clipPath:'inset(0 0 0 0)',opacity:1},{clipPath:'inset('+t.top+'px '+(innerWidth-t.right)+'px '+(innerHeight-t.bottom)+'px '+t.left+'px)',opacity:1,offset:.85},{clipPath:'inset('+t.top+'px '+(innerWidth-t.right)+'px '+(innerHeight-t.bottom)+'px '+t.left+'px)',opacity:0}];
+        var a=o.animate(kf,{duration:1100,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});a.onfinish=function(){o.remove()};setTimeout(function(){o.remove()},1400)},900)}}
+  function setTheme(t){root.dataset.theme=t;$('#theme').textContent='Desk: '+t}
+  $('#theme').addEventListener('click',function(){var n=root.dataset.theme==='light'?'dark':'light';if(window.FP)FP.set({theme:n});else setTheme(n)});
+  function setLang(l){LANG=l;root.lang=l==='hi'?'hi':'en';$$('#typesw [data-l]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});if(S.screen==='work'){applyAll()}else renderPillars()}
+  
+  function setType(tp){root.dataset.type=tp;$$('#typesw [data-t]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===tp)});if(document.fonts)document.fonts.ready.then(function(){updateGutter()});setTimeout(updateGutter,300)}
+  $$('#typesw button').forEach(function(b){b.addEventListener('click',function(){setType(b.dataset.t)})});
+  var fp=window.FP?FP.prefs():{theme:'light',type:'p3',lang:'en'};setTheme(fp.theme);setType(fp.type);setLang(fp.lang);document.addEventListener('fp:prefs',function(e){setTheme(e.detail.theme);setType(e.detail.type);setLang(e.detail.lang)});
+  
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){$('#backchip').hidden=e.isIntersecting||S.screen!=='work'||!CASES[S.id]})},{root:docscroll,threshold:0});
+  CL.forEach(function(c){io.observe(clEl[c.id])});
+  var bc=$('#backchip');bc.addEventListener('click',function(){scrollDocTo(S.id)});
+  new MutationObserver(function(){}).observe(doc,{childList:true});
+  /* the selected clause drives the chip: observe it specifically */
+  var selObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target.classList.contains('sel'))bc.hidden=e.isIntersecting||S.screen!=='work'})},{root:docscroll,threshold:0});
+  io.disconnect();CL.forEach(function(c){selObs.observe(clEl[c.id])});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){if(S.lens)closeLens();else if(S.menu){S.menu=false;renderExp()}else if(S.screen==='work'&&S.depth!=='read'){S.depth='read';resetDeep();applyAll()}}});
+  if(param('from')==='hero'){enter(true)}else if(param('open')==='1'){enter(false)}
+  if(param('q')&&S.screen==='work'){go(+param('q'),param('d')||'read')}
+  if(param('hops')&&S.screen==='work'){S.hops=Math.min(+param('hops'),CASES[S.id].hops.length);S.hopOpen=S.hops-1;applyAll()}
+  if(param('case')==='8.1'&&S.screen==='work'){selectClause('8.1')}
+  if(param('lens')&&S.screen==='work'){openLens(param('lens'))}
+  if(param('prep')==='1'&&S.screen==='work'){openPrep()}
+})();
+</script>
+</body>
+</html>

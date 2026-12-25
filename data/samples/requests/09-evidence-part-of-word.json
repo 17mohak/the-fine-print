@@ -1,0 +1,10 @@
+{
+  "name": "09-evidence-part-of-word",
+  "endpoint": "/algo/evidence-check",
+  "description": "\"covered for 130 days\" occurs only inside \"uncovered for 130 days\": BOUNDARY_NOT_ESTABLISHED, never verified.",
+  "expectedStatus": 200,
+  "request": {
+    "sourceText": "4.4 Exclusions. Pre-existing conditions are uncovered for 130 days.",
+    "claimedQuotation": "covered for 130 days"
+  }
+}

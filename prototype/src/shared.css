@@ -1,0 +1,104 @@
+/* THE FINE PRINT — refined direction: tokens + provenance components (inlined into every page by build.mjs)
+   Exploration only. System fonts stand in for the production faces named in 03-system.html. */
+:root{
+  /* ---- colour: ivory / graphite / vermilion (+ two neutrals the provenance language needs) ---- */
+  --ivory:#f2f0e8; --ivory-2:#e8e4d6; --ivory-3:#d9d4c2; --paper:#faf8f1;
+  --graphite:#1a2023; --graphite-2:#4a545a; --graphite-3:#7d878c; --graphite-4:#b6bcbe;
+  --vermilion:#e2431b;            /* the platform's pen: marks, lines, attention (never body text) */
+  --pen:#a82d10;                  /* vermilion dark enough for text on ivory (6.0:1) */
+  --pen-wash:rgba(226,67,27,.10);
+  --clip:#dde3e2; --clip-edge:#9aa7a6;   /* "other paper": external sources */
+  /* ---- type ---- */
+  --display:"Bodoni MT Black","Bodoni 72 Black","Didot","Playfair Display",Georgia,serif;
+  --serif:"Sitka Text","Newsreader","Palatino Linotype",Georgia,serif;
+  --sans:"Bahnschrift","Barlow Semi Condensed","DIN Alternate","Segoe UI",Arial,sans-serif;
+  --mono:"Cascadia Mono","IBM Plex Mono",Consolas,ui-monospace,monospace;
+  --hand:"Segoe Script","Bradley Hand","Lucida Handwriting",cursive;
+  /* ---- space (4-pt base) ---- */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --hair:1px solid rgba(26,32,35,.22);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--graphite);font:17px/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+button{font:inherit;color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--graphite);color:var(--ivory);padding:8px 12px;z-index:99}.skip:focus{left:8px}
+.lbl{font:600 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.meta{font:500 11.5px/1.45 var(--mono);letter-spacing:.01em;color:var(--graphite-2)}
+.demo-flag{font:700 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--vermilion);color:var(--pen);padding:5px 8px;white-space:nowrap}
+
+/* ---- wordmark: Bodoni black + the insertion caret that says "something is missing here" ---- */
+.mark{display:inline-flex;align-items:baseline;gap:.28em;font:900 22px/1 var(--display);letter-spacing:-.01em;color:inherit;text-decoration:none;position:relative;white-space:nowrap}
+.mark i{position:absolute;left:calc(50% + .45em);bottom:-.38em;width:.36em;height:.36em;border-left:2.5px solid var(--vermilion);border-top:2.5px solid var(--vermilion);transform:rotate(45deg) translate(0,.02em);font-size:inherit}
+
+/* =====================  THE FIVE KINDS — "hands" and "stocks"  =====================
+   Never colour alone. Each kind differs in typeface, ground, rule and glyph; kinds are never mixed in one block.
+     says   PRINT      graphite roman on paper, solid left rule, bookmark-tab label
+     read   TYPED      mono tabular value on a label strip, anchor glyph
+     rule   CLIPPING   other paper stock (cool grey), perforated edge, DIN sans, seal slot (dashed = unverified)
+     view   PEN        italic serif in pen-red, vermilion tick rule, confidence ticks
+     told   PENCIL     grey serif in soft brackets, graphite wash
+     unk    WHITE-OUT  hatched ground, dashed outline, lacuna sign
+*/
+.st{position:relative;margin:0 0 var(--s3);padding:10px 14px 11px 16px;font-size:var(--fs-st,16px);line-height:1.5}
+.st .tag{display:inline-flex;align-items:center;gap:6px;font:var(--w-tag,700) var(--fs-tag,10px)/1 var(--sans);letter-spacing:var(--ls-tag,.14em);text-transform:var(--tt-tag,uppercase);margin:0 0 7px}
+.st .body{margin:0}
+.st .src{display:block;margin-top:7px;font:500 10.5px/1.4 var(--mono);color:var(--graphite-2);letter-spacing:.01em}
+.st .src b{font-weight:600;color:var(--graphite)}
+.st-says{border-left:3px solid var(--graphite);background:var(--paper)}
+.st-says .tag{background:var(--graphite);color:var(--ivory);padding:3px 7px 3px 6px}
+.st-says .body{font-style:normal}
+.st-says .body::before{content:"“";margin-right:1px}.st-says .body::after{content:"”"}
+.st-read{background:var(--ivory-2);border:1px solid var(--graphite-3);border-left:5px dotted var(--graphite)}
+.st-read .tag{border:1px solid var(--graphite);padding:2px 6px;font-family:var(--mono);font-weight:600;letter-spacing:.06em}
+.st-read .tag::before{content:"⌖";font-size:12px}
+.st-read .body{font:500 var(--fs-read,14px)/1.5 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.st-rule{--t:7px;background:var(--clip);border-top:3px double var(--graphite-2);padding:12px 14px calc(var(--t) + 12px) 16px;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--t)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--t)*2) var(--t) repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--t)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--t)*2) var(--t) repeat-x}
+.st-rule .tag{color:var(--graphite-2)}
+.st-rule .body{font:400 var(--fs-rule,14.5px)/1.45 var(--sans)}
+.st-rule .seal{position:absolute;right:10px;top:9px;display:flex;gap:6px;align-items:center;font:600 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--graphite-2)}
+.st-rule .seal svg{width:22px;height:22px}
+.st-view{border-left:2px solid var(--vermilion)}
+.st-view .tag{color:var(--pen)}
+.st-view .tag::before{content:"";width:7px;height:7px;border-left:2px solid var(--vermilion);border-top:2px solid var(--vermilion);transform:rotate(45deg) translate(1px,2px)}
+.st-view .body{font-style:italic;color:var(--pen)}
+.st-view .src{color:var(--pen)}
+.conf{display:inline-flex;gap:2px;margin-left:8px;vertical-align:1px}.conf i{width:12px;height:4px;background:transparent;border:1px solid var(--vermilion)}.conf i.f{background:var(--vermilion)}
+.st-told{background:rgba(26,32,35,.055);border-radius:3px;padding-left:20px}
+.st-told .tag{color:var(--graphite-2)}
+.st-told .body{color:var(--graphite-2)}
+.st-told .body::before{content:"(";font-size:1.5em;line-height:.6;margin-right:3px;color:var(--graphite-3);vertical-align:-1px}
+.st-told .body::after{content:")";font-size:1.5em;line-height:.6;margin-left:3px;color:var(--graphite-3);vertical-align:-1px}
+.st-unk{background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(26,32,35,.085) 6px 7px);border:1.5px dashed var(--graphite-2)}
+.st-unk .tag::before{content:"[ … ]";font:600 10px var(--mono);letter-spacing:0}
+.st-unk .body{font-style:italic}
+
+/* ---- line language for relationships (same everywhere) ---- */
+.ln{display:inline-block;width:38px;height:0;border-top:2.5px solid var(--graphite);vertical-align:middle}
+.ln.dash{border-top-style:dashed}.ln.dot{border-top-style:dotted;border-top-width:3px}
+.ln.gap{border-top:2.5px dotted var(--graphite-3)}
+.ln.gap::after{content:"";}
+.hatch{background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(26,32,35,.2) 5px 6px)}
+.vm{color:var(--pen)}
+
+/* ---- proof marks (CSS-only so they can be cloned into the loupe); activate with an ancestor .on ---- */
+.mk{position:relative}
+.mk.strike{background:linear-gradient(var(--vermilion),var(--vermilion)) 0 56%/0 2px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .5s var(--ease)}
+.on .mk.strike{background-size:100% 2px}
+.mk.ul{text-decoration:underline wavy transparent;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:text-decoration-color .4s}
+.on .mk.ul{text-decoration-color:var(--vermilion)}
+.mk.circ{display:inline-block;white-space:nowrap}
+.mk.circ::after{content:"";position:absolute;inset:3px -9px 3px -9px;border:2px solid var(--vermilion);border-radius:50%;clip-path:inset(-4px 100% -4px -4px);transition:clip-path .7s .1s var(--ease)}
+.on .mk.circ::after{clip-path:inset(-4px)}
+.mk .ins{position:absolute;left:0;bottom:100%;margin-bottom:.12em;white-space:nowrap;font:400 12px/1 var(--hand);color:var(--vermilion);opacity:0;transform:translateY(4px);transition:opacity .35s .3s,transform .35s .3s var(--ease)}
+.on .mk .ins{opacity:1;transform:none}
+.mk.caret{display:inline-block;width:0;vertical-align:baseline}
+.mk.caret::before{content:"";position:absolute;left:-4px;bottom:-1px;width:8px;height:8px;border-left:2px solid var(--vermilion);border-top:2px solid var(--vermilion);transform:rotate(45deg);opacity:0;transition:opacity .3s}
+.on .mk.caret::before{opacity:1}
+.mk .ins.r{left:auto;right:-10px}
+.on 
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

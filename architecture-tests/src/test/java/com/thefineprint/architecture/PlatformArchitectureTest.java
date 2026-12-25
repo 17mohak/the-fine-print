@@ -30,8 +30,8 @@ class PlatformArchitectureTest {
     }
 
     @Test
-    void platformDoesNotDependOnCia() {
-        BoundaryRules.platformMustNotDependOnCia(ROOT).check(classes);
+    void platformDoesNotDependOnLab() {
+        BoundaryRules.platformMustNotDependOnLab(ROOT).check(classes);
     }
 
     @Test
@@ -60,8 +60,8 @@ class PlatformArchitectureTest {
     }
 
     @Test
-    void noCiaClassesOnThePlatformClasspath() {
+    void noLabClassesOnThePlatformClasspath() {
         assertThat(classes.stream().map(c -> c.getPackageName()))
-                .noneMatch(p -> p.startsWith(ROOT + ".cia"));
+                .noneMatch(p -> p.startsWith(ROOT + ".lab"));
     }
 }

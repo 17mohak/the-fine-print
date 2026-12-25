@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE FINE PRINT — Refined direction · 02 Workspace: an investigation unfolding (design exploration, synthetic)</title>
+<!-- STAGE 2b DESIGN EXPLORATION — not the product. Self-contained; no network. Built from src/ by build.mjs.
+     Synthetic people, insurer, policy and figures. Every analysis shown is a STATIC demonstration, not live analysis.
+     No external rule text is cited; the "rule" kind is shown only as an unverified placeholder. -->
+<style>
+/*@shared*/
+
+/* ================= workspace layer: focused, analytical, immersive ================= */
+html,body{height:100%}
+body{background:var(--graphite);color:var(--ivory);overflow:hidden;font-size:16px}
+.top{height:58px;display:flex;align-items:center;gap:var(--s5);padding:0 var(--s5);border-bottom:1px solid #394247}
+.top .mark{color:var(--ivory);font-size:19px}
+.top .case{font:500 11px/1.35 var(--mono);color:#b9bdb9;letter-spacing:.02em;max-width:230px}
+.top .case b{display:block;color:var(--ivory);font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.life{flex:1;display:flex;align-items:stretch;justify-content:center;gap:var(--s4);min-width:0}
+.grp{display:flex;flex-direction:column;align-items:center;gap:5px}
+.grp .nm{font:700 10px/1 var(--sans);letter-spacing:.2em;color:#8d9699;text-transform:uppercase;transition:color .3s}
+.grp.cur .nm{color:var(--ivory)}
+.dots{display:flex;align-items:center;gap:0}
+.dot{width:26px;height:26px;border-radius:50%;border:1.5px solid #6d777b;background:transparent;color:#aab0b0;font:600 11px var(--mono);cursor:pointer;position:relative;display:grid;place-items:center;transition:all .3s var(--ease)}
+.dot+.dot{margin-left:14px}.dot+.dot::before{content:"";position:absolute;right:100%;top:50%;width:14px;border-top:2px solid #4a545a}
+.dot.seen{background:var(--vermilion);border-color:var(--vermilion);color:var(--graphite)}
+.dot.seen+.dot::before,.dot.cur::before{border-top-color:var(--vermilion)}
+.dot.cur{background:var(--ivory);border-color:var(--ivory);color:var(--graphite);transform:scale(1.18)}
+.grp+.grp{padding-left:var(--s4);border-left:1px solid #394247}
+.top .back{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ivory);text-decoration:none;border-bottom:2px solid var(--vermilion);padding:4px 0;white-space:nowrap}
+.top .demo-flag{color:#ffb39e;border-color:#ffb39e}
+
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,480px);gap:var(--s5);padding:var(--s5);height:calc(100vh - 58px)}
+.pane{position:relative;min-height:0;display:flex;flex-direction:column;border:1px solid #000}
+.pagepane{background:var(--paper);color:var(--graphite)}
+.trail{background:var(--ivory-2);color:var(--graphite)}
+.scroll{overflow:auto;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:var(--graphite-3) transparent}
+.phd{display:flex;flex-wrap:wrap;gap:6px var(--s4);justify-content:space-between;align-items:center;padding:10px var(--s5);border-bottom:1.5px solid var(--graphite);background:var(--paper);z-index:3}
+.phd .meta b{color:var(--graphite)}
+.worth{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.worth button{font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;background:none;border:1.5px solid var(--graphite);padding:6px 9px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.worth button[aria-pressed=true]{background:var(--graphite);color:var(--ivory)}
+.worth button i{width:6px;height:6px;border-left:2px solid var(--vermilion);border-top:2px solid var(--vermilion);transform:rotate(45deg) translateY(2px)}
+.pinbar{position:absolute;left:0;right:0;top:46px;z-index:4;background:var(--graphite);color:var(--ivory);font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:7px var(--s5);display:flex;justify-content:space-between;align-items:center;transform:translateY(-120%);transition:transform .3s var(--ease)}
+.pinbar.on{transform:none}
+.pinbar button{font:inherit;letter-spacing:inherit;background:none;border:0;color:#ffb39e;cursor:pointer;text-decoration:underline}
+.page{position:relative;padding:var(--s4) var(--s6) 120px 84px}
+#gutter{position:absolute;left:0;top:0;width:84px;height:100%;overflow:visible;pointer-events:none}
+.cl{position:relative;border-top:1px solid rgba(26,32,35,.22);padding:var(--s3) 0 0;transition:background .5s}
+.cl:first-child{border-top:0}
+.cl .hd{display:flex;align-items:baseline;gap:var(--s3);width:100%;background:none;border:0;padding:2px 0 var(--s2);text-align:left;cursor:default}
+.cl .num{font:700 12px var(--mono);color:var(--graphite-2);min-width:42px}
+.cl h3{margin:0;font:700 12.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;flex:1}
+.cl .pg{font:500 10.5px var(--mono);color:var(--graphite-2)}
+.cl .rflag{font:italic 600 12px var(--serif);color:var(--pen);display:none;align-items:center;gap:6px;white-space:nowrap}
+.cl.rel .rflag{display:inline-flex}
+.cl .rflag .ln{width:20px}
+.cl .wl{font:700 9.5px var(--sans);letter-spacing:.12em;color:var(--pen);text-transform:uppercase;display:none;align-items:center;gap:5px}
+.cl.worthy:not(.focus) .wl{display:inline-flex}
+.cl .wl i{width:6px;height:6px;border-left:2px solid var(--vermilion);border-top:2px solid var(--vermilion);transform:rotate(45deg) translateY(2px)}
+.cl .txw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .38s var(--ease)}
+.cl .txw>div{overflow:hidden}
+.cl .txt{margin:0 0 var(--s4);font-size:17.5px;line-height:1.62;max-width:60ch;transition:opacity .3s}
+.cl.folded{background:var(--ivory-2);background-image:linear-gradient(180deg,rgba(26,32,35,.09),transparent 6px);cursor:pointer}
+.cl.folded .txw{grid-template-rows:0fr}.cl.folded .txt{opacity:0}
+.cl.folded .hd{color:var(--graphite-2);cursor:pointer}.cl.folded .hd::after{content:"unfold ▾";font:500 10px var(--mono);color:var(--graphite-3)}
+.cl.focus{background:var(--pen-wash)}
+.cl.focus .num{color:var(--pen)}
+.cl.pulse{animation:pulse 1.3s var(--ease)}
+@keyframes pulse{0%{background:rgba(226,67,27,.34)}100%{background:transparent}}
+.cl.focus.pulse{animation:pulsef 1.3s var(--ease)}@keyframes pulsef{0%{background:rgba(226,67,27,.34)}100%{background:var(--pen-wash)}}
+.cl mark{background:linear-gradient(transparent 8%,rgba(226,67,27,.22) 8% 94%,transparent 94%);color:inherit;border-bottom:2px solid var(--vermilion);padding:0 1px}
+.cl mark.rl{background:linear-gradient(transparent 8%,rgba(26,32,35,.1) 8% 94%,transparent 94%);border-bottom:2px solid var(--graphite)}
+.cl mark.fl{background:rgba(226,67,27,.4)}
+.cl sup.anc{display:none;font:700 10px var(--mono);color:#fff;background:var(--vermilion);border-radius:50%;width:15px;height:15px;place-items:center;vertical-align:5px;margin-left:2px;line-height:1}
+.page.anc sup.anc{display:inline-grid}
+.lacs{display:none;margin:0 0 var(--s4);max-width:60ch}
+.page.lac .lacs.has{display:block}
+.lacs .st{margin:0;padding:7px 10px;font-size:14px;font-style:italic}
+.lacs .st::before{content:"⌃";position:absolute;left:-18px;top:5px;font:700 16px var(--mono);color:var(--vermilion);font-style:normal}
+.lacs .st{position:relative}
+
+/* ---- the trail: the investigation itself ---- */
+.thd{padding:12px var(--s5);border-bottom:1.5px solid var(--graphite);display:flex;justify-content:space-between;align-items:center;gap:var(--s3)}
+.thd .q{font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.thd select{font:600 12px var(--sans);background:var(--paper);border:1.5px solid var(--graphite);padding:6px 8px;color:var(--graphite)}
+.inkkey{border-bottom:1px solid rgba(26,32,35,.22);padding:0 var(--s5)}
+.inkkey summary{cursor:pointer;font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:9px 0;color:var(--graphite-2);list-style:none}
+.inkkey summary::before{content:"▸ "}.inkkey[open] summary::before{content:"▾ "}
+.inkkey .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:0 0 var(--s3);font:500 11px/1.4 var(--mono);color:var(--graphite-2)}
+.inkkey b{font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--graphite);display:block}
+ol.steps{list-style:none;margin:0;padding:var(--s4) var(--s5) var(--s7)}
+.step{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:var(--s3)}
+.step .rail{position:relative;display:flex;flex-direction:column;align-items:center}
+.step .num2{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--graphite-3);background:var(--ivory-2);font:700 12px var(--mono);display:grid;place-items:center;color:var(--graphite-2);z-index:1;transition:all .3s var(--ease)}
+.step .line{flex:1;width:0;border-left:2.5px solid var(--graphite-4);margin:2px 0;transition:border-color .4s}
+.step[data-cert=doc] .line{border-left-style:solid}.step[data-cert=read] .line{border-left-style:dashed}.step[data-cert=unk] .line{border-left-style:dotted}
+.step:last-child .line{display:none}
+.step.seen .num2{background:var(--vermilion);border-color:var(--vermilion);color:#fff}
+.step.seen .line{border-left-color:var(--vermilion)}
+.step.open .num2{background:var(--graphite);border-color:var(--graphite);color:var(--ivory);transform:scale(1.12)}
+.step .hd2{display:block;width:100%;text-align:left;background:none;border:0;padding:3px 0 var(--s2);cursor:pointer}
+.step .stg{display:block;font:700 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--graphite-3);margin-bottom:4px}
+.step.open .stg{color:var(--pen)}
+.step .qq{display:block;font:400 21px/1.2 var(--display);letter-spacing:-.01em}
+.step:not(.open):not(.seen) .qq{color:var(--graphite-2);font-size:18px}
+.step .sm{display:block;font:italic 400 14px/1.4 var(--serif);color:var(--graphite-2);margin-top:3px}
+.step.open .sm{display:none}.step:not(.seen) .sm{display:none}
+.step .bw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.step.open .bw{grid-template-rows:1fr}
+.step .bw>div{overflow:hidden}
+.step .bd{padding:var(--s2) 0 var(--s6)}
+.step.open .bd>*{animation:rise .45s var(--ease) both}
+.step.open .bd>*:nth-child(2){animation-delay:.07s}.step.open .bd>*:nth-child(3){animation-delay:.14s}.step.open .bd>*:nth-child(4){animation-delay:.21s}.step.open .bd>*:nth-child(5){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.bd p.lead{font-size:15.5px;margin:0 0 var(--s3);color:var(--graphite-2)}
+.bd .show{font:600 10.5px var(--mono);background:none;border:0;border-bottom:1px solid var(--vermilion);color:var(--pen);cursor:pointer;padding:0;margin-left:4px}
+.st[data-c]{cursor:pointer}.st[data-c]:hover{outline:1.5px solid var(--graphite)}
+.st.sm2{padding:7px 10px 8px 12px;margin-bottom:var(--s2)}.st.sm2 .body{font-size:14.5px}
+/* step 2: relation rows */
+.rr{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--graphite-3);padding:10px 12px;margin:0 0 var(--s3);cursor:pointer}
+.rr:hover{border-color:var(--graphite)}
+.rr .t{display:flex;gap:var(--s3);align-items:center;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.rr .t .ln{width:34px}
+.rr .t em{font-style:italic;font:italic 600 13px var(--serif);text-transform:none;letter-spacing:0;color:var(--pen)}
+.rr p{margin:0;font-size:15px;line-height:1.45}
+.key2{display:flex;gap:var(--s4);flex-wrap:wrap;font:500 10.5px var(--mono);color:var(--graphite-2);margin:0 0 var(--s3)}
+.key2 span{display:inline-flex;gap:6px;align-items:center}.key2 .ln{width:26px}
+/* step 3: chain */
+.chain .op{display:flex;align-items:center;gap:var(--s2);margin:-3px 0;height:30px;padding-left:14px}
+.chain .op::before{content:"";align-self:stretch;border-left:2.5px dotted var(--vermilion)}
+.chain .op.q::before{border-left-color:var(--graphite-3)}
+.chain .op span{font:700 10px var(--mono);letter-spacing:.14em;color:var(--pen);background:var(--ivory-2);padding:0 4px}
+.chain .op.q span{color:var(--graphite-2)}
+.chain .op i{font:italic 12px var(--serif);color:var(--graphite-2)}
+/* step 4: timeline + calculator */
+.tl{background:var(--paper);border:1px solid var(--graphite-3);padding:10px 10px 4px;margin-bottom:var(--s3)}
+.tl svg{width:100%;height:auto;display:block}
+.tl text{font-family:var(--mono)}
+.tl .bar{transition:all .7s var(--ease)}
+.sw{display:flex;align-items:center;gap:var(--s3);font:600 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;background:none;border:1.5px solid var(--graphite);padding:7px 10px;cursor:pointer;margin:0 0 var(--s3)}
+.sw .tk{width:28px;height:14px;border:1.5px solid var(--graphite);position:relative}.sw .tk::after{content:"";position:absolute;left:1px;top:1px;width:9px;height:9px;background:var(--graphite);transition:.25s}
+.sw[aria-pressed=true]{border-color:var(--vermilion);color:var(--pen)}.sw[aria-pressed=true] .tk{border-color:var(--vermilion)}.sw[aria-pressed=true] .tk::after{left:15px;background:var(--vermilion)}
+.calc{background:var(--paper);border:1px solid var(--graphite-3);padding:12px 14px 14px;margin-bottom:var(--s3)}
+.calc label{display:flex;justify-content:space-between;font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:var(--s2) 0 2px}
+.calc label output{font:700 13px var(--mono);letter-spacing:0;text-transform:none;color:var(--pen)}
+.calc input[type=range]{width:100%;accent-color:var(--vermilion)}
+.bill{height:34px;border:1.5px solid var(--graphite);display:flex;margin:var(--s3) 0 6px;background:var(--paper)}
+.bill i{display:block;height:100%;transition:width .35s var(--ease)}
+.bill .pay{background:var(--graphite)}.bill .cut{background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(226,67,27,.7) 5px 6px);border-left:1.5px solid var(--vermilion)}
+.calc .res{display:flex;justify-content:space-between;font:600 12px var(--mono);gap:var(--s3);flex-wrap:wrap}
+.calc .res b{color:var(--pen)}
+.calc .note{font:italic 13px var(--serif);color:var(--graphite-2);margin:var(--s2) 0 0}
+/* step 5: conclusions */
+.cn{background:var(--paper);border:1px solid var(--graphite-3);margin:0 0 var(--s3);padding:12px 14px 12px}
+.cn .c{font:400 16px/1.4 var(--serif);margin:0 0 var(--s2)}
+.cn .sup{display:flex;gap:var(--s2);align-items:baseline;font:500 11.5px/1.4 var(--mono);padding:4px 0 4px 18px;position:relative;cursor:pointer;background:none;border:0;text-align:left;width:100%}
+.cn .sup::before{content:"";position:absolute;left:3px;top:-2px;bottom:50%;width:10px;border-left:2.5px dotted var(--vermilion);border-bottom:2.5px dotted var(--vermilion)}
+.cn .an{font:700 10px var(--mono);color:#fff;background:var(--vermilion);border-radius:50%;width:15px;height:15px;display:inline-grid;place-items:center;flex:none}
+.cn .sup:hover{background:rgba(26,32,35,.05)}
+.cn .sup .k{font:700 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:2px 5px;white-space:nowrap}
+.k-says{background:var(--graphite);color:var(--ivory)}.k-read{border:1px solid var(--graphite)}.k-view{color:var(--pen);border:1px solid var(--vermilion);font-style:italic}.k-told{background:rgba(26,32,35,.1);color:var(--graphite-2);border-radius:8px}.k-unk{border:1px dashed var(--graphite-2)}
+.cn .v{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2);font:700 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.cn.ok .v{color:var(--graphite)}.cn.cond .v{color:var(--pen)}.cn.no{border:1.5px dashed var(--graphite-2);background:repeating-linear-gradient(-45deg,var(--paper) 0 6px,rgba(26,32,35,.07) 6px 7px)}.cn.no .v{color:var(--pen)}
+.tick{width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;display:inline-grid;place-items:center;font-size:10px;line-height:1}
+.cn.cond .tick{border-style:dashed}
+/* step 6/7 */
+.ui{margin:0 0 var(--s3)}
+.ui .why{display:block;font:500 11px/1.45 var(--mono);color:var(--graphite-2);margin-top:6px}
+.ui .why b{color:var(--pen)}
+.chk{display:grid;grid-template-columns:22px 1fr;gap:var(--s3);width:100%;background:var(--paper);border:1px solid var(--graphite-3);padding:9px 12px;margin:0 0 var(--s2);cursor:pointer;text-align:left;align-items:start}
+.chk .bx{width:18px;height:18px;border:2px solid var(--graphite);margin-top:2px;display:grid;place-items:center;font:700 12px var(--mono);color:var(--ivory);background:var(--paper)}
+.chk[aria-pressed=true] .bx{background:var(--graphite)}
+.chk:not([aria-pressed=true]){border-style:dashed}
+.chk b{display:block;font:600 15px/1.3 var(--serif)}.chk small{display:block;font:500 10.5px/1.4 var(--mono);color:var(--graphite-2);margin-top:2px}
+.prog{font:600 11px var(--mono);letter-spacing:.04em;margin:0 0 var(--s3);display:flex;gap:var(--s3);align-items:center}
+.prog i{flex:1;height:5px;border:1px solid var(--graphite);position:relative}.prog i b{position:absolute;left:0;top:0;bottom:0;background:var(--graphite);transition:width .35s var(--ease)}
+.btn{font:700 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--graphite);color:var(--ivory);border:0;padding:13px 16px;cursor:pointer;width:100%;text-align:left}
+.btn:hover{background:var(--pen)}
+.pack{margin-top:var(--s3);background:var(--paper);border:1.5px solid var(--graphite);padding:14px 16px;font-size:15px;position:relative}
+.pack h4{margin:0 0 4px;font:400 20px/1.2 var(--display)}
+.pack .dr{font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pen);border:1.5px solid var(--vermilion);display:inline-block;padding:3px 6px;margin-bottom:8px}
+.pack h5{font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:12px 0 3px}
+.pack ul{margin:0;padding-left:18px}.pack li{margin:2px 0}
+.pack .yours{font:italic 14px var(--serif);color:var(--graphite-2);border-top:1px dashed var(--graphite-3);margin-top:12px;padding-top:8px}
+.nextbar{display:flex;justify-content:space-between;gap:var(--s3);padding:10px var(--s5);border-top:1.5px solid var(--graphite);background:var(--ivory-2)}
+.nextbar button{font:700 11.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--graphite);background:none;padding:11px 14px;cursor:pointer}
+.nextbar button.go{background:var(--graphite);color:var(--ivory);flex:1;text-align:left;display:flex;justify-content:space-between;gap:var(--s3)}
+.nextbar button.go:hover{background:var(--pen);border-color:var(--pen)}
+.nextbar button[disabled]{opacity:.35;cursor:default}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ivory);color:var(--graphite);font:600 12px var(--sans);letter-spacing:.06em;padding:10px 14px;border-left:4px solid var(--vermilion);opacity:0;transition:all .3s var(--ease);z-index:80;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#threshold{position:fixed;inset:0;z-index:70;background:var(--ivory);color:var(--graphite);display:grid;place-items:center;padding:var(--s7)}
+#threshold p{max-width:22ch;margin:0;font:400 clamp(30px,4.6vw,66px)/1.12 var(--serif);letter-spacing:-.015em}
+#threshold .c{position:relative;display:inline-block}
+#threshold .c::after{content:"";position:absolute;inset:-2px -12px;border:3px solid var(--vermilion);border-radius:50%}
+
+@media (max-width:1000px){
+  body{overflow:auto}html,body{height:auto}
+  .top{flex-wrap:wrap;height:auto;padding:10px var(--s4);position:sticky;top:0;z-index:30;background:var(--graphite)}.top .case{display:none}
+  .desk{display:block;height:auto;padding:0}
+  .pagepane{position:sticky;top:96px;z-index:20;height:42vh;border-width:0 0 2px}
+  .trail{border-width:0}
+  .page{padding-left:64px;padding-right:var(--s4)}#gutter{width:64px}
+  .nextbar{position:sticky;bottom:0}
+  .dot{width:22px;height:22px;font-size:10px}.dot+.dot{margin-left:8px}.dot+.dot::before{width:8px}.top .back{display:none}
+}
+@media (max-width:560px){.top .demo-flag{display:none}.grp .nm{font-size:8.5px;letter-spacing:.1em}.grp+.grp{padding-left:var(--s2)}.pagepane{top:92px;height:38vh}}
+</style>
+</head>
+<body>
+<a class="skip" href="#trail">Skip to the investigation</a>
+<header class="top">
+  <a class="mark" href="01-public.html" aria-label="The Fine Print — back to the publication">The Fine<span> Print</span><i aria-hidden="true"></i></a>
+  <div class="case"><b>Case file · Aarogya Select</b>Asha Rao (synthetic) · Kaveri Assure (synthetic)</div>
+  <nav class="life" id="life" aria-label="Where you are in the investigation"></nav>
+  <span class="demo-flag">Demonstration · static example</span>
+  <a class="back" href="01-public.html">← Publication</a>
+</header>
+
+<main class="desk" id="desk">
+  <section class="pane pagepane" aria-label="The policy document">
+    <div class="phd">
+      <span class="meta"><b>Policy wording</b> · pages held 9, 11, 14, 15, 17, 18, 22 of 42 · <b>Schedule (p.2) not uploaded</b></span>
+      <div class="worth" id="worth" role="group" aria-label="Passages worth a look"><span class="lbl" style="color:var(--graphite-2)">Worth a look</span></div>
+    </div>
+    <div class="pinbar" id="pinbar"><span id="pintxt"></span><button id="pinjump">Back to the passage ↑</button></div>
+    <div class="scroll" id="pscroll"><div class="page" id="page"><svg id="gutter" aria-hidden="true"></svg><div id="clauses"></div></div></div>
+  </section>
+
+  <aside class="pane trail" id="trail" aria-label="The investigation">
+    <div class="thd"><span class="q" id="thq">Investigating</span>
+      <label class="lbl" style="display:flex;gap:8px;align-items:center">Passage <select id="pick" aria-label="Choose passage to investigate"></select></label></div>
+    <details class="inkkey"><summary>How to read the inks</summary>
+      <div class="grid"><div><b>Document says</b>serif · black rule</div><div><b>Read from it</b>mono · dotted rule</div><div><b>Rule indicates</b>other paper · unverified</div><div><b>Our reading</b>italic · red tick</div><div><b>You told us</b>grey · in brackets</div><div><b>We can’t tell</b>hatched · dashed</div></div></details>
+    <div class="scroll" id="tscroll"><ol class="steps" id="steps"></ol></div>
+    <div class="nextbar"><button id="prev">← Back</button><button class="go" id="next"><span id="nexttxt"></span><span aria-hidden="true">→</span></button></div>
+  </aside>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function $(s,r){return (r||document).querySelector(s)}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function inr(n){return Math.round(n).toLocaleString('en-IN')}
+
+  /* ================= SYNTHETIC DOCUMENT ================= */
+  var CL=[
+   {id:'2.7',t:'Definitions — pre-existing disease',pg:9,x:'“Pre-existing Disease” means any condition, ailment or injury that was diagnosed, treated or for which medical advice was received within forty-eight (48) months before the Policy Start Date.'},
+   {id:'3.4',t:'Room rent',pg:11,x:'Room rent is covered up to one per cent (1%) of the Sum Insured per day. Intensive care is covered up to two per cent (2%) of the Sum Insured per day.'},
+   {id:'4.2',t:'Waiting period — pre-existing disease',pg:14,x:'Claims arising from a Pre-existing Disease are not payable until thirty-six (36) continuous months of coverage have elapsed from the Policy Start Date.',worth:1},
+   {id:'6.3',t:'Notification',pg:15,x:'In an emergency admission the Insurer must be informed within forty-eight (48) hours of admission. Planned admissions must be notified at least three (3) days before admission.'},
+   {id:'8.1',t:'Proportionate deduction',pg:17,x:'Where the Insured occupies a room of a category higher than eligible under Clause 3.4, all associated medical expenses will be reduced in the same proportion as the room rent bears to the eligible room rent.',worth:1},
+   {id:'9.1',t:'Disclosure',pg:18,x:'The Insurer relies on the information in the Proposal Form. Failure to disclose a material fact may affect the admissibility of a claim.'},
+   {id:'11.2',t:'Renewal grace',pg:22,x:'Renewal premium must be received within thirty (30) days after the due date. Where it is not, continuity of coverage benefits, including waiting periods already served, will cease.'}];
+  var CLM={};CL.forEach(function(c){CLM[c.id]=c});
+
+  /* ================= statement helper (the five kinds) ================= */
+  var TAGS={says:'Document says',read:'Read from document',rule:'Rule indicates · illustrative',view:'Our reading',told:'You told us',unk:'We can’t tell'};
+  var SEAL='<span class="seal"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-dasharray="3 2"/><text x="11" y="15" text-anchor="middle" font-size="10" fill="currentColor" font-family="monospace">?</text></svg>Unverified</span>';
+  function conf(c){var h='<span class="conf" role="img" aria-label="'+['','low','moderate','fairly confident'][c]+' confidence">';for(var i=1;i<=3;i++)h+='<i class="'+(i<=c?'f':'')+'"></i>';return h+'</span>'}
+  function st(k,body,src,o){o=o||{};var h='<div class="st st-'+k+(o.sm?' sm2':'')+'"'+(o.c?' data-c="'+o.c+'"':'')+(o.p?' data-p="'+esc(o.p)+'"':'')+'>';
+    if(k==='rule')h+=SEAL;h+='<span class="tag">'+(o.tag||TAGS[k])+(k==='view'&&o.conf?conf(o.conf):'')+'</span><p class="body">'+body+'</p>';
+    if(src)h+='<span class="src">'+src+(o.c?' <button class="show" data-c="'+o.c+'">show in page ↗</button>':'')+'</span>';return h+'</div>'}
+  function sup(k,txt){return '<span class="k k-'+k+'">'+({says:'says',read:'read',view:'reading',told:'you',unk:'can’t tell'})[k]+'</span>'}
+
+  /* ================= CASES (scripted, static) ================= */
+  var EVID_BASE={wording:{n:'Policy wording, pages held',s:'pp. 9, 11, 14, 15, 17, 18, 22',held:true,settles:'what each provision says'}};
+  var CASES={
+   '4.2':{
+    pick:'§4.2 — waiting period',sum:'A 36-month wait before claims for a pre-existing disease.',
+    focus:['not payable until thirty-six (36) continuous months of coverage have elapsed'],
+    rel:[{id:'2.7',cert:'doc',flag:'defines “pre-existing”',hl:['diagnosed, treated or for which medical advice was received'],
+           t:st('says','Pre-existing Disease means any condition … that was diagnosed, treated or for which medical advice was received within forty-eight (48) months before the Policy Start Date.','<b>§2.7 · p.9</b> · §4.2 relies on this defined term',{sm:1})},
+         {id:'11.2',cert:'doc',flag:'can reset the count',hl:['including waiting periods already served, will cease'],
+           t:st('says','… continuity of coverage benefits, including waiting periods already served, will cease.','<b>§11.2 · p.22</b> · if renewal is more than 30 days late',{sm:1})},
+         {id:'9.1',cert:'read',flag:'turns on what you disclosed',hl:['Failure to disclose a material fact'],
+           t:st('view','§9.1 never mentions §4.2. But what you told the insurer at purchase may decide whether a condition counts as pre-existing.','built from §9.1 + §2.7',{sm:1,conf:2})}],
+    anchors:[{c:'4.2',p:'not payable until thirty-six (36) continuous months of coverage have elapsed',n:1},{c:'2.7',p:'diagnosed, treated or for which medical advice was received',n:2},{c:'11.2',p:'including waiting periods already served',n:3}],
+    lac:[{c:'2.7',t:'Missing: the 2022 knee consultation record. It would show whether this applies.'},{c:'4.2',t:'Not stated: how the last day of the 36 months is counted.'},{c:'9.1',t:'Missing: the proposal form you submitted.'}],
+    ev:[{id:'wording',n:'Policy wording, pages held',s:'pp. 9–22 · seven provisions',held:true,why:'what each provision says'},
+        {id:'sched',n:'Schedule of benefits (p.2)',s:'would replace what you told us: start date, sum insured',held:false,why:'start date · exact counting of months'},
+        {id:'rec',n:'2022 knee consultation record',s:'date · what was advised or treated',held:false,why:'whether §2.7 applies'},
+        {id:'prop',n:'Proposal form as submitted',s:'what you disclosed at purchase',held:false,why:'§9.1 disclosure'},
+        {id:'dx',n:'Doctor’s written diagnosis',s:'for the planned procedure',held:false,why:'what the procedure is for'}],
+    steps:[
+     {q:'What does it say?',stage:'U',cert:'doc',sum:'A 36-month wait before claims for a pre-existing disease.',
+      html:function(){return st('says','Claims arising from a Pre-existing Disease are not payable until thirty-six (36) continuous months of coverage have elapsed from the Policy Start Date.','<b>§4.2 · p.14</b> · quote found verbatim in the source ✓',{c:'4.2'})+
+        st('view','If a condition you already had comes back, the insurer may not pay for it until you have been covered for three years.','built from §4.2 · not legal advice',{conf:3})+
+        '<p class="lead">The passage is pinned in the page. Next: what else it touches.</p>'}},
+     {q:'What else does it touch?',stage:'U',cert:'doc',sum:'§2.7 defines it · §11.2 can reset it · §9.1 depends on your disclosure.',
+      html:function(C){var h='<p class="lead">Three provisions change how §4.2 works. The page has folded away the rest.</p><div class="key2"><span><i class="ln"></i>the document links them</span><span><i class="ln dash"></i>our reading</span></div>';
+        C.rel.forEach(function(r){h+='<button class="rr" data-c="'+r.id+'"><span class="t"><i class="ln'+(r.cert==='read'?' dash':'')+'"></i>§'+r.id+' <em>'+r.flag+'</em></span>'+r.t+'</button>'});return h}},
+     {q:'What would have to be true?',stage:'P',cert:'read',sum:'Five conditions. One is unknown; two are assumptions.',
+      html:function(){return '<p class="lead">For §4.2 to hold up a claim, <b>all</b> of these must be true. Hover one to see where it comes from.</p><div class="chain">'+
+        st('unk','The knee condition counts as “pre-existing” under §2.7.','turns on: the 2022 consultation · the proposal form',{c:'2.7',sm:1})+'<div class="op q"><span>AND</span></div>'+
+        st('told','Policy Start Date: 14 March 2024.','entered by you · the schedule (p.2) was not uploaded',{sm:1})+'<div class="op"><span>AND</span></div>'+
+        st('view','The claim is made before about 14 March 2027 — 36 months on. The exact last day isn’t stated.','arithmetic on §4.2 + your start date',{c:'4.2',sm:1,conf:2})+'<div class="op"><span>AND</span></div>'+
+        st('told','Renewals are paid within 30 days, so the count never restarts (§11.2).','assumed for this example',{tag:'Assumed here',c:'11.2',sm:1})+'<div class="op"><span>THEN</span><i>only the insurer decides</i></div>'+
+        st('view','The claim may not be payable under §4.2.','not a decision, not legal advice',{sm:1,conf:2})+'</div>'}},
+     {q:'When does it bite?',stage:'P',cert:'read',sum:'The wait runs to about 14 Mar 2027. A missed renewal could restart it.',
+      html:function(){return '<button class="sw" id="lapse" aria-pressed="false"><span class="tk"></span>What if the 2025 renewal is missed?</button><div class="tl" id="tlbox"></div><div id="tlnote"></div>'},
+      bind:function(el){timeline(el)}},
+     {q:'What backs this up?',stage:'P',cert:'doc',sum:'Two conclusions are backed (one with an assumption). One isn’t established.',
+      html:function(){return '<p class="lead">Each conclusion, with the evidence beneath it. Select a source to see it in the page.</p>'+
+        concl('ok','The policy sets a 36-month wait for pre-existing diseases.',[['says','§4.2 · p.14 · verbatim ✓','4.2',1]],'Backed by the document')+
+        concl('cond','A claim made before about 14 March 2027 may fall inside the wait.',[['says','§4.2 · p.14 · verbatim ✓','4.2',1],['told','start date · entered by you',null],['view','month-counting · exact day not stated',null]],'Backed — if your start date is right')+
+        concl('no','Your knee condition is “pre-existing”.',[['unk','no evidence held · §2.7 needs the 2022 record','2.7',2]],'Not established — we can’t tell')}},
+     {q:'What can’t we tell?',stage:'A',cert:'unk',sum:'Three gaps. None can be settled from the pages we hold.',
+      html:function(){return '<p class="lead">Marked in the page with a caret. Each gap blocks something.</p>'+
+        unk('Does the 2022 knee consultation count as “diagnosed, treated or … medical advice”?','It decides whether §4.2 applies to you at all.','Blocks: “Your knee condition is pre-existing”','2022 record · proposal form')+
+        unk('Which day does the 36-month wait end?','The document doesn’t say how months are counted. It matters if the procedure is near 14 March 2027.','Blocks: the exact date in the calendar','policy schedule (p.2) · the insurer in writing')+
+        unk('What did you tell the insurer at purchase?','§9.1 says non-disclosure may affect a claim.','Blocks: whether §2.7 is argued at all','the proposal form')+
+        st('rule','A separate external rule on waiting periods may apply. No rule text is loaded in this prototype; nothing is cited or relied on.','no source · placeholder for the verified-rules layer',{sm:1})}},
+     {q:'What do I need next?',stage:'A',cert:'doc',sum:'',last:true,html:function(C,S){return needs(C,S)},bind:function(el,C,S){bindNeeds(el,C,S)}}
+    ]},
+   '8.1':{
+    pick:'§8.1 — room-rent deduction',sum:'A room above your plan’s limit can shrink the bill.',
+    focus:['all associated medical expenses will be reduced in the same proportion'],
+    rel:[{id:'3.4',cert:'doc',flag:'sets the eligible rent',hl:['one per cent (1%) of the Sum Insured per day'],
+           t:st('says','Room rent is covered up to one per cent (1%) of the Sum Insured per day.','<b>§3.4 · p.11</b> · §8.1 points to this clause',{sm:1})},
+         {id:'6.3',cert:'read',flag:'the moment to ask',hl:['at least three (3) days before admission'],
+           t:st('view','Planned admissions must be notified at least 3 days before. That is the natural moment to ask which room is eligible.','built from §6.3 + §8.1',{sm:1,conf:2})}],
+    anchors:[{c:'8.1',p:'all associated medical expenses will be reduced in the same proportion',n:1},{c:'3.4',p:'one per cent (1%) of the Sum Insured per day',n:2}],
+    lac:[{c:'8.1',t:'Not defined: which charges count as “associated medical expenses”.'},{c:'3.4',t:'Missing: the schedule (p.2) that fixes your Sum Insured.'}],
+    ev:[{id:'wording',n:'Policy wording, pages held',s:'pp. 9–22 · seven provisions',held:true,why:'what each provision says'},
+        {id:'sched',n:'Schedule of benefits (p.2)',s:'Sum Insured · room eligibility',held:false,why:'the 1% base'},
+        {id:'tariff',n:'Hospital tariff / room categories',s:'the daily rate of the room you’d take',held:false,why:'the ratio in the calculation'},
+        {id:'defn',n:'Insurer’s written meaning of “associated expenses”',s:'ask them; keep the reply',held:false,why:'whether the cut covers the whole bill'}],
+    steps:[
+     {q:'What does it say?',stage:'U',cert:'doc',sum:'A room above your limit shrinks associated expenses in proportion.',
+      html:function(){return st('says','Where the Insured occupies a room of a category higher than eligible under Clause 3.4, all associated medical expenses will be reduced in the same proportion as the room rent bears to the eligible room rent.','<b>§8.1 · p.17</b> · quote found verbatim in the source ✓',{c:'8.1'})+
+        st('view','If you take a room above your plan’s limit, the insurer may shrink the bill — possibly the whole bill, not only the room charge.','built from §8.1 · depends on what “associated” means',{conf:2})}},
+     {q:'What else does it touch?',stage:'U',cert:'doc',sum:'§3.4 sets the limit · §6.3 is when to ask.',
+      html:function(C){var h='<p class="lead">Two provisions bear on §8.1.</p><div class="key2"><span><i class="ln"></i>the document links them</span><span><i class="ln dash"></i>our reading</span></div>';
+        C.rel.forEach(function(r){h+='<button class="rr" data-c="'+r.id+'"><span class="t"><i class="ln'+(r.cert==='read'?' dash':'')+'"></i>§'+r.id+' <em>'+r.flag+'</em></span>'+r.t+'</button>'});return h}},
+     {q:'What would have to be true?',stage:'P',cert:'read',sum:'Four conditions. One is unknown.',
+      html:function(){return '<p class="lead">For a cut to apply, <b>all</b> of these must hold.</p><div class="chain">'+
+        st('told','You take a room costing ₹8,000 a day.','entered by you · hospital rate not yet known',{sm:1})+'<div class="op"><span>AND</span></div>'+
+        st('says','Eligible room rent is 1% of the Sum Insured per day.','<b>§3.4 · p.11</b> · verbatim ✓',{c:'3.4',sm:1})+'<div class="op"><span>AND</span></div>'+
+        st('told','Sum Insured: ₹5,00,000.','entered by you · the schedule (p.2) was not uploaded',{sm:1})+'<div class="op"><span>SO</span><i>eligible rent ₹5,000 a day</i></div>'+
+        st('unk','The charges on your bill count as “associated medical expenses”.','§8.1 does not define the term',{c:'8.1',sm:1})+'<div class="op q"><span>THEN</span></div>'+
+        st('view','Those charges may be paid at about 62.5%.','5,000 ÷ 8,000 · illustrative arithmetic',{sm:1,conf:2})+'</div>'}},
+     {q:'When does it bite?',stage:'P',cert:'read',sum:'It bites at admission — the room you choose sets the cut.',
+      html:function(){return '<p class="lead">There is no date here, only a choice. Move the sliders to see how the proportion changes. <b>Illustrative arithmetic on your inputs.</b></p>'+
+        '<div class="calc" id="calc"><label for="room">Room per day <output id="roomo"></output></label><input id="room" type="range" min="4000" max="12000" step="500" value="8000"><label for="bill">Associated expenses <output id="billo"></output></label><input id="bill" type="range" min="100000" max="500000" step="25000" value="300000">'+
+        '<div class="bill" role="img" aria-label="Share of the bill paid versus reduced"><i class="pay" id="pay"></i><i class="cut" id="cut"></i></div><div class="res"><span>Paid ≈ <b id="paid"></b></span><span>Reduced by ≈ <b id="red"></b></span><span id="pct"></span></div>'+
+        '<p class="note">Eligible rent = 1% × ₹5,00,000 = ₹5,000 a day (§3.4, your Sum Insured). If “associated” covers less than the whole bill, the reduction is smaller — we can’t tell which.</p></div>'},
+      bind:function(el){calc(el)}},
+     {q:'What backs this up?',stage:'P',cert:'doc',sum:'Three conclusions are backed. The big one isn’t established.',
+      html:function(){return '<p class="lead">Each conclusion, with the evidence beneath it.</p>'+
+        concl('cond','Your eligible room rent is ₹5,000 a day.',[['says','§3.4 · p.11 · verbatim ✓','3.4',1],['told','Sum Insured · entered by you',null]],'Backed — if your Sum Insured is right')+
+        concl('ok','A room above that limit triggers a proportional reduction.',[['says','§8.1 · p.17 · verbatim ✓','8.1',2]],'Backed by the document')+
+        concl('no','The reduction applies to your whole bill.',[['says','§8.1 says “all associated medical expenses” …','8.1',2],['unk','… but “associated” is not defined']],'Not established — we can’t tell')}},
+     {q:'What can’t we tell?',stage:'A',cert:'unk',sum:'Two gaps decide how much it costs.',
+      html:function(){return '<p class="lead">Marked in the page with a caret.</p>'+
+        unk('Which charges are “associated medical expenses”?','It decides how much of the bill the cut touches.','Blocks: “The reduction applies to your whole bill”','the insurer’s written meaning')+
+        unk('What is the real daily rate of the room you would take?','The ratio uses ₹8,000 only because you entered it.','Blocks: the figure in the calculator','hospital tariff · room categories')+
+        st('rule','A separate external rule may govern room-rent limits. None is loaded here; nothing is cited.','no source · placeholder',{sm:1})}},
+     {q:'What do I need next?',stage:'A',cert:'doc',sum:'',last:true,html:function(C,S){return needs(C,S)},bind:function(el,C,S){bindNeeds(el,C,S)}}
+    ]}
+  };
+
+  /* ---- step-specific builders ---- */
+  function concl(cls,text,sups,verdict){var h='<div class="cn '+cls+'"><p class="c">'+text+'</p>';
+    sups.forEach(function(s){h+='<button class="sup"'+(s[2]?' data-c="'+s[2]+'"':'')+(s[3]?' data-n="'+s[3]+'"':'')+'>'+(s[3]?'<span class="an">'+s[3]+'</span>':'')+sup(s[0])+'<span>'+s[1]+'</span>'+'</button>'});
+    return h+'<div class="v"><span class="tick" aria-hidden="true">'+(cls==='no'?'?':'✓')+'</span>'+verdict+'</div></div>'}
+  function unk(q,why,blocks,need){return '<div class="ui st st-unk"><span class="tag">We can’t tell</span><p class="body">'+q+'</p><span class="why">Why it matters: '+why+'<br><b>'+blocks+'</b><br>Would settle it: '+need+'</span></div>'}
+  function needs(C,S){var h='<p class="lead">Tick what you already hold. It’s your list; we don’t file anything.</p><div class="prog"><span id="pn"></span><i><b id="pb"></b></i></div><div id="evl">';
+    C.ev.forEach(function(e){h+='<button class="chk" data-id="'+e.id+'" aria-pressed="'+(e.held||S.have[e.id]?'true':'false')+'"'+(e.held?' disabled':'')+'><span class="bx" aria-hidden="true"></span><span><b>'+e.n+'</b><small>'+e.s+' · settles: '+e.why+'</small></span></button>'});
+    h+='</div><h4 class="lbl" style="margin:var(--s5) 0 var(--s3)">Possible routes — you choose</h4>'+
+      st('rule','<b>1 · Ask the insurer to explain, in writing.</b> '+(S.id==='4.2'?'Ask whether §2.7 is being applied to the 2022 knee consultation, and how the 36 months are counted.':'Ask which charges count as “associated medical expenses”, and which room category you are eligible for.'),'time limits and conditions not loaded · check your policy and the insurer’s own site',{sm:1,tag:'Rule indicates · illustrative'})+
+      st('rule','<b>2 · Use the insurer’s grievance process</b> if the answer is unclear or unsatisfactory.','illustrative · channel details unverified',{sm:1,tag:'Rule indicates · illustrative'})+
+      st('rule','<b>3 · An independent official route</b> may exist beyond the insurer. None is named or cited in this prototype.','no source loaded · confirm on the official site',{sm:1,tag:'Rule indicates · illustrative'})+
+      '<button class="btn" id="packBtn" style="margin-top:var(--s3)">Prepare evidence pack (demo) →</button><div id="packOut"></div>';return h}
+  function bindNeeds(el,C,S){function upd(){var n=C.ev.filter(function(e){return e.held||S.have[e.id]}).length;$('#pn',el).textContent=n+' of '+C.ev.length+' in hand';$('#pb',el).style.width=(100*n/C.ev.length)+'%';if($('#packOut',el).innerHTML)pack(el,C,S)}
+    [].forEach.call(el.querySelectorAll('.chk'),function(b){b.addEventListener('click',function(){if(b.disabled)return;var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);S.have[b.dataset.id]=on;upd()})});
+    $('#packBtn',el).addEventListener('click',function(){pack(el,C,S);scrollIn($('#tscroll'),$('#packOut',el))});upd()}
+  function pack(el,C,S){var held=C.ev.filter(function(e){return e.held||S.have[e.id]}),miss=C.ev.filter(function(e){return !(e.held||S.have[e.id])}),cl=CLM[S.id];
+    $('#packOut',el).innerHTML='<div class="pack"><span class="dr">Draft · not submitted</span><h4>Issue summary — §'+S.id+' '+cl.t.toLowerCase()+'</h4>'+
+      '<h5>What the policy says (verbatim)</h5><ul><li>“'+esc(cl.x)+'” — §'+S.id+', p.'+cl.pg+'</li></ul>'+
+      '<h5>What we think it means (our reading)</h5><ul><li>'+C.sum+' <i>Not legal advice.</i></li></ul>'+
+      '<h5>Evidence in hand</h5><ul>'+held.map(function(e){return '<li>'+e.n+'</li>'}).join('')+'</ul>'+
+      '<h5>Still missing</h5><ul>'+(miss.length?miss.map(function(e){return '<li>'+e.n+' — settles: '+e.why+'</li>'}).join(''):'<li>Nothing on this list.</li>')+'</ul>'+
+      '<p class="yours">In the real product you would review and edit this, then submit it yourself on the official site. We never file for you, and nothing here is a legal determination.</p></div>'}
+  function timeline(el){var box=$('#tlbox',el),sw=$('#lapse',el),note=$('#tlnote',el),NS='http://www.w3.org/2000/svg',X0=16,X1=404,T0=2024,T1=2029,xs=function(y){return X0+(y-T0)/(T1-T0)*(X1-X0)};
+    var s='<svg viewBox="0 0 420 178" role="img" aria-label="Timeline: waiting period from 14 March 2024 to about 14 March 2027, with today marked"><defs><pattern id="h3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#e2431b" stroke-width="1.4"/></pattern></defs>';
+    for(var y=T0;y<=T1;y++)s+='<line x1="'+xs(y)+'" y1="98" x2="'+xs(y)+'" y2="108" stroke="#1a2023"/><text x="'+xs(y)+'" y="122" text-anchor="middle" font-size="9.5" fill="#4a545a">'+y+'</text>';
+    s+='<line x1="'+X0+'" y1="103" x2="'+X1+'" y2="103" stroke="#1a2023" stroke-width="1.6"/>';
+    [2025.2,2026.2,2027.2,2028.2].forEach(function(r){s+='<path d="M'+xs(r)+' 103 l-4.5 -11 h9z" fill="none" stroke="#1a2023" stroke-width="1.2"/>'});
+    s+='<rect class="bar" id="bar" x="'+xs(2024.2)+'" y="56" width="'+(xs(2027.2)-xs(2024.2))+'" height="26" fill="#1a2023"/><text id="barl" x="'+(xs(2024.2)+8)+'" y="73" font-size="9.5" fill="#f2f0e8" letter-spacing=".04em">36-MONTH WAIT</text>'+
+      '<rect class="bar" id="fz" x="'+(xs(2027.2)-5)+'" y="52" width="22" height="34" fill="url(#h3)" stroke="#e2431b" stroke-dasharray="3 2"/>'+
+      '<line x1="'+xs(2026.88)+'" y1="28" x2="'+xs(2026.88)+'" y2="112" stroke="#e2431b" stroke-width="2"/><text x="'+(xs(2026.88)-6)+'" y="22" text-anchor="end" font-size="9.5" fill="#a82d10" font-weight="700">TODAY (DEMO) 20 NOV 2026</text>'+
+      '<g id="miss" opacity="0" style="transition:opacity .5s"><line x1="'+xs(2025.2)+'" y1="38" x2="'+xs(2025.2)+'" y2="112" stroke="#e2431b" stroke-width="2" stroke-dasharray="5 3"/><text x="'+(xs(2025.2)+5)+'" y="46" font-size="9" fill="#a82d10" font-weight="700">RENEWAL MISSED</text><rect x="'+xs(2025.28)+'" y="56" width="'+(xs(2028.28)-xs(2025.28))+'" height="26" fill="url(#h3)" stroke="#e2431b" stroke-dasharray="4 3"/><text x="'+(xs(2025.28)+8)+'" y="73" font-size="9" fill="#a82d10">NEW COUNT? ≈ APR 2028</text></g>'+
+      '<circle cx="'+xs(2024.2)+'" cy="103" r="4.5" fill="#1a2023"/><text x="'+X0+'" y="140" font-size="9.5" fill="#1a2023" font-weight="700">14 MAR 2024</text><text x="'+X0+'" y="152" font-size="9" fill="#4a545a">start · you told us</text>'+
+      '<text x="'+xs(2027.2)+'" y="140" text-anchor="middle" font-size="9.5" fill="#a82d10" font-weight="700">≈ 14 MAR 2027</text><text x="'+xs(2027.2)+'" y="152" text-anchor="middle" font-size="9" fill="#4a545a">ends · exact day unknown</text></svg>';
+    box.innerHTML=s;
+    function set(on){sw.setAttribute('aria-pressed',on);$('#miss',box).setAttribute('opacity',on?1:0);$('#bar',box).setAttribute('width',on?xs(2025.2)-xs(2024.2):xs(2027.2)-xs(2024.2));$('#bar',box).setAttribute('fill',on?'#7d878c':'#1a2023');$('#fz',box).setAttribute('opacity',on?0:1);$('#barl',box).textContent=on?'SERVED':'36-MONTH WAIT';
+      note.innerHTML=on?st('view','§11.2 says waiting periods already served “will cease” if renewal is late, so the count could start again. A hypothetical, not a prediction.','built from §11.2 · how the insurer would treat a restart: we can’t tell',{c:'11.2',conf:2,sm:1}):
+        st('read','36 months · 30 days grace · 3 days’ notice','read from §4.2 · §11.2 · §6.3',{sm:1})+st('view','The wait ends around 14 March 2027, the same day a renewal falls due. The exact last day isn’t stated, so the end is hatched.','built from §4.2 + your start date',{conf:2,sm:1})}
+    sw.addEventListener('click',function(){set(sw.getAttribute('aria-pressed')!=='true')});set(false)}
+  function calc(el){var r=$('#room',el),b=$('#bill',el);function u(){var room=+r.value,bill=+b.value,elig=5000,p=Math.min(1,elig/room),paid=bill*p;
+    $('#roomo',el).textContent='₹'+inr(room);$('#billo',el).textContent='₹'+inr(bill);$('#pay',el).style.width=(p*100)+'%';$('#cut',el).style.width=((1-p)*100)+'%';
+    $('#paid',el).textContent='₹'+inr(paid);$('#red',el).textContent='₹'+inr(bill-paid);$('#pct',el).textContent=room<=elig?'Within your limit: no cut':'Proportion: '+(p*100).toFixed(1)+'%'}
+    r.addEventListener('input',u);b.addEventListener('input',u);u()}
+
+  /* ================= PAGE ================= */
+  var S={id:null,step:0,seen:{},have:{}};  // state
+  var clausesEl=$('#clauses'),page=$('#page'),pscroll=$('#pscroll'),gutter=$('#gutter'),clEl={};
+  CL.forEach(function(c){var d=document.createElement('article');d.className='cl'+(c.worth?' worthy':'');d.dataset.id=c.id;
+    d.innerHTML='<button class="hd" aria-label="Clause '+c.id+' '+c.t+'"><span class="num">§'+c.id+'</span><h3>'+c.t+'</h3><span class="wl"><i></i>worth a look</span><span class="rflag"></span><span class="pg">p.'+c.pg+'</span></button><div class="txw"><div><p class="txt"></p><div class="lacs"></div></div></div>';
+    clausesEl.appendChild(d);clEl[c.id]=d;
+    $('.hd',d).addEventListener('click',function(){if(d.classList.contains('folded')){d.classList.remove('folded');d.dataset.manual='1';scheduleGutter()}else if(CASES[c.id]&&S.id!==c.id){open(c.id)}else if(!CASES[c.id]&&S.id!==c.id)toast('Prototype: only §4.2 and §8.1 are scripted. Pick one under “Worth a look”.')})});
+  var HL={}; // per clause highlights [{p,k,n}]
+  function renderTxt(id){var c=CLM[id],t=esc(c.x),hl=(HL[id]||[]).slice();
+    hl.forEach(function(h){var p=esc(h.p),i=t.indexOf(p);if(i<0)return;var cls=h.k==='focus'?'':h.k==='rel'?' class="rl"':h.k==='flash'?' class="fl"':'';var a=h.k==='anc'?'':'<mark'+cls+'>',z=h.k==='anc'?'':'</mark>';
+      t=t.slice(0,i)+a+p+z+(h.n?'<sup class="anc">'+h.n+'</sup>':'')+t.slice(i+p.length)});
+    $('.txt',clEl[id]).innerHTML=t}
+  CL.forEach(function(c){renderTxt(c.id)});
+  function setHL(){HL={};var C=CASES[S.id];if(!C)return;
+    var step=S.step;
+    HL[S.id]=[{p:C.focus[0],k:'focus'}];
+    if(step>=1)C.rel.forEach(function(r){HL[r.id]=(HL[r.id]||[]).concat(r.hl.map(function(p){return{p:p,k:'rel'}}))});
+    if(step===4)C.anchors.forEach(function(a){HL[a.c]=(HL[a.c]||[]).concat([{p:a.p,k:'anc',n:a.n}])});
+    CL.forEach(function(c){renderTxt(c.id)})}
+  function setLac(){var C=CASES[S.id];CL.forEach(function(c){var box=$('.lacs',clEl[c.id]);box.innerHTML='';box.classList.remove('has')});if(!C)return;
+    C.lac.forEach(function(l){var box=$('.lacs',clEl[l.c]);box.classList.add('has');box.insertAdjacentHTML('beforeend','<div class="st st-unk"><span class="tag">We can’t tell</span><p class="body">'+l.t+'</p></div>')});
+    page.classList.toggle('lac',S.step===2||S.step>=5);page.classList.toggle('anc',S.step===4)}
+  function setFold(){var C=CASES[S.id],keep={};if(C){keep[S.id]=1;C.rel.forEach(function(r){keep[r.id]=1})}
+    CL.forEach(function(c){var d=clEl[c.id];d.classList.toggle('focus',c.id===S.id);var isRel=C&&C.rel.some(function(r){return r.id===c.id});d.classList.toggle('rel',!!isRel&&S.step>=1);
+      var r=C&&C.rel.filter(function(r){return r.id===c.id})[0];$('.rflag',d).innerHTML=r?'<i class="ln'+(r.cert==='read'?' dash':'')+'"></i>'+r.flag:'';
+      if(S.step>=1&&C&&!keep[c.id])d.classList.add('folded');else{d.classList.remove('folded');}
+      d.dataset.manual=''})}
+
+  /* ---- gutter brackets: the relationship language (document-native, not a node graph) ---- */
+  var gp=[];
+  function lanes(){var C=CASES[S.id];return C&&S.step>=1?C.rel:[]}
+  function ymid(id){var d=clEl[id],h=$('.hd',d);return d.offsetTop+h.offsetTop+h.offsetHeight/2}
+  function gd(r,i){var yF=ymid(S.id),yR=ymid(r.id),x=64,xl=52-i*11;return 'M'+x+' '+yF+' H'+xl+' V'+yR+' H'+x}
+  function buildGutter(anim){gutter.innerHTML='';gp=[];var L=lanes();gutter.setAttribute('height',page.scrollHeight);
+    L.forEach(function(r,i){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',gd(r,i));p.setAttribute('fill','none');p.setAttribute('stroke','#e2431b');p.setAttribute('stroke-width',r.cert==='read'?2.4:2.6);
+      p.setAttribute('stroke-linecap','round');if(r.cert==='read')p.setAttribute('stroke-dasharray','7 5');gutter.appendChild(p);
+      var ch=document.createElementNS('http://www.w3.org/2000/svg','path');ch.setAttribute('fill','none');ch.setAttribute('stroke','#e2431b');ch.setAttribute('stroke-width','2.6');ch.setAttribute('stroke-linecap','round');gutter.appendChild(ch);
+      var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('r','4.5');dot.setAttribute('fill','#e2431b');gutter.appendChild(dot);
+      gp.push({r:r,i:i,p:p,ch:ch,dot:dot});
+      if(anim&&!reduce&&r.cert!=='read'){var len=p.getTotalLength();p.animate([{strokeDasharray:len+' '+len,strokeDashoffset:len},{strokeDasharray:len+' '+len,strokeDashoffset:0}],{duration:600,delay:i*120,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}
+      else if(anim&&!reduce){p.animate([{opacity:0},{opacity:1}],{duration:500,delay:i*120,fill:'backwards'})}});updateGutter()}
+  function updateGutter(){gutter.setAttribute('height',page.scrollHeight);gp.forEach(function(g){g.p.setAttribute('d',gd(g.r,g.i));var yR=ymid(g.r.id),yF=ymid(S.id);g.ch.setAttribute('d','M59 '+(yR-5)+' L65 '+yR+' L59 '+(yR+5));g.dot.setAttribute('cx',64);g.dot.setAttribute('cy',yF)})}
+  var gt;function scheduleGutter(){updateGutter();clearTimeout(gt);gt=setTimeout(updateGutter,420)}
+  new ResizeObserver(function(){updateGutter()}).observe(clausesEl);
+
+  /* ---- flash / pinbar ---- */
+  var flashT;function flash(id,phrase){var d=clEl[id];if(!d)return;if(d.classList.contains('folded'))d.classList.remove('folded');
+    var y=d.offsetTop-Math.min(110,pscroll.clientHeight*.2);pscroll.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+    d.classList.remove('pulse');void d.offsetWidth;d.classList.add('pulse');scheduleGutter()}
+  var pinObs;function watchPin(){if(pinObs)pinObs.disconnect();if(!S.id)return;pinObs=new IntersectionObserver(function(es){es.forEach(function(e){$('#pinbar').classList.toggle('on',!e.isIntersecting)})},{root:pscroll,threshold:0});pinObs.observe(clEl[S.id]);$('#pintxt').textContent='Pinned · §'+S.id+' '+CLM[S.id].t}
+  $('#pinjump').addEventListener('click',function(){flash(S.id)});
+
+  /* ================= TRAIL ================= */
+  var stepsEl=$('#steps'),life=$('#life');
+  function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2800)}
+  var STG={U:'Understand',P:'Protect',A:'Act'};
+  function renderLife(){life.innerHTML='';var C=CASES[S.id];['U','P','A'].forEach(function(g){var grp=document.createElement('div');grp.className='grp'+(C.steps[S.step].stage===g?' cur':'');grp.innerHTML='<span class="nm">'+STG[g]+'</span><div class="dots"></div>';
+      C.steps.forEach(function(s,i){if(s.stage!==g)return;var b=document.createElement('button');b.className='dot'+(i===S.step?' cur':S.seen[i]?' seen':'');b.textContent=i+1;b.setAttribute('aria-label','Step '+(i+1)+': '+s.q);b.setAttribute('aria-current',i===S.step?'step':'false');b.addEventListener('click',function(){go(i)});$('.dots',grp).appendChild(b)});life.appendChild(grp)})}
+  function renderSteps(){var C=CASES[S.id];stepsEl.innerHTML='';
+    C.steps.forEach(function(s,i){var li=document.createElement('li');li.className='step'+(i===S.step?' open':'')+(S.seen[i]&&i!==S.step?' seen':'')+(i===S.step?' seen':'');li.dataset.cert=s.cert;li.dataset.i=i;
+      li.innerHTML='<div class="rail"><span class="num2">'+(i+1)+'</span><span class="line"></span></div><div><button class="hd2" aria-expanded="'+(i===S.step)+'"><span class="stg">'+STG[s.stage]+' · step '+(i+1)+' of '+C.steps.length+'</span><span class="qq">'+s.q+'</span><span class="sm">'+(s.last?'':s.sum)+'</span></button><div class="bw"><div><div class="bd"></div></div></div></div>';
+      $('.hd2',li).addEventListener('click',function(){go(i)});stepsEl.appendChild(li);
+      if(i===S.step){var bd=$('.bd',li);bd.innerHTML=s.html(C,S);bindCommon(bd);if(s.bind)s.bind(bd,C,S)}})}
+  function bindCommon(el){[].forEach.call(el.querySelectorAll('.st[data-c],.rr[data-c],.sup[data-c],.show'),function(b){var id=b.dataset.c;
+      b.addEventListener('mouseenter',function(){if(b.classList.contains('st'))hov(id)});
+      b.addEventListener('click',function(e){e.stopPropagation();flash(id)})})}
+  function hov(id){var d=clEl[id];if(!d||d.classList.contains('folded'))return;d.classList.remove('pulse');void d.offsetWidth;d.classList.add('pulse')}
+  /* scroll a container (never the document: scrollIntoView would push the header off-screen) */
+  function scrollIn(box,el){var top=el.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-8;box.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'})}
+  function go(i){var C=CASES[S.id];i=Math.max(0,Math.min(C.steps.length-1,i));S.step=i;for(var k=0;k<=i;k++)S.seen[k]=true;
+    renderLife();renderSteps();setHL();setLac();setFold();buildGutter(true);watchPin();
+    var cur=stepsEl.children[i];setTimeout(function(){scrollIn($('#tscroll'),cur)},60);
+    setTimeout(function(){flashAnchor(i)},reduce?0:420);
+    $('#prev').disabled=i===0;var n=C.steps[i+1];$('#next').disabled=!n;$('#nexttxt').textContent=n?'Next: '+n.q:'End of this investigation'}
+  function flashAnchor(i){var d=clEl[S.id];var y=d.offsetTop-Math.min(100,pscroll.clientHeight*.2);pscroll.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});updateGutter()}
+  function open(id){S={id:id,step:0,seen:{},have:{}};$('#pick').value=id;
+    [].forEach.call($('#worth').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.id===id)});
+    CL.forEach(function(c){clEl[c.id].classList.toggle('worthy',!!CASES[c.id]&&c.id!==id)});
+    $('#thq').textContent='Investigating '+CASES[id].pick;go(0)}
+  $('#next').addEventListener('click',function(){go(S.step+1)});$('#prev').addEventListener('click',function(){go(S.step-1)});
+  Object.keys(CASES).forEach(function(id){var o=document.createElement('option');o.value=id;o.textContent=CASES[id].pick;$('#pick').appendChild(o);
+    var b=document.createElement('button');b.dataset.id=id;b.setAttribute('aria-pressed','false');b.innerHTML='<i></i>§'+id;b.addEventListener('click',function(){open(id)});$('#worth').appendChild(b)});
+  $('#pick').addEventListener('change',function(e){open(e.target.value)});
+  addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'&&e.altKey){go(S.step+1)}if(e.key==='ArrowLeft'&&e.altKey){go(S.step-1)}});
+
+  /* ================= threshold: the poster becomes the page ================= */
+  open('4.2');
+  if(/from=hero/.test(location.hash)&&!reduce){var o=document.createElement('div');o.id='threshold';
+    o.innerHTML='<p>Claims arising from a Pre-existing Disease are not payable until <span class="c">thirty-six (36) continuous months</span> of coverage have elapsed from the Policy Start Date.</p>';document.body.appendChild(o);
+    setTimeout(function(){var t=$('.txt',clEl['4.2']).getBoundingClientRect();var a=o.animate([{clipPath:'inset(0 0 0 0)',opacity:1},{clipPath:'inset('+t.top+'px '+(innerWidth-t.right)+'px '+(innerHeight-t.bottom)+'px '+t.left+'px)',opacity:1,offset:.85},{clipPath:'inset('+t.top+'px '+(innerWidth-t.right)+'px '+(innerHeight-t.bottom)+'px '+t.left+'px)',opacity:0}],{duration:1100,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});a.onfinish=function(){o.remove()};setTimeout(function(){o.remove()},1400)},1100)}
+})();
+</script>
+</body>
+</html>

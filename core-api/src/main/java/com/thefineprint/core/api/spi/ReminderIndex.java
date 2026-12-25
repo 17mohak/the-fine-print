@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Due-time index for <b>confirmed</b> commitment reminders (SYSTEM_DESIGN section 9; CIA matrix A3).
+ * Due-time index for <b>confirmed</b> commitment reminders (SYSTEM_DESIGN section 9).
  *
  * <p><b>Contract</b>
  * <ul>
@@ -18,8 +18,8 @@ import java.util.UUID;
  *       interface (SECURITY_AND_PRIVACY 6.3).</li>
  * </ul>
  *
- * <p><b>Implementations:</b> none in P0. The production default is DB-backed (P4); assessed implementations
- * are Track C only.
+ * <p><b>Implementations:</b> none in P0. The production default is DB-backed (P4); in-house implementations
+ * are lab only.
  */
 public interface ReminderIndex {
 

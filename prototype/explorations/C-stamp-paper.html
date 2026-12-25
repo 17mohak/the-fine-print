@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE FINE PRINT — Exploration C · Stamp Paper (design exploration, synthetic)</title>
+<!--
+  STAGE 2 DESIGN EXPLORATION — not the product. Self-contained, no dependencies, no network.
+  System fonts only. Synthetic people, insurer, policy and figures. No external rule text is cited.
+  The security-print look (guilloche, microtext) is a graphic language only: no emblem, seal or wording implies
+  any government, regulator or court. In a real build that distance would be reviewed deliberately.
+-->
+<style>
+:root{
+  --bone:#eeebde; --bone-2:#e3dfce; --green:#0d3a2e; --green-2:#2f5a4c; --green-3:#8da79b;
+  --blue:#2a38b8;                 /* rubber-stamp ink: everything the READER added */
+  --blue-wash:rgba(42,56,184,.08);
+  --disp:"Bodoni MT","Bodoni 72","Didot","Playfair Display",Georgia,serif;
+  --engr:"Engravers MT","Copperplate Gothic Bold","Copperplate",Georgia,serif;
+  --body:"Century Schoolbook","Sitka Text","New Century Schoolbook",Georgia,serif;
+  --mono:"Lucida Sans Typewriter","Cascadia Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bone-2);color:var(--green);font:17px/1.55 var(--body)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:var(--green);color:#fff;padding:8px;z-index:99}
+
+/* ======== the sheet: banknote-style frame ======== */
+.sheet{position:relative;margin:clamp(8px,1.6vw,22px);background:var(--bone);padding:clamp(22px,3vw,44px);isolation:isolate;
+  box-shadow:0 0 0 1px var(--green),0 0 0 5px var(--bone),0 0 0 6px var(--green)}
+.band{position:absolute;left:0;right:0;height:34px;opacity:.85;z-index:-1}
+.band.t{top:0}.band.b{bottom:0;transform:scaleY(-1)}
+.band svg{width:100%;height:100%;display:block}
+.micro{position:absolute;left:0;right:0;font:600 5px/1 var(--mono);letter-spacing:.2em;white-space:nowrap;overflow:hidden;color:var(--green);opacity:.9;z-index:-1;user-select:none}
+.micro.t{top:36px}.micro.b{bottom:36px}
+.topline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-top:26px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.logo{font:700 clamp(16px,1.6vw,22px)/1 var(--engr);letter-spacing:.16em}
+.serial{font:600 12px var(--mono);letter-spacing:.2em;color:var(--green)}
+.serial b{color:var(--blue);font-weight:700}
+.tag{border:1.5px solid var(--green);padding:4px 9px}
+
+/* ======== hero ======== */
+.hero{position:relative;min-height:min(78vh,720px);padding:clamp(24px,4vw,64px) 0 clamp(16px,2vw,28px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,48px);align-items:center;cursor:crosshair;overflow:hidden}
+.rosette{position:absolute;right:-6%;top:50%;width:min(62vw,720px);aspect-ratio:1;transform:translateY(-50%);z-index:0;pointer-events:none}
+.copy{position:relative;z-index:2}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px;color:var(--green-2)}
+.hero h1{margin:0;font:400 clamp(48px,8vw,128px)/.92 var(--disp);letter-spacing:-.018em}
+.hero h1 i{font-style:italic;color:var(--blue)}
+.hero h1 span{display:block}
+.lede{font:400 clamp(17px,1.45vw,21px)/1.5 var(--body);max-width:40ch;margin:24px 0 0}
+.cta{display:inline-flex;gap:14px;align-items:center;margin-top:24px;font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--bone);background:var(--green);padding:16px 20px;border:2px solid var(--green);position:relative;box-shadow:inset 0 0 0 3px var(--green),inset 0 0 0 4px var(--bone)}
+.cta:hover{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 4px var(--bone)}
+.key{position:relative;z-index:2;align-self:end;justify-self:end;max-width:330px;font:400 15px/1.45 var(--body);border:1.5px solid var(--green);padding:14px 16px 16px;background:rgba(238,235,222,.92)}
+.key p{margin:0 0 10px}
+.key .g{font:700 13px var(--engr);letter-spacing:.1em;color:var(--green)}
+.key .b{font:italic 700 15px var(--body);color:var(--blue);border-bottom:2px wavy var(--blue);text-underline-offset:3px}
+.stamp-ui{position:absolute;left:0;bottom:6px;z-index:3;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.stamp-ui button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1.5px solid var(--blue);color:var(--blue);padding:6px 10px;cursor:pointer}
+.stamp-ui button:hover{background:var(--blue);color:var(--bone)}
+.stampbed{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.stamp{position:absolute;color:var(--blue);mix-blend-mode:multiply;filter:url(#rough);animation:thump .22s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes thump{from{opacity:0;transform:var(--t) scale(1.5)}to{opacity:.92;transform:var(--t) scale(1)}}
+.stamp svg{display:block;overflow:visible}
+
+/* ======== workspace ======== */
+.ws{margin-top:clamp(20px,3vw,40px);padding-top:8px}
+.ws-head{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:end;border-bottom:3px double var(--green);padding:8px 0 12px}
+.ws-head h2{margin:0;font:400 clamp(30px,4vw,56px)/1 var(--disp)}
+.ws-head p{margin:5px 0 0;font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green-2)}
+.demo{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--blue);color:var(--blue);padding:6px 10px;transform:rotate(-1.5deg)}
+.pills{display:flex;gap:0;margin:14px 0 0;border:1.5px solid var(--green);width:max-content;max-width:100%}
+.pills span{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-right:1.5px solid var(--green)}
+.pills span:last-child{border:0}.pills .on{background:var(--green);color:var(--bone)}.pills .done{color:var(--green-2)}
+.case{position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5.2fr) minmax(0,3.4fr);gap:clamp(18px,3vw,46px);padding:22px 0 8px;align-items:start}
+#strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:5}
+#strings path{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round}
+#strings circle{fill:var(--blue)}
+.col-h{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px;color:var(--green-2);display:flex;justify-content:space-between}
+/* evidence binder */
+.binder{display:grid;gap:10px;position:relative}
+.ev{position:relative;text-align:left;font:inherit;color:var(--green);background:var(--bone);border:1.5px solid var(--green);padding:10px 12px 10px 34px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ev::before{content:"";position:absolute;left:10px;top:50%;width:11px;height:11px;margin-top:-6px;border:1.5px solid var(--green);border-radius:50%;background:var(--bone-2)}
+.ev:hover{transform:translateX(-3px)}
+.ev.lit{box-shadow:5px 5px 0 var(--blue);border-color:var(--blue)}
+.ev b{display:block;font:700 15px/1.2 var(--body)}
+.ev span{display:block;font:500 11px var(--mono);letter-spacing:.05em;color:var(--green-2);margin-top:3px}
+.ev.miss{background:repeating-linear-gradient(-45deg,var(--bone) 0 7px,#dcd7c4 7px 8px);border-style:dashed}
+.ev.miss b{color:var(--blue)}
+.ev .st{position:absolute;right:8px;top:8px;font:700 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1.5px solid currentColor;padding:1px 5px;transform:rotate(3deg)}
+.ev:not(.miss) .st{color:var(--green)}.ev.miss .st{color:var(--blue)}
+/* the issue summary paper */
+.paper{background:#f5f2e6;border:1.5px solid var(--green);position:relative;padding:clamp(18px,2.6vw,34px) clamp(18px,2.6vw,34px) 26px clamp(20px,3vw,44px);
+  box-shadow:8px 8px 0 var(--green)}
+.paper::before{content:"";position:absolute;left:18px;top:0;bottom:0;border-left:1.5px solid rgba(42,56,184,.5)}
+.paper h3{margin:0 0 2px;font:400 28px/1.1 var(--disp)}
+.paper .meta{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green-2);margin-bottom:16px}
+.sent{display:block;width:100%;text-align:left;background:none;border:0;border-left:0;font:inherit;color:inherit;padding:9px 8px 9px 0;margin:0;cursor:pointer;position:relative;line-height:1.5;border-bottom:1px solid rgba(13,58,46,.18)}
+.sent .kk{display:inline-block;vertical-align:2px;margin-right:8px;font:700 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;line-height:1}
+.sent .tx{line-height:1.5;display:inline}
+.sent:hover .tx{background:var(--blue-wash)}
+.sent.on .tx{background:linear-gradient(transparent 88%,var(--blue) 88%);}
+.sent[data-k=says] .kk{background:var(--green);color:var(--bone);font-family:var(--engr);letter-spacing:.12em}
+.sent[data-k=read] .kk{border:1.5px solid var(--green)}
+.sent[data-k=view] .kk{color:var(--blue);border:1.5px solid var(--blue);font-style:italic;font-family:var(--body);text-transform:none;letter-spacing:0;font-size:12px;border-radius:2px}
+.sent[data-k=view] .tx{font-style:italic;color:var(--blue)}
+.sent[data-k=told] .kk{color:var(--blue);border:2px solid var(--blue);border-radius:999px;padding:4px 10px}
+.sent[data-k=unk] .kk{background:repeating-linear-gradient(-45deg,#dcd7c4 0 3px,transparent 3px 5px);border:1.5px dashed var(--blue);color:var(--blue)}
+.sent[data-k=unk] .tx{color:var(--blue)}
+.sent[data-k=rule] .kk{border:1.5px dashed var(--green);color:var(--green-2)}
+.sent small{display:block;font:500 10.5px var(--mono);letter-spacing:.05em;color:var(--green-2);margin-left:0;line-height:1.4;padding:0 0 3px}
+.paper .stampbox{position:absolute;right:16px;top:12px;pointer-events:none}
+/* routes */
+.route{border:1.5px solid var(--green);padding:12px 14px 13px;margin-bottom:10px;background:var(--bone);position:relative}
+.route .n{font:400 26px/1 var(--disp);color:var(--blue);position:absolute;right:12px;top:8px}
+.route b{display:block;font:700 15px/1.25 var(--body);padding-right:26px}
+.route p{margin:6px 0 0;font-size:15px;line-height:1.4}
+.route .cond{display:block;margin-top:8px;font:600 10px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border-top:1px dashed var(--blue);padding-top:6px}
+.seal{display:inline-flex;align-items:center;gap:8px;font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green-2)}
+.seal svg{width:28px;height:28px}
+.act{display:grid;gap:10px;margin-top:6px}
+.btn{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:13px 14px;border:2px solid var(--green);background:var(--bone);color:var(--green);cursor:pointer;text-align:left}
+.btn:hover{background:var(--green);color:var(--bone)}
+.btn.pri{background:var(--green);color:var(--bone)}.btn.pri:hover{background:var(--blue);border-color:var(--blue)}
+.pack{display:none;border:2px solid var(--blue);padding:12px 14px;color:var(--blue);font:500 13.5px/1.45 var(--body);position:relative;background:var(--blue-wash)}
+.pack.show{display:block;animation:thump2 .3s both}
+@keyframes thump2{from{opacity:0;transform:translateY(8px)}}
+.pack b{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px}
+.foot{margin-top:20px;border-top:3px double var(--green);padding-top:12px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font:500 11px/1.5 var(--mono);letter-spacing:.04em;color:var(--green-2)}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}.key{justify-self:start;margin-top:20px}.rosette{right:-30%;opacity:.35}
+  .case{grid-template-columns:1fr}#strings{display:none}.stamp-ui{position:static;margin-top:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#ws">Skip to the workspace fragment</a>
+
+<!-- filters (stamp ink roughness) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -.9" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+</svg>
+
+<div class="sheet" id="sheet">
+  <div class="band t"><svg id="bandT" viewBox="0 0 1400 34" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+  <div class="micro t" id="microT" aria-hidden="true"></div>
+  <div class="micro b" id="microB" aria-hidden="true"></div>
+  <div class="band b"><svg id="bandB" viewBox="0 0 1400 34" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+
+  <div class="topline">
+    <span class="logo">The Fine Print</span>
+    <span class="serial">No. FP <b>0417</b> 2026 · Exploration C — “Stamp Paper”</span>
+    <span class="tag">Design exploration · synthetic</span>
+  </div>
+
+  <header class="hero" id="hero">
+    <svg class="rosette" id="rosette" viewBox="-130 -130 260 260" aria-hidden="true"></svg>
+    <div class="copy">
+      <p class="eyebrow">Printed by them · Signed by you · Explained by no one</p>
+      <h1><span>Signed,</span><span>sealed,</span><span><i>never explained.</i></span></h1>
+      <p class="lede">They engraved the terms. You were handed a pen. Bring us the document: we mark what it says, what it connects to, and where we're only guessing — in a different ink, so you can always tell.</p>
+      <a class="cta" href="#ws">Open a synthetic case file <span aria-hidden="true">→</span></a>
+    </div>
+    <aside class="key" aria-label="How the ink works">
+      <p><span class="g">GREEN</span> is what the document printed — quoted and checked against its source.</p>
+      <p><span class="b">Blue is what we, or you, added</span> — an interpretation, an assumption, an honest “we can't tell”.</p>
+      <p style="margin:0;font-size:13px;color:var(--green-2)">The two inks are never mixed in one line.</p>
+    </aside>
+    <div class="stamp-ui"><span>Click the paper to stamp it →</span><button id="stampBtn">Stamp</button><button id="clearBtn">Clear</button></div>
+    <div class="stampbed" id="bed"></div>
+  </header>
+
+  <!-- ===================== WORKSPACE (ACT) ===================== -->
+  <section class="ws" id="ws" aria-labelledby="wsT">
+    <div class="ws-head">
+      <div><h2 id="wsT">Case file · Knee procedure</h2><p>Kaveri Assure “Aarogya Select” · policy holder Asha Rao (synthetic) · prepared 20 Nov 2026 (demo date)</p></div>
+      <span class="demo">Demonstration · static example, not live analysis</span>
+    </div>
+    <div class="pills" aria-label="Stage"><span class="done">1 · Understand ✓</span><span class="done">2 · Protect ✓</span><span class="on">3 · Act</span></div>
+
+    <div class="case" id="case">
+      <svg id="strings" aria-hidden="true"></svg>
+
+      <div>
+        <h3 class="col-h"><span>Evidence index</span><span id="held"></span></h3>
+        <div class="binder" id="binder"></div>
+      </div>
+
+      <div>
+        <h3 class="col-h"><span>Issue summary · draft for you to review</span></h3>
+        <div class="paper" id="paper">
+          <h3>Planned knee procedure: what the policy says, and what is not yet known</h3>
+          <div class="meta">Every sentence carries one kind · select a sentence to trace its evidence</div>
+          <div id="sents"></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="col-h"><span>Possible routes · you choose</span></h3>
+        <div class="route"><span class="n">1</span><b>Ask the insurer to explain in writing</b><p>Ask whether clause 2.7 is being applied to the 2022 knee consultation, and how clause 8.1 would apply to the room you plan to use.</p><span class="cond">Conditions &amp; time windows · not loaded · check your policy and the insurer's own site</span></div>
+        <div class="route"><span class="n">2</span><b>Use the insurer's grievance process</b><p>If the answer is unclear or unsatisfactory, the insurer's own grievance route is usually the next step.</p><span class="cond">Illustrative · channel details unverified · confirm on the official source</span></div>
+        <div class="route"><span class="n">3</span><b>Official external escalation</b><p>An independent route may exist beyond the insurer. This prototype names none and cites no rule.</p>
+          <span class="seal" style="margin-top:8px"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-dasharray="3 2"/><circle cx="15" cy="15" r="9" fill="none" stroke="currentColor" stroke-dasharray="3 2"/><text x="15" y="18" text-anchor="middle" font-size="9" fill="currentColor" font-family="monospace">?</text></svg>Unverified · no source loaded</span></div>
+        <div class="act">
+          <button class="btn pri" id="packBtn">Prepare evidence pack (demo)</button>
+          <div class="pack" id="pack" role="status"><b>Draft · not submitted</b>In the real product this would assemble your summary and the passages above into a pack you review, edit and download. <u>You</u> submit it yourself, on the official site. We never file for you, and nothing here is a legal determination.</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Exploration C · Stamp Paper — security-print engraving for the institution's world; rubber-stamp ink for the reader's.</span><span>Synthetic content · no real insurer, person or rule · not legal advice</span></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var G='#0d3a2e';
+
+  /* ---------- guilloche rosette (hypotrochoids) ---------- */
+  var ro=document.getElementById('rosette');
+  function hypo(R,r,d,steps){var pts=[],T=Math.PI*2*r/gcd(R,r),n=steps||2400;for(var i=0;i<=n;i++){var t=T*i/n,k=(R-r)/r;pts.push(((R-r)*Math.cos(t)+d*Math.cos(k*t)).toFixed(2)+' '+((R-r)*Math.sin(t)-d*Math.sin(k*t)).toFixed(2))}return 'M'+pts.join(' L')}
+  function gcd(a,b){return b?gcd(b,a%b):a}
+  [[120,37,58,.55,.5],[120,43,46,.45,.45],[120,29,36,.5,.5],[96,31,30,.45,.4]].forEach(function(c){var s=c[0]/130*1;
+    el('path',{d:hypo(c[0],c[1],c[2],2600),fill:'none',stroke:G,'stroke-width':c[4],opacity:c[3]},ro)});
+  [128,100,70,40,14].forEach(function(r){el('circle',{cx:0,cy:0,r:r,fill:'none',stroke:G,'stroke-width':.6,opacity:.55},ro)});
+
+  /* ---------- guilloche border bands + microtext ---------- */
+  function band(svg){var h=34,w=1400,i;for(i=0;i<5;i++){var d1='M0 '+h/2,d2='M0 '+h/2;for(var x=0;x<=w;x+=6){var a=(x/w)*Math.PI*2*26+i*.55;d1+=' L'+x+' '+(h/2+13*Math.sin(a)).toFixed(2);d2+=' L'+x+' '+(h/2-13*Math.sin(a)).toFixed(2)}
+    el('path',{d:d1,fill:'none',stroke:G,'stroke-width':.7,opacity:.7},svg);el('path',{d:d2,fill:'none',stroke:G,'stroke-width':.7,opacity:.7},svg)}
+    el('line',{x1:0,y1:1,x2:w,y2:1,stroke:G,'stroke-width':1.4},svg);el('line',{x1:0,y1:h-1,x2:w,y2:h-1,stroke:G,'stroke-width':1.4},svg)}
+  band(document.getElementById('bandT'));band(document.getElementById('bandB'));
+  var mt='THE FINE PRINT · READ BEFORE YOU SIGN · ';var rep='';for(var i=0;i<90;i++)rep+=mt;
+  document.getElementById('microT').textContent=rep;document.getElementById('microB').textContent=rep;
+
+  /* ---------- rubber stamps ---------- */
+  var hero=document.getElementById('hero'),bed=document.getElementById('bed'),uid=0;
+  var KINDS=[{t:'c',a:'FINE PRINT · READ BEFORE YOU SIGN ·',m:'EXPLAINED'},{t:'r',a:'NOT YET AGREED'},{t:'c',a:'SOURCE CHECKED · SOURCE CHECKED ·',m:'VERIFIED'},{t:'o',a:'ASK FIRST'},{t:'r',a:'WE CAN’T TELL — SAYS SO'},{t:'c',a:'YOU DECIDE · YOU DECIDE · YOU DECIDE ·',m:'YOUR MOVE'}];
+  var ki=0;
+  function stamp(x,y){var k=KINDS[ki++%KINDS.length],rot=(Math.random()*26-13).toFixed(1),id='sp'+(uid++),wrap=document.createElement('div');wrap.className='stamp';var s,sz=k.t==='c'?170:k.t==='o'?190:230;
+    if(k.t==='c'){s=el('svg',{width:sz,height:sz,viewBox:'0 0 170 170'});el('circle',{cx:85,cy:85,r:80,fill:'none',stroke:'currentColor','stroke-width':4},s);el('circle',{cx:85,cy:85,r:72,fill:'none',stroke:'currentColor','stroke-width':1.2},s);el('circle',{cx:85,cy:85,r:44,fill:'none',stroke:'currentColor','stroke-width':1.6},s);
+      el('path',{id:id,d:'M85 85 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0',fill:'none'},s);var t=el('text',{'font-size':11.5,'font-weight':700,'letter-spacing':'2.2','font-family':'Lucida Sans Typewriter,Courier New,monospace',fill:'currentColor'},s);var tp=el('textPath',{href:'#'+id},t,k.a+' '+k.a);
+      el('text',{x:85,y:91,'text-anchor':'middle','font-size':k.m.length>8?15:19,'font-weight':700,'font-family':'Engravers MT,Georgia,serif',fill:'currentColor'},s,k.m)}
+    else if(k.t==='r'){s=el('svg',{width:sz,height:80,viewBox:'0 0 230 80'});el('rect',{x:3,y:3,width:224,height:74,fill:'none',stroke:'currentColor','stroke-width':4,rx:3},s);el('rect',{x:10,y:10,width:210,height:60,fill:'none',stroke:'currentColor','stroke-width':1.2},s);el('text',{x:115,y:49,'text-anchor':'middle','font-size':k.a.length>16?17:25,'font-weight':700,'font-family':'Engravers MT,Georgia,serif',fill:'currentColor'},s,k.a)}
+    else{s=el('svg',{width:sz,height:100,viewBox:'0 0 190 100'});el('ellipse',{cx:95,cy:50,rx:90,ry:44,fill:'none',stroke:'currentColor','stroke-width':4},s);el('ellipse',{cx:95,cy:50,rx:82,ry:36,fill:'none',stroke:'currentColor','stroke-width':1.2},s);el('text',{x:95,y:58,'text-anchor':'middle','font-size':26,'font-weight':700,'font-family':'Engravers MT,Georgia,serif',fill:'currentColor'},s,k.a)}
+    wrap.appendChild(s);var w=s.getAttribute('width'),h=s.getAttribute('height');wrap.style.left=(x-w/2)+'px';wrap.style.top=(y-h/2)+'px';wrap.style.setProperty('--t','rotate('+rot+'deg)');wrap.style.transform='rotate('+rot+'deg)';bed.appendChild(wrap);
+    while(bed.children.length>9)bed.removeChild(bed.firstChild)}
+  hero.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;var b=hero.getBoundingClientRect();stamp(e.clientX-b.left,e.clientY-b.top)});
+  document.getElementById('stampBtn').addEventListener('click',function(){var b=hero.getBoundingClientRect();stamp(b.width*(.25+Math.random()*.5),b.height*(.2+Math.random()*.5))});
+  document.getElementById('clearBtn').addEventListener('click',function(){bed.innerHTML=''});
+  setTimeout(function(){var b=hero.getBoundingClientRect();if(b.width>700)stamp(b.width*.68,b.height*.28)},700);
+
+  /* ---------- case file (SYNTHETIC) ---------- */
+  var EV=[{id:'E1',n:'Policy wording',s:'pp. 9, 11, 14, 15, 17, 18, 22',held:1},{id:'E2',n:'Schedule of benefits',s:'start date · sum insured · p. 2',held:1},
+          {id:'E3',n:'2022 knee consultation record',s:'not held',held:0},{id:'E4',n:'Proposal form as submitted',s:'not held',held:0},{id:'E5',n:'Doctor’s written diagnosis',s:'not held',held:0}];
+  var SN=[{k:'says',l:'Document says',t:'Clause 4.2: claims from a Pre-existing Disease “are not payable until thirty-six (36) continuous months of coverage have elapsed from the Policy Start Date.”',ev:['E1'],src:'Policy wording · clause 4.2 · p.14'},
+          {k:'read',l:'Read from document',t:'Sum Insured ₹5,00,000.',ev:['E2'],src:'Schedule · p.2 · extraction confidence: high (demo)'},
+          {k:'told',l:'You told us',t:'Policy Start Date 14 March 2024.',ev:['E2'],src:'Entered by the policyholder · demo assumption'},
+          {k:'view',l:'Our reading',t:'If the knee condition counts as pre-existing under clause 2.7, a claim made before about 14 March 2027 may not be payable. The exact last day is not stated.',ev:['E1','E2'],src:'Built from 2.7 + 4.2 + start date · moderate confidence'},
+          {k:'unk',l:'We can’t tell',t:'Whether the 2022 consultation was “diagnosed, treated or … medical advice” under 2.7, and what was disclosed at purchase. The records we would need are not held.',ev:['E3','E4','E5'],src:'Missing evidence · see index'},
+          {k:'says',l:'Document says',t:'Clause 6.3: planned admissions “must be notified at least three (3) days before admission.”',ev:['E1'],src:'Policy wording · clause 6.3 · p.15'},
+          {k:'rule',l:'Rule indicates',t:'A separate external rule on waiting periods may apply. Not loaded in this prototype; nothing is cited or relied on.',ev:[],src:'Unverified placeholder · no source'}];
+  var binder=document.getElementById('binder'),sents=document.getElementById('sents'),caseEl=document.getElementById('case'),strings=document.getElementById('strings'),evEls={},snEls=[];
+  document.getElementById('held').textContent=EV.filter(function(e){return e.held}).length+' of '+EV.length+' held';
+  EV.forEach(function(e){var b=document.createElement('button');b.className='ev'+(e.held?'':' miss');b.innerHTML='<span class="st">'+(e.held?'held':'missing')+'</span><b>'+e.n+'</b><span>'+e.s+'</span>';
+    b.addEventListener('click',function(){trace(null,e.id)});evEls[e.id]=b;binder.appendChild(b)});
+  SN.forEach(function(s,i){var b=document.createElement('button');b.className='sent';b.dataset.k=s.k;b.innerHTML='<span class="kk">'+s.l+'</span><span class="tx">'+s.t+'</span><small>↳ '+s.src+'</small>';
+    b.addEventListener('click',function(){trace(i)});b.addEventListener('mouseenter',function(){if(!locked)trace(i,null,true)});snEls.push(b);sents.appendChild(b)});
+  var locked=false,curI=null,curE=null;
+  function trace(i,evId,hover){locked=!hover;curI=i;curE=evId;
+    snEls.forEach(function(b,j){b.classList.toggle('on',!!(i===j||(evId&&SN[j].ev.indexOf(evId)>-1)))});
+    EV.forEach(function(e){evEls[e.id].classList.toggle('lit',!!((i!=null&&SN[i].ev.indexOf(e.id)>-1)||e.id===evId))});
+    drawStrings()}
+  function drawStrings(){strings.innerHTML='';if(innerWidth<=980)return;var c=caseEl.getBoundingClientRect(),pairs=[];
+    snEls.forEach(function(b,j){if(!b.classList.contains('on'))return;SN[j].ev.forEach(function(id){if(curI!=null||id===curE)pairs.push([b,evEls[id]])})});
+    pairs.forEach(function(p,n){var a=p[0].getBoundingClientRect(),e=p[1].getBoundingClientRect(),
+      x1=a.left-c.left+8,y1=a.top-c.top+20,x2=e.right-c.left,y2=e.top+e.height/2-c.top,mx=(x1+x2)/2;
+      var path=el('path',{d:'M'+x1+' '+y1+' C '+(mx)+' '+y1+', '+(mx)+' '+y2+', '+x2+' '+y2},strings);
+      el('circle',{cx:x1,cy:y1,r:4.5},strings);el('circle',{cx:x2,cy:y2,r:4.5},strings);
+      if(!reduce){var L=path.getTotalLength();path.style.strokeDasharray=L;path.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:420,delay:n*60,easing:'ease-out',fill:'both'})}
+      if(p[1].classList.contains('miss'))path.setAttribute('stroke-dasharray','5 6')})}
+  addEventListener('resize',drawStrings);
+  trace(4);
+
+  /* ---------- evidence pack (demo) ---------- */
+  document.getElementById('packBtn').addEventListener('click',function(){var p=document.getElementById('pack');p.classList.add('show')});
+})();
+</script>
+</body>
+</html>

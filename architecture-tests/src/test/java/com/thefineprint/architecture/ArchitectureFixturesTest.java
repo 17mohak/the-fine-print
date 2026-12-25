@@ -24,9 +24,9 @@ class ArchitectureFixturesTest {
     private static final JavaClasses COMPLIANT = new ClassFileImporter().importPackages(GOOD, "fixtures.vendor");
 
     @Test
-    void detectsPlatformDependencyOnCia() {
-        assertViolation(BoundaryRules.platformMustNotDependOnCia(BAD), "CiaImportingService");
-        assertClean(BoundaryRules.platformMustNotDependOnCia(GOOD));
+    void detectsPlatformDependencyOnLab() {
+        assertViolation(BoundaryRules.platformMustNotDependOnLab(BAD), "LabImportingService");
+        assertClean(BoundaryRules.platformMustNotDependOnLab(GOOD));
     }
 
     @Test

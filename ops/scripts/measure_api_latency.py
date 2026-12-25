@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""End-to-end latency of the three /algo/* endpoints (HTTP round trip to a running cia-demo, loopback).
+"""End-to-end latency of the three /algo/* endpoints (HTTP round trip to a running lab-demo, loopback).
 
-Usage: python ops/scripts/measure_api_latency.py [--base-url URL] [--runs 200] [--out docs/cia/evidence/api-latency.csv]
+Usage: python ops/scripts/measure_api_latency.py [--base-url URL] [--runs 200] [--out docs/lab/evidence/api-latency.csv]
 Reports median, p95 and max per scenario after a warm-up. Standard library only. These numbers include HTTP,
-JSON and Tomcat overhead, so they are NOT algorithm benchmarks (those are in cia/cia-bench).
+JSON and Tomcat overhead, so they are NOT algorithm benchmarks (those are in lab/lab-bench).
 """
 import argparse, csv, json, pathlib, statistics, time, urllib.request
 
@@ -27,7 +27,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="http://127.0.0.1:8090")
     ap.add_argument("--runs", type=int, default=200)
-    ap.add_argument("--out", default=str(ROOT / "docs/cia/evidence/api-latency.csv"))
+    ap.add_argument("--out", default=str(ROOT / "docs/lab/evidence/api-latency.csv"))
     a = ap.parse_args()
     rows = []
     # extra scale scenarios: evidence check over a large source (400 clauses, the documented limit)

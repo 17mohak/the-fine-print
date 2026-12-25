@@ -14,8 +14,8 @@ import org.junit.jupiter.api.io.TempDir;
 
 /**
  * Builds a throwaway multi-project build with Gradle TestKit to prove that {@code verifyBoundaries}
- * really fails on forbidden dependencies. The {@code :cia:cia-placeholder} project here exists only inside
- * the temporary test build; the real repository contains no cia-* modules (D-21).
+ * really fails on forbidden dependencies. The {@code :lab:lab-placeholder} project here exists only inside
+ * the temporary test build; the real repository contains no lab-* modules (D-21).
  */
 class BoundariesPluginFunctionalTest {
 
@@ -27,10 +27,10 @@ class BoundariesPluginFunctionalTest {
         write("settings.gradle.kts", """
                 rootProject.name = "boundary-fixture"
                 include(":platform:app", ":platform:shared",
-                        ":platform:domains:alpha", ":platform:domains:beta", ":cia:cia-placeholder")
+                        ":platform:domains:alpha", ":platform:domains:beta", ":lab:lab-placeholder")
                 """);
         for (String p : new String[] {"platform/app", "platform/shared", "platform/domains/alpha",
-                "platform/domains/beta", "cia/cia-placeholder"}) {
+                "platform/domains/beta", "lab/lab-placeholder"}) {
             module(p, "");
         }
     }
@@ -44,23 +44,23 @@ class BoundariesPluginFunctionalTest {
     }
 
     @Test
-    void failsWhenPlatformDependsOnCiaDirectly() throws IOException {
-        module("platform/app", "implementation(project(\":cia:cia-placeholder\"))");
+    void failsWhenPlatformDependsOnLabDirectly() throws IOException {
+        module("platform/app", "implementation(project(\":lab:lab-placeholder\"))");
         BuildResult result = runner().buildAndFail();
-        assertThat(result.getOutput()).contains("resolves CIA project :cia:cia-placeholder");
+        assertThat(result.getOutput()).contains("resolves lab project :lab:lab-placeholder");
     }
 
     @Test
-    void failsWhenPlatformReachesCiaTransitively() throws IOException {
-        module("platform/shared", "implementation(project(\":cia:cia-placeholder\"))");
+    void failsWhenPlatformReachesLabTransitively() throws IOException {
+        module("platform/shared", "implementation(project(\":lab:lab-placeholder\"))");
         module("platform/app", "implementation(project(\":platform:shared\"))");
         BuildResult result = runner().buildAndFail();
-        assertThat(result.getOutput()).contains(":platform:app resolves CIA project :cia:cia-placeholder");
+        assertThat(result.getOutput()).contains(":platform:app resolves lab project :lab:lab-placeholder");
     }
 
     @Test
-    void failsWhenPlatformTestClasspathContainsCia() throws IOException {
-        module("platform/app", "testImplementation(project(\":cia:cia-placeholder\"))");
+    void failsWhenPlatformTestClasspathContainsLab() throws IOException {
+        module("platform/app", "testImplementation(project(\":lab:lab-placeholder\"))");
         BuildResult result = runner().buildAndFail();
         assertThat(result.getOutput()).contains("[testRuntimeClasspath]");
     }
@@ -82,8 +82,8 @@ class BoundariesPluginFunctionalTest {
     }
 
     @Test
-    void ciaProjectsAreNotGivenTheCheck() throws IOException {
-        BuildResult result = runner().withArguments(":cia:cia-placeholder:tasks", "--all").build();
+    void labProjectsAreNotGivenTheCheck() throws IOException {
+        BuildResult result = runner().withArguments(":lab:lab-placeholder:tasks", "--all").build();
         assertThat(result.getOutput()).doesNotContain("verifyBoundaries");
     }
 
