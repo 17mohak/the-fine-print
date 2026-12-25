@@ -40,6 +40,7 @@ tasks.test {
     dependsOn(":doc-worker:installDist")
     systemProperty("fineprint.worker.libraries", workerLibraries.get().asFile.path)
     systemProperty("fineprint.samples", rootDir.resolve("data/samples/documents").path)
+    systemProperty("fineprint.hosting-headers", rootDir.resolve("ops/deploy/google/headers.json").path)
     systemProperty("fineprint.openapi", rootDir.resolve("api/openapi.yaml").path)
 }
 

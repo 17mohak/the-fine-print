@@ -44,12 +44,16 @@ class RequestGuard extends OncePerRequestFilter {
     private final RequestLimits requests;
     private final RequestLimits uploads;
     private final boolean secure;
+    private final String publicAddress;
+    private final String addressHeader;
     private final ObjectMapper json;
 
     RequestGuard(ServiceSettings settings, Clock clock, ObjectMapper json) {
         this.requests = new RequestLimits(clock, Duration.ofMinutes(1), settings.requests().perMinute());
         this.uploads = new RequestLimits(clock, Duration.ofMinutes(10), settings.requests().uploadsPerTenMinutes());
         this.secure = settings.secureCookies();
+        this.publicAddress = settings.publicAddress();
+        this.addressHeader = settings.requests().addressHeader();
         this.json = json;
     }
 
@@ -100,7 +104,7 @@ class RequestGuard extends OncePerRequestFilter {
     }
 
     private Problem refuse(HttpServletRequest request) {
-        String address = request.getRemoteAddr();
+        String address = address(request);
         if (!requests.permit(address)) {
             return Problem.TOO_MANY_REQUESTS;
         }
@@ -118,7 +122,12 @@ class RequestGuard extends OncePerRequestFilter {
         return unknownLength || request.getContentLengthLong() > MAX_JSON_BODY ? Problem.BAD_REQUEST : null;
     }
 
-    private static boolean sameSite(HttpServletRequest request) {
+    private String address(HttpServletRequest request) {
+        String told = addressHeader.isBlank() ? null : request.getHeader(addressHeader);
+        return told == null || told.isBlank() ? request.getRemoteAddr() : told.strip();
+    }
+
+    private boolean sameSite(HttpServletRequest request) {
         String fetchSite = request.getHeader("Sec-Fetch-Site");
         if (fetchSite != null && !fetchSite.equals("same-origin")) {
             return false;
@@ -126,6 +135,9 @@ class RequestGuard extends OncePerRequestFilter {
         String origin = request.getHeader("Origin");
         if (origin == null) {
             return true; // not sent by a browser page; the own-request header above was
+        }
+        if (!publicAddress.isBlank()) {
+            return origin.equalsIgnoreCase(publicAddress);
         }
         try {
             return URI.create(origin).getRawAuthority() != null

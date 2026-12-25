@@ -1,0 +1,13 @@
+# What Cloud Build does not need. The rest is what .dockerignore lets through.
+.git
+.github
+.gradle
+**/build/
+!**/src/**/build/
+**/node_modules/
+**/.env
+docs
+e2e
+launch-kit
+prototype
+ops

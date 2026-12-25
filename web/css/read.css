@@ -20,6 +20,7 @@ h1[tabindex]:focus,h2[tabindex]:focus,.clause:focus{outline:none}
 .drop input:focus-visible+label{outline:3px solid var(--vermilion);outline-offset:3px}
 .promise{border-top:1px solid var(--line);padding-top:1.25rem;margin-top:.75rem}
 .promise h2,.documents h2{font-size:1.0625rem;margin-bottom:.5rem}
+.promise .early{margin-top:.75rem}
 .promise li{padding-left:1.1rem;position:relative;margin-bottom:.3rem}
 .promise li::before{content:"";position:absolute;left:0;top:.7em;width:.5rem;border-top:2px solid var(--vermilion)}
 .documents li{display:flex;align-items:center;gap:.5rem 1rem;padding:.6rem 0;border-top:1px solid var(--line)}

@@ -17,23 +17,25 @@ class Workspaces {
 
     private final WorkspaceTokens tokens;
     private final boolean secure;
+    private final String name;
     private final Duration lifetime;
 
     Workspaces(WorkspaceTokens tokens, ServiceSettings settings) {
         this.tokens = tokens;
         this.secure = settings.secureCookies();
+        this.name = settings.cookieName().isBlank() ? defaultName(secure) : settings.cookieName();
         this.lifetime = settings.workspaces().maximumTime();
     }
 
     /** With https, the __Host- prefix makes browsers refuse a cookie set by a sibling domain or over http. */
-    private String name() {
+    private static String defaultName(boolean secure) {
         return secure ? "__Host-fineprint" : "fineprint";
     }
 
     Optional<WorkspaceId> current(HttpServletRequest request) {
         if (request.getCookies() != null) {
             for (Cookie cookie : request.getCookies()) {
-                if (cookie.getName().equals(name())) {
+                if (cookie.getName().equals(name)) {
                     return tokens.identify(cookie.getValue());
                 }
             }
@@ -59,7 +61,7 @@ class Workspaces {
     }
 
     private void set(HttpServletResponse response, String value, Duration age) {
-        response.addHeader(HttpHeaders.SET_COOKIE, ResponseCookie.from(name(), value).httpOnly(true).secure(secure)
+        response.addHeader(HttpHeaders.SET_COOKIE, ResponseCookie.from(name, value).httpOnly(true).secure(secure)
                 .sameSite("Strict").path("/").maxAge(age).build().toString());
     }
 }

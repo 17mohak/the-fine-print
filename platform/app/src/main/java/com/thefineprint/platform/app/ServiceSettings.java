@@ -9,10 +9,13 @@ import org.springframework.util.unit.DataSize;
  * Everything an operator can set. Defaults and explanations are in {@code application.yaml}.
  *
  * @param secureCookies true whenever the service is reached over https
+ * @param cookieName empty for the default; some hosts pass on only a cookie with a certain name
+ * @param publicAddress for example https://policy.example, when a host in front changes the Host header; else empty
+ * @param hostedBy who runs the computers this service is on, told to visitors; empty says nothing
  */
 @ConfigurationProperties("fineprint")
-public record ServiceSettings(boolean secureCookies, Uploads uploads, Workspaces workspaces, Worker worker, Ocr ocr,
-        Requests requests, Model model) {
+public record ServiceSettings(boolean secureCookies, String cookieName, String publicAddress, String hostedBy,
+        Uploads uploads, Workspaces workspaces, Worker worker, Ocr ocr, Requests requests, Model model) {
 
     public record Uploads(DataSize maxFileSize, int maxPages, int maxCharacters, int concurrent, Duration timeLimit) {
     }
@@ -29,8 +32,12 @@ public record ServiceSettings(boolean secureCookies, Uploads uploads, Workspaces
     public record Ocr(String executable, String languages, int maxPages, Duration timeLimit) {
     }
 
-    /** Per visitor address. */
-    public record Requests(int perMinute, int uploadsPerTenMinutes) {
+    /**
+     * Per visitor address.
+     *
+     * @param addressHeader header in which the host in front puts the visitor's address; empty uses the connection
+     */
+    public record Requests(int perMinute, int uploadsPerTenMinutes, String addressHeader) {
     }
 
     /** @param endpoint empty switches the optional model review off */
