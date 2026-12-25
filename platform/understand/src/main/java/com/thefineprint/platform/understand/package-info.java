@@ -1,9 +1,7 @@
 /**
- * <b>understand</b> — PLACEHOLDER (Track P, P0).
+ * <b>understand</b>: document structure, definitions, references and values, and the assembly of an analysis from what
+ * domain modules propose.
  *
- * <p>Responsibility (ARCHITECTURE_OVERVIEW section 5): classification, segmentation, extraction orchestration, Q&A and comparison.
- * <p>Must not: answer without verified support.
- * <p>Status: no implementation is authorised under D-21. Planned phase: P2/P3, which needs its own recorded
- * authorisation.
+ * <p>Must not: show a finding whose quotation was not verified, or report a relation the document does not state.
  */
 package com.thefineprint.platform.understand;

@@ -1,9 +1,15 @@
-# `doc-worker/` — sandboxed Python document worker — placeholder
+# `doc-worker/`: the sandboxed document worker
 
-**No worker code exists.** The worker and the Java worker broker are excluded from P0 (D-21 clause 2). They are
-P1 work, and P1 requires its own authorisation plus the G0-SEC security-specialist review of the
-worker-isolation design (ARCHITECTURE_OVERVIEW section 4).
+The only code in this repository that interprets the bytes of an uploaded PDF. The platform starts it as a **separate
+process for each job**, passes the file on standard input, reads the result from standard output and discards it.
 
-For P0, the development stack contains only an **inert stub container** (`doc-worker-stub` in
-`ops/compose/compose.yaml`). It prints a banner and sleeps: it has no network, parses nothing and speaks no
-protocol. Its hardening flags are conservative defaults for an inert container, **not** the P1 isolation design.
+| Command | Output |
+|---|---|
+| `extract` | One JSON object per line: the document, each page with positioned words, then an end marker |
+| `render --from N --to M` | Page images (PNG), each prefixed with its page number and length |
+
+- It holds no credentials, receives an empty environment, writes no files and makes no network calls.
+- The platform limits its memory, running time and output size, and treats everything it returns as untrusted.
+- Pages without a text layer are read with Tesseract when `--tesseract` is given. Without it they are reported as unread.
+
+Design and residual risks: [ADR-0011](../docs/adr/0011-in-memory-workspace-and-java-worker.md).

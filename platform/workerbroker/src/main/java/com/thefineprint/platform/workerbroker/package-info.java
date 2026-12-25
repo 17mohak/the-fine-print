@@ -1,9 +1,6 @@
 /**
- * <b>workerbroker</b> — PLACEHOLDER (Track P, P0).
+ * <b>workerbroker</b>: starts the document worker, one process per job, and validates what it returns.
  *
- * <p>Responsibility (ARCHITECTURE_OVERVIEW section 5): worker job leasing, byte streaming to the sandboxed worker, result validation.
- * <p>Must not: trust worker results.
- * <p>Status: no implementation is authorised under D-21. Planned phase: P1, after G0-SEC, which needs its own recorded
- * authorisation.
+ * <p>Must not: trust worker results, or parse file content itself (ARCHITECTURE_OVERVIEW section 4, ADR-0011).
  */
 package com.thefineprint.platform.workerbroker;

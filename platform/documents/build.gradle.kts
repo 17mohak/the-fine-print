@@ -1,4 +1,9 @@
-// Placeholder module (P0). No code is authorised here yet (D-21).
+// Upload checks and the in-memory document store with its expiry and deletion rules (ADR-0011).
 plugins {
     id("fineprint.java-conventions")
+}
+
+dependencies {
+    api(project(":core-api"))
+    api(project(":platform:identity-access"))
 }

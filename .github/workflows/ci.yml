@@ -1,6 +1,5 @@
-# THE FINE PRINT — P0 CI pipeline (IMPLEMENTATION_ROADMAP P0; ADR-0007).
+# Checks for every pull request and for main (ADR-0007).
 # Third-party actions are pinned by full commit SHA (tag in the trailing comment). Images are pinned by digest.
-# Runs on GitHub (17mohak/the-fine-print). Results: docs/evidence/p0/VERIFICATION.md.
 name: ci
 
 on:

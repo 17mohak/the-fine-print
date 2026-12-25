@@ -1,0 +1,7 @@
+@page { size: A4; margin: 22mm 20mm 20mm; @bottom-left { content: "Synthetic specimen"; font: 7.5pt Arial; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt Arial; } }
+body { font: 10.5pt/1.5 Georgia, "Times New Roman", serif; color: #111; }
+h1 { font-size: 19pt; margin: 0 0 4pt; } h2 { font-size: 13pt; margin: 16pt 0 6pt; } h3 { font-size: 10.5pt; margin: 10pt 0 2pt; }
+p { margin: 0 0 7pt; text-align: justify; } .i { margin-left: 16pt; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 4pt 0 10pt; } td, th { border: .6pt solid #555; padding: 3pt 6pt; text-align: left; }
+.syn { border: 1pt solid #111; padding: 6pt 8pt; font: 9pt/1.4 Arial, sans-serif; margin: 8pt 0 14pt; }
+.break { page-break-before: always; }

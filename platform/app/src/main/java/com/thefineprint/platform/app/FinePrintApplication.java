@@ -2,14 +2,13 @@ package com.thefineprint.platform.app;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
-/**
- * Composition root of THE FINE PRINT platform.
- *
- * <p>P0 scaffolding only: the application starts and exposes the actuator health endpoint. It has no data
- * source, no security configuration and no business endpoints; those arrive in authorised later phases.
- */
+/** Composition root of The Fine Print: wires the modules together and serves the web application and its API. */
 @SpringBootApplication
+@ConfigurationPropertiesScan
+@EnableScheduling
 public class FinePrintApplication {
 
     public static void main(String[] args) {

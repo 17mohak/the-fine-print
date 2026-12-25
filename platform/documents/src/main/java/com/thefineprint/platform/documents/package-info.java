@@ -1,9 +1,7 @@
 /**
- * <b>documents</b> — PLACEHOLDER (Track P, P0).
+ * <b>documents</b>: upload checks and the document store. Documents are held in memory only, belong to exactly one
+ * workspace, expire, and are gone once removed (ADR-0011).
  *
- * <p>Responsibility (ARCHITECTURE_OVERVIEW section 5): upload validation (magic bytes, size), keyed hashing, versioning, document status machine.
- * <p>Must not: parse untrusted file content.
- * <p>Status: no implementation is authorised under D-21. Planned phase: P1, which needs its own recorded
- * authorisation.
+ * <p>Must not: interpret file content beyond its signature and size, or write a document to disk.
  */
 package com.thefineprint.platform.documents;

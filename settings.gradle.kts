@@ -21,6 +21,9 @@ include(":core-api")
 // OpenAPI skeleton and its validation test.
 include(":api")
 
+// Sandboxed document worker: a separate program, never on a platform classpath (ADR-0011).
+include(":doc-worker")
+
 // Platform modular monolith. Every module except :platform:app is an empty placeholder in P0.
 val platformModules = listOf(
     "app",
