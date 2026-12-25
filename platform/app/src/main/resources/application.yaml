@@ -1,16 +1,76 @@
-# P0 development defaults. Safe local defaults only; no secrets, no data source.
+# Defaults for running on one's own computer. Every value can be set from the environment, for example
+# FINEPRINT_UPLOADS_MAX_PAGES=80. See docs/CONFIGURATION.md and .env.example.
+fineprint:
+  secure-cookies: false            # set to true whenever the service is reached over https
+  uploads:
+    max-file-size: 15MB
+    max-pages: 150
+    max-characters: 1000000
+    concurrent: 6                  # files received at the same moment
+    time-limit: 90s
+  workspaces:
+    max-documents: 3
+    max-total-size: 400MB          # all visitors together, held in memory
+    idle-time: 30m                 # erased this long after the last use
+    maximum-time: 2h               # erased this long after the first upload, used or not
+  worker:
+    libraries: doc-worker/build/install/doc-worker/lib
+    heap-megabytes: 384
+    concurrency: 2                 # PDFs read at the same moment, each in its own process
+    queue: 20
+    extract-timeout: 60s
+    render-timeout: 45s
+    page-image-dpi: 110
+  ocr:
+    executable: ""                 # path of tesseract; empty = scanned pages are reported, not read
+    languages: eng+hin
+    max-pages: 20
+    time-limit: 45s
+  requests:                        # per visitor address
+    per-minute: 600
+    uploads-per-ten-minutes: 30
+  model:                           # optional; empty endpoint = no document text ever leaves this service
+    endpoint: ""
+    api-key: ""
+    name: ""
+    provider: ""
+    timeout: 60s
+    max-document-characters: 60000
+    max-output-tokens: 4000
+
 spring:
   application:
-    name: fineprint-api
+    name: the-fine-print
   main:
     banner-mode: "off"
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-cache: true           # always revalidate, so a new version is used at once
 
 server:
-  address: 127.0.0.1   # loopback only
+  address: 127.0.0.1               # loopback only; the container sets 0.0.0.0
   port: 8080
+  shutdown: graceful
+  server-header: ""
+  max-http-request-header-size: 16KB
   error:
     include-message: never
     include-stacktrace: never
+    include-path: never
+  tomcat:
+    connection-timeout: 20s
+    keep-alive-timeout: 30s
+    max-connections: 500
+    max-swallow-size: 20MB         # lets a refused upload end with an explanation, not a broken connection
+    threads:
+      max: 60
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,text/javascript,application/javascript,application/json,image/svg+xml
 
 management:
   endpoints:
@@ -20,3 +80,12 @@ management:
   endpoint:
     health:
       show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,documentWorker
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level %X{requestId:-} %logger{0} : %msg%n%ex{short}"

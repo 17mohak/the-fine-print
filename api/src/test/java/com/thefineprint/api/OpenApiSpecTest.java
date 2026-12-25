@@ -3,6 +3,7 @@ package com.thefineprint.api;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.PathItem.HttpMethod;
 import io.swagger.v3.parser.OpenAPIV3Parser;
 import io.swagger.v3.parser.core.models.ParseOptions;
 import io.swagger.v3.parser.core.models.SwaggerParseResult;
@@ -37,16 +38,18 @@ class OpenApiSpecTest {
     }
 
     @Test
-    void definesTheCrossCuttingConventions() {
+    void describesErrorsAndProtectsEveryChangingOperation() {
         OpenAPI api = result.getOpenAPI();
-        assertThat(api.getComponents().getSchemas()).containsKeys("Problem", "PageInfo");
-        List<?> required =api.getComponents().getSchemas().get("Problem").getRequired();
-        assertThat(List.copyOf(required)).map(String::valueOf).contains("traceId");
-        assertThat(api.getComponents().getParameters()).containsKeys("Cursor", "Limit", "IdempotencyKey");
-    }
-
-    @Test
-    void definesNoOperationsInP0() {
-        assertThat(result.getOpenAPI().getPaths() == null || result.getOpenAPI().getPaths().isEmpty()).isTrue();
+        List<?> required = api.getComponents().getSchemas().get("Problem").getRequired();
+        assertThat(List.copyOf(required)).map(String::valueOf).contains("traceId", "code");
+        assertThat(api.getPaths()).isNotEmpty();
+        api.getPaths().forEach((path, item) -> item.readOperationsMap().forEach((method, operation) -> {
+            assertThat(operation.getResponses()).as(method + " " + path).containsKey("default");
+            if (method != HttpMethod.GET) {
+                assertThat(operation.getParameters()).as(method + " " + path)
+                        .anyMatch(p -> String.valueOf(p.get$ref()).endsWith("OwnRequest")
+                                || "X-Fine-Print".equals(p.getName()));
+            }
+        }));
     }
 }

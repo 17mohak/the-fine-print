@@ -1,4 +1,4 @@
-// OpenAPI skeleton (api/openapi.yaml) and a test that validates it.
+// The API description (api/openapi.yaml) and a test that validates it.
 plugins {
     id("fineprint.java-conventions")
 }

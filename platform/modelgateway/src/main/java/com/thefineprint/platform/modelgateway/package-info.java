@@ -1,9 +1,8 @@
 /**
- * <b>modelgateway</b> — PLACEHOLDER (Track P, P0).
+ * <b>modelgateway</b>: the only path to an external language model. It limits what is sent, removes obvious personal
+ * identifiers, and accepts only answers of an exact shape.
  *
- * <p>Responsibility (ARCHITECTURE_OVERVIEW section 5): the only path to model providers: provider abstraction, redaction, schemas, budgets.
- * <p>Must not: call unapproved providers.
- * <p>Status: no implementation is authorised under D-21. Planned phase: P2, which needs its own recorded
- * authorisation.
+ * <p>Must not: be called without the reader's consent for that document, log prompts or answers, or treat anything a
+ * model returns as established. Quotations are verified by {@code provenance} afterwards.
  */
 package com.thefineprint.platform.modelgateway;

@@ -35,6 +35,7 @@ public final class StoredDocument<R> {
     private final String fingerprint;
     private final byte[] original;
     private final Map<Integer, byte[]> pageImages = new LinkedHashMap<>(16, 0.75f, true);
+    private final Object drawing = new Object();
     private long imageBytes;
     private Stage stage = Stage.RECEIVED;
     private String failure = "";
@@ -124,6 +125,11 @@ public final class StoredDocument<R> {
 
     public synchronized boolean removed() {
         return removed;
+    }
+
+    /** Held while pages are drawn, so that requests for the same document do not draw them twice. */
+    public Object drawingLock() {
+        return drawing;
     }
 
     public synchronized Optional<byte[]> pageImage(int page) {
