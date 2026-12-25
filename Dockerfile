@@ -2,7 +2,7 @@
 #   docker build -t the-fine-print .
 # How to run it: docs/DEPLOYMENT.md. Base images are pinned by digest; Dependabot proposes updates.
 
-FROM eclipse-temurin:21-jdk-noble@sha256:94b1944cddd1829ecf6adec6f7b0dd9eb8727320d91309cf053ee9429baf5630 AS build
+FROM eclipse-temurin:25-jdk-noble@sha256:4b8048a40721206a8880e8cd3a6a699fb3d94be4afb5c8ff587bbd8b303149a1 AS build
 WORKDIR /source
 COPY . .
 RUN ./gradlew :platform:app:bootJar :doc-worker:installDist --no-daemon --console=plain \
@@ -11,7 +11,7 @@ RUN ./gradlew :platform:app:bootJar :doc-worker:installDist --no-daemon --consol
  && test -s /out/app.jar \
  && cp -r doc-worker/build/install/doc-worker/lib /out/worker
 
-FROM eclipse-temurin:21-jre-noble@sha256:24993b031606539deb2743c4623a63285995177fcabbf8f99378a241dddab5f7
+FROM eclipse-temurin:25-jre-noble@sha256:e1f573688f5faf6da5726c0edc3a52bfd8b160f512532ba3aa5a37a79d5c9ffb
 # Fonts are for PDFs that name a font without including it.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin \
