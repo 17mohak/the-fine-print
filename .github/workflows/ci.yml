@@ -26,7 +26,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       # setup-gradle validates the wrapper JAR checksum against Gradle's published checksums.
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           validate-wrappers: true
       - name: Build and test (includes ArchUnit, TestKit boundary tests and verifyBoundaries)
@@ -96,7 +96,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Scans the committed Gradle lockfiles (including the build's own plugin classpath) and the dependency
       # verification metadata against the OSV database. Reviewed overrides: osv-scanner.toml.
-      - uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+      - uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
         with:
           scan-args: |-
             --recursive
