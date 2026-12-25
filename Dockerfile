@@ -5,7 +5,7 @@
 FROM eclipse-temurin:21-jdk-noble@sha256:94b1944cddd1829ecf6adec6f7b0dd9eb8727320d91309cf053ee9429baf5630 AS build
 WORKDIR /source
 COPY . .
-RUN ./gradlew :platform:app:bootJar :doc-worker:installDist --no-daemon --console=plain \
+RUN sh ./gradlew :platform:app:bootJar :doc-worker:installDist --no-daemon --console=plain \
  && mkdir /out \
  && find platform/app/build/libs -name 'app-*.jar' ! -name '*-plain.jar' -exec cp {} /out/app.jar ';' \
  && test -s /out/app.jar \
