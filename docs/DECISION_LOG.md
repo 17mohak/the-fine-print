@@ -170,3 +170,10 @@ D-21 was drafted in this log on 2026-11-20 and recorded the same day after the o
 - **Decision:** rename the coursework modules and reorganise the repository ([ADR-0010](adr/0010-lab-naming-and-repository-layout.md)); move coursework material to [`academic/`](academic/README.md).
 - **Unchanged:** platform phases P1–P7 remain **not authorised**; lab isolation rules remain; synthetic data only.
 - **Not decided:** a software licence, and any publication beyond this repository.
+
+### D-34 · 2026-12-25 · Build and release a working first version · **owner decision**
+- **What the owner directed:** take the project from scaffolding to a functioning, tested public-beta-quality product: a person can upload their own PDF, read it, search it, see findings with their evidence, get a report and remove the document. First subject: Indian health-insurance policies.
+- **Effect:** the parts of P1, P2 and P3 needed for that journey are **authorised**, as described in [ADR-0011](adr/0011-in-memory-workspace-and-separate-document-worker.md) and [ADR-0012](adr/0012-plain-web-application.md). This supersedes the "NOT AUTHORISED" lines for P1-P3 in the ledger above, for this scope only.
+- **Changed from the approved design, for this release:** nothing is stored, so there is no database, encryption at rest or row-level security; the document worker is written in Java; the web application uses no framework.
+- **Still not authorised:** public deployment, spending, sending documents to a model provider without the reader's consent, and P4-P7 (reminders, cases, integrations, accounts).
+- **Still required before the public uses it:** the security-specialist review (G0-SEC), a legal and privacy review for India, and accuracy measured on real policies. None has been done.

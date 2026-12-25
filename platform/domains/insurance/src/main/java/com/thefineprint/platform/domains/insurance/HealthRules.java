@@ -118,7 +118,7 @@ final class HealthRules {
                     .when("\\b(?:intensive care|ICU|ICCU)\\b.*(?:\\bup ?to\\b|\\blimit|\\bmaximum|\\bper day\\b|\\bnot exceed)")
                     .needsValue("Intensive care limit", LIMIT)
                     .says("Intensive care is paid for only up to {v} a day."),
-            rule("proportionate-deduction", FINANCIAL_LIMIT, "A costlier room reduces the whole claim")
+            rule("proportionate-deduction", FINANCIAL_LIMIT, "A costlier room reduces other costs too")
                     .when("\\b(?:proportionate(?:ly)?|same proportion|in proportion)\\b")
                     .unless("\\b(?:premium|refund)\\b").under("proportion|room|limit")
                     .says("If your room costs more than the limit, other parts of the bill are cut in the same ratio, not "
