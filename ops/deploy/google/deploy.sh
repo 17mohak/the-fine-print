@@ -5,7 +5,7 @@
 #
 # The project must exist, with billing and Firebase; docs/DEPLOYMENT.md lists the one-time steps.
 set -euo pipefail
-export MSYS_NO_PATHCONV=1 # Git Bash on Windows would rewrite the path of the startup probe
+export MSYS2_ARG_CONV_EXCL=--startup-probe # Git Bash on Windows would rewrite the path in it
 project=${1:?project} site=${2:?site} region=asia-south1
 image="$region-docker.pkg.dev/$project/app/app:$(git rev-parse --short=12 HEAD)"
 [ -z "$(git status --porcelain)" ] || { echo "commit first: the image is named after the commit"; exit 1; }
@@ -19,7 +19,7 @@ gcloud run deploy app --project "$project" --region "$region" --image "$image" \
   --min-instances 0 --max-instances 1 --concurrency 200 --cpu 2 --memory 3Gi --no-cpu-throttling --cpu-boost \
   --execution-environment gen2 --timeout 120 --allow-unauthenticated \
   --network sealed --subnet "sealed-$region" --vpc-egress all-traffic \
-  --startup-probe "httpGet.path=/actuator/health/readiness,periodSeconds=1,failureThreshold=90,timeoutSeconds=1" \
+  --startup-probe="httpGet.path=/actuator/health/readiness,periodSeconds=1,failureThreshold=90,timeoutSeconds=1" \
   --set-env-vars "^;^FINEPRINT_SECURE_COOKIES=true;FINEPRINT_COOKIE_NAME=__session;FINEPRINT_PUBLIC_ADDRESS=https://$site.web.app;FINEPRINT_HOSTED_BY=Google Cloud in Mumbai;FINEPRINT_REQUESTS_ADDRESS_HEADER=Fastly-Client-IP"
 
 "${PYTHON:-python3}" ops/deploy/google/hosting.py "$project" "$site" --service app --region "$region"
