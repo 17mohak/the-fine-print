@@ -111,9 +111,7 @@ export class DocumentView {
   }
 
   scroll() {
-    const target = this.mode === 'text' ? this.textElement.querySelector('mark.active')
-      : this.regions[0] && this.pageFrames.get(this.regions[0].page);
-    reveal(target, this.mode === 'text' ? 'center' : 'start');
+    reveal((this.mode === 'text' ? this.textElement : this.pagesElement).querySelector('mark.active, .region'), 'center');
   }
 
   goToClause(id) {

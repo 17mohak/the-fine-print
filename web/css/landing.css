@@ -6,7 +6,7 @@
 .top nav a:not(.button):hover{text-decoration:underline;text-decoration-color:var(--vermilion);text-decoration-thickness:2px}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(2.5rem,6vw,5rem)}
-.hero h1{font:900 clamp(3.1rem,7.4vw,6.4rem)/.94 var(--display);letter-spacing:-.02em;text-wrap:initial}
+.hero h1{font:900 clamp(3.1rem,6.5vw,5.7rem)/1 var(--display);letter-spacing:-.02em;text-wrap:balance}
 .hero h1 span{text-decoration:underline;text-decoration-color:var(--vermilion);text-decoration-thickness:.075em;text-underline-offset:.1em;text-decoration-skip-ink:none}
 .hero .lead{font-size:clamp(1.125rem,1.5vw,1.3rem);line-height:1.5;margin-top:1.6rem;max-width:33ch;max-width:min(36rem,100%)}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}

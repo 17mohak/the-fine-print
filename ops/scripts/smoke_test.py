@@ -95,18 +95,18 @@ def main():
 
     if o.scans:
         assert json.loads(me.ask("GET", "/api/v1/workspace")[2])["readsScans"]
-        path, state = me.add("scanned-policy.pdf")
-        assert state["stage"] == "READY", state
-        content = json.loads(me.ask("GET", path + "/content")[2])
-        text = "\n".join(b["text"] for c in content["clauses"] for b in c["blocks"])
-        sources = [p["source"] for p in content["pages"]]
-        assert "OCR" in sources, sources
-        report = json.loads(me.ask("GET", path + "/analysis")[2])
-        print(f"      scan: {sources}, {len(text)} characters, {len(report['findings'])} findings, "
-              f"{sum(f['evidence']['verified'] for f in report['findings'])} on confidently read text")
-        print("      " + " / ".join(text.splitlines()[:12])[:900])
-        assert len(text) > 200 and "waiting" in text.lower(), text[:500]
-        passed("a scanned page is read by text recognition and marked as such")
+        for name, words in (("scanned-policy.pdf", ["co-payment of 20%", "Expenses for cosmetic or plastic surgery"]),
+                            ("scanned-hindi.pdf", ["बीमा", "महीने"])):
+            path, state = me.add(name)
+            assert state["stage"] == "READY", state
+            content = json.loads(me.ask("GET", path + "/content")[2])
+            text = "\n".join(b["text"] for c in content["clauses"] for b in c["blocks"])
+            assert all(p["source"] == "OCR" for p in content["pages"]), content["pages"]
+            for expected in words:
+                assert expected in text, f"{expected!r} not in: {text[:1500]}"
+            report = json.loads(me.ask("GET", path + "/analysis")[2])
+            assert all(f["evidence"]["recognisedFromImage"] for f in report["findings"])
+            passed(f"{name}: {len(text)} characters recognised, {len(report['findings'])} findings, all marked as such")
     assert me.ask("DELETE", "/api/v1/workspace")[0] == 204
     passed("the session ends")
 

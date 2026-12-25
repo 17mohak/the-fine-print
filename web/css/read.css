@@ -185,8 +185,18 @@ small{display:block;font-size:.875rem;font-weight:400;color:var(--ink-2)}
 @media print{
   @page{margin:16mm}
   .bar,.report-tools,.skip,#announce{display:none!important}
-  body{background:#fff;font-size:10.5pt}
+  body{background:#fff;font-size:9.5pt;line-height:1.45}
   .report{max-width:none;padding:0}
+  .report h2{margin:1.5rem 0 .6rem;font-size:1.3rem}
+  .report table{font-size:9pt}
+  .report th,.report td{padding-block:.2rem}
+  .about>div{grid-template-columns:11rem minmax(0,1fr);gap:1rem;padding:.2rem 0}
+  .entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1rem;align-items:start;padding-bottom:1rem;break-inside:avoid}
+  .entry>*{margin:0!important}
+  .report .quiet{font-size:8.5pt}
+  tbody>tr:first-child{break-after:avoid}
+  .entry>h3,.entry>.checks,.entry>.quiet{grid-column:1/-1}
+  .said,.reading,.unknown{padding:.5rem .75rem}
   .report h2,.report h3{break-after:avoid}
   .said,.reading,.unknown,.read,tr{break-inside:avoid}
   .said,.unknown{-webkit-print-color-adjust:exact;print-color-adjust:exact}

@@ -31,6 +31,11 @@ public final class SampleWriter {
             addScannedPage(source, 3, scan);
             scan.save(folder.resolve("scanned-policy.pdf").toFile());
         }
+        byte[] hindi = Files.readAllBytes(folder.resolve("health-policy-hindi.pdf"));
+        try (PDDocument source = Loader.loadPDF(hindi); PDDocument scan = new PDDocument()) {
+            addScannedPage(source, 0, scan);
+            scan.save(folder.resolve("scanned-hindi.pdf").toFile());
+        }
         try (PDDocument source = Loader.loadPDF(policy); PDDocument mixed = new PDDocument()) {
             mixed.importPage(source.getPage(0));
             addScannedPage(source, 1, mixed);
