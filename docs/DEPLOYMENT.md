@@ -38,7 +38,9 @@ start it again afterwards.
 - **Firebase Hosting** serves the pages from `web/` and passes `/api` on.
 - **Cloud Run** in Mumbai runs the container: one instance at most, because documents live in its memory, and none when
   nobody visits. The first visitor after a pause waits some seconds, and the page says so.
-- The application's network has no way out to the internet. It runs as a service identity without any permission.
+- The application's network has no way out, neither to the internet nor to Google's own services. Its service identity
+  may only read the build source, push to this one image repository and write logs, which the build needs; from inside
+  that network it cannot use them.
 - Google's own request log, which holds addresses and document numbers, is switched off for the service.
 
 To publish a new version, commit it, sign in with `gcloud auth login`, and run:
@@ -51,8 +53,9 @@ It builds the image, starts it, publishes the pages and runs the smoke test. Ope
 
 One-time steps for a new project: link billing; enable the services `run`, `cloudbuild`, `artifactregistry`, `firebase`,
 `firebasehosting` and `compute`; add Firebase and create the site; create the image repository `app`; create the network
-`sealed` with the subnet `sealed-asia-south1` and no route to the internet beyond the default (no Cloud NAT); remove the
-Editor role from the default service account; exclude the log `run.googleapis.com/requests` from the `_Default` sink.
+`sealed` with the subnet `sealed-asia-south1`, without Cloud NAT and without Private Google Access; take the Editor role
+from the default compute service account and give it instead Storage Object Viewer on the build bucket, Artifact Registry
+Writer on `app`, and Logs Writer; exclude the log `run.googleapis.com/requests` from the `_Default` sink.
 
 Limits to know: someone who calls the Cloud Run address directly can pretend to have another address and so avoid the
 per-visitor limits; the limits on size, memory and simultaneous work still hold. An idle instance may be stopped after

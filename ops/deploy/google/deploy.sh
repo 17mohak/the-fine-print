@@ -9,9 +9,7 @@ project=${1:?project} site=${2:?site} region=asia-south1
 image="$region-docker.pkg.dev/$project/app/app:$(git rev-parse --short=12 HEAD)"
 [ -z "$(git status --porcelain)" ] || { echo "commit first: the image is named after the commit"; exit 1; }
 
-builder="$(gcloud projects describe "$project" --format 'value(projectNumber)')@cloudbuild.gserviceaccount.com"
-gcloud builds submit --project "$project" --region "$region" --config ops/deploy/google/build.yaml \
-  --substitutions "_IMAGE=$image,_BUILDER=$builder" .
+gcloud builds submit --project "$project" --region "$region" --tag "$image" --timeout 15m .
 
 # One instance only, because documents live in its memory. It sleeps when nobody visits.
 # CPU stays on between requests, because PDFs are read after the upload has been answered.

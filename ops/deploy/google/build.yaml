@@ -1,8 +1,0 @@
-# Builds the image as Google's build identity, so that the identity the application runs as needs no permission at all.
-steps:
-  - name: gcr.io/cloud-builders/docker
-    args: [build, --tag, $_IMAGE, .]
-images: [$_IMAGE]
-serviceAccount: projects/$PROJECT_ID/serviceAccounts/$_BUILDER
-options: {logging: CLOUD_LOGGING_ONLY}
-timeout: 900s
