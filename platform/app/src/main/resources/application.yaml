@@ -46,6 +46,10 @@ spring:
   lifecycle:
     timeout-per-shutdown-phase: 20s
   web:
+    error:
+      include-message: never
+      include-stacktrace: never
+      include-path: never
     resources:
       cache:
         cachecontrol:
@@ -57,10 +61,6 @@ server:
   shutdown: graceful
   server-header: ""
   max-http-request-header-size: 16KB
-  error:
-    include-message: never
-    include-stacktrace: never
-    include-path: never
   tomcat:
     connection-timeout: 20s
     keep-alive-timeout: 30s

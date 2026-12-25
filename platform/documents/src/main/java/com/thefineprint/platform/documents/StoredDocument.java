@@ -37,6 +37,7 @@ public final class StoredDocument<R> {
     private final Map<Integer, byte[]> pageImages = new LinkedHashMap<>(16, 0.75f, true);
     private final Object drawing = new Object();
     private long imageBytes;
+    private long derivedBytes;
     private Stage stage = Stage.RECEIVED;
     private String failure = "";
     private R result;
@@ -96,11 +97,18 @@ public final class StoredDocument<R> {
         }
     }
 
-    public synchronized void complete(R outcome) {
+    /** Called through the store, which first checks that there is room for the result. */
+    synchronized void complete(R outcome, long estimatedBytes) {
         if (!removed) {
             result = outcome;
+            derivedBytes = estimatedBytes;
             stage = Stage.READY;
         }
+    }
+
+    /** Everything held for this document: the file, page pictures and an estimate for what was derived from it. */
+    synchronized long heldBytes() {
+        return removed ? 0 : original.length + imageBytes + derivedBytes;
     }
 
     /** Replaces the result of a document that is ready, for example after an additional analysis. */
@@ -158,6 +166,7 @@ public final class StoredDocument<R> {
         Arrays.fill(original, (byte) 0);
         pageImages.clear();
         imageBytes = 0;
+        derivedBytes = 0;
         result = null;
     }
 

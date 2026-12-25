@@ -29,6 +29,8 @@ class DocumentProcessor {
 
     private static final Logger LOG = LoggerFactory.getLogger(DocumentProcessor.class);
     private static final int IMAGE_BATCH = 4;
+    /** Words, positions, clauses and findings took 21 bytes for each character of the sample policy; doubled here. */
+    private static final long BYTES_PER_CHARACTER = 42;
 
     private final DocumentWorker worker;
     private final DocumentAnalyser analyser;
@@ -78,7 +80,8 @@ class DocumentProcessor {
             document.advance(Stage.STRUCTURING);
             CanonicalDocument canonical = Canonicaliser.canonicalise(extracted);
             document.advance(Stage.CHECKING);
-            document.complete(new ProcessedDocument(analyser.analyse(canonical), Optional.empty()));
+            store.complete(document, new ProcessedDocument(analyser.analyse(canonical), Optional.empty()),
+                    canonical.length() * BYTES_PER_CHARACTER);
             LOG.info("document ready pages={} characters={} milliseconds={}", extracted.pages().size(),
                     canonical.length(), (System.nanoTime() - started) / 1_000_000);
         } catch (WorkerException e) {

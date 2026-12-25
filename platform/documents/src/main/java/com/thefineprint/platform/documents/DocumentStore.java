@@ -38,7 +38,6 @@ public final class DocumentStore<R> {
     private final SecureRandom random = new SecureRandom();
     private final StoreLimits limits;
     private final Clock clock;
-    private long totalBytes;
 
     public DocumentStore(StoreLimits limits, Clock clock) {
         this.limits = limits;
@@ -66,7 +65,7 @@ public final class DocumentStore<R> {
         if (workspace != null && workspace.documents.size() >= limits.maxDocumentsPerWorkspace()) {
             throw new UploadRejected(Reason.WORKSPACE_FULL);
         }
-        if (totalBytes + content.length > limits.maxTotalBytes()) {
+        if (bytesHeld() + content.length > limits.maxTotalBytes()) {
             throw new UploadRejected(Reason.SERVICE_FULL);
         }
         Instant now = clock.instant();
@@ -77,21 +76,38 @@ public final class DocumentStore<R> {
         workspace.lastUsed = now;
         StoredDocument<R> document = new StoredDocument<>(newId(), displayName(fileName), content, now);
         workspace.documents.put(document.id(), document);
-        totalBytes += content.length;
         return document;
     }
 
     public synchronized Optional<StoredDocument<R>> find(WorkspaceId owner, String documentId) {
-        return live(owner).map(w -> w.documents.get(documentId));
+        Optional<StoredDocument<R>> document = live(owner).map(w -> w.documents.get(documentId));
+        document.ifPresent(d -> workspaces.get(owner).lastUsed = clock.instant());
+        return document;
     }
 
     public synchronized List<StoredDocument<R>> list(WorkspaceId owner) {
         return live(owner).map(w -> List.copyOf(w.documents.values())).orElse(List.of());
     }
 
-    /** When the workspace will be erased if it is not used again; empty when there is none. */
+    /**
+     * When the workspace will be erased if it is not used again; empty when there is none. Asking does not count as use,
+     * so a page left open in a forgotten tab does not keep a document alive.
+     */
     public synchronized Optional<Instant> expiry(WorkspaceId owner) {
         return live(owner).map(this::expiry);
+    }
+
+    /**
+     * Keeps what processing produced. When there is no room for it, the document fails with {@code SERVICE_FULL}.
+     *
+     * @param estimatedBytes about how much memory the result takes; a small PDF can hold a great deal of text
+     */
+    public synchronized void complete(StoredDocument<R> document, R result, long estimatedBytes) {
+        if (bytesHeld() + estimatedBytes > limits.maxTotalBytes()) {
+            document.fail(Reason.SERVICE_FULL.name());
+        } else {
+            document.complete(result, estimatedBytes);
+        }
     }
 
     /** Erases one document. Returns false when this workspace has no such document. */
@@ -101,7 +117,7 @@ public final class DocumentStore<R> {
         if (document == null) {
             return false;
         }
-        release(document);
+        document.erase();
         if (workspace.get().documents.isEmpty()) {
             workspaces.remove(owner);
         }
@@ -112,7 +128,7 @@ public final class DocumentStore<R> {
     public synchronized void removeAll(WorkspaceId owner) {
         Workspace<R> workspace = workspaces.remove(owner);
         if (workspace != null) {
-            workspace.documents.values().forEach(this::release);
+            workspace.documents.values().forEach(StoredDocument::erase);
         }
     }
 
@@ -130,7 +146,8 @@ public final class DocumentStore<R> {
     }
 
     public synchronized long bytesHeld() {
-        return totalBytes;
+        return workspaces.values().stream().flatMap(w -> w.documents.values().stream())
+                .mapToLong(StoredDocument::heldBytes).sum();
     }
 
     private Optional<Workspace<R>> live(WorkspaceId owner) {
@@ -143,7 +160,6 @@ public final class DocumentStore<R> {
             removeAll(owner);
             return Optional.empty();
         }
-        workspace.lastUsed = now;
         return Optional.of(workspace);
     }
 
@@ -151,11 +167,6 @@ public final class DocumentStore<R> {
         Instant idle = workspace.lastUsed.plus(limits.idleTime());
         Instant latest = workspace.openedAt.plus(limits.maximumTime());
         return idle.isBefore(latest) ? idle : latest;
-    }
-
-    private void release(StoredDocument<R> document) {
-        totalBytes -= document.size();
-        document.erase();
     }
 
     private String newId() {

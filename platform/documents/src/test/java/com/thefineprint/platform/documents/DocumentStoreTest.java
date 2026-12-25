@@ -101,7 +101,7 @@ class DocumentStoreTest {
         StoredDocument<String> document = upload(ASHA);
         AtomicInteger stopped = new AtomicInteger();
         document.onRemoval(stopped::incrementAndGet);
-        document.complete("derived text");
+        store.complete(document, "derived text", 0);
         document.keepPageImages(Map.of(1, new byte[10]));
 
         assertThat(store.remove(ASHA, document.id())).isTrue();
@@ -112,7 +112,7 @@ class DocumentStoreTest {
         assertThat(document.pageImage(1)).isEmpty();
         assertThat(stopped).hasValue(1);
         assertThat(store.bytesHeld()).isZero();
-        document.complete("late result");
+        store.complete(document, "late result", 0);
         document.keepPageImages(Map.of(1, new byte[10]));
         assertThat(document.result()).isEmpty();
         assertThat(document.pageImage(1)).isEmpty();
@@ -163,5 +163,29 @@ class DocumentStoreTest {
         "पॉलिसी.pdf,पॉलिसी.pdf"})
     void theFileNameIsOnlyALabel(String given, String shown) throws UploadRejected {
         assertThat(store.add(ASHA, given, pdf(10)).fileName()).isEqualTo(shown);
+    }
+
+    @Test
+    void askingAboutTheWorkspaceDoesNotKeepItAlive() throws UploadRejected {
+        StoredDocument<String> document = upload(ASHA);
+        clock.pass(Duration.ofMinutes(20));
+        assertThat(store.list(ASHA)).hasSize(1);
+        assertThat(store.expiry(ASHA)).isPresent();
+        clock.pass(Duration.ofMinutes(11));
+        assertThat(store.find(ASHA, document.id())).isEmpty();
+    }
+
+    @Test
+    void whatIsDerivedCountsTowardsTheLimit() throws UploadRejected {
+        StoredDocument<String> first = upload(ASHA);
+        store.complete(first, "findings", 60);
+        first.keepPageImages(Map.of(1, new byte[10]));
+        assertThat(store.bytesHeld()).isEqualTo(110);
+        StoredDocument<String> second = upload(RAVI);
+        store.complete(second, "findings", 60);
+        assertThat(second.failure()).isEqualTo("SERVICE_FULL");
+        assertThat(second.result()).isEmpty();
+        store.removeAll(ASHA);
+        assertThat(store.bytesHeld()).isEqualTo(40);
     }
 }
