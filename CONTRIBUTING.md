@@ -7,7 +7,8 @@ The Fine Print is at its first working release. The most useful contributions ri
 - Review by native readers of Hindi or another Indian language.
 - Criticism of the application: what is confusing, what you would not trust.
 
-Open an issue before a large change. No licence has been chosen yet, so ask before sending substantial code.
+Open an issue before a large change. The project is under the [Apache License 2.0](LICENSE), and a contribution you send
+is offered under the same licence.
 
 ## Ground rules
 

@@ -123,6 +123,5 @@ Created, owned and maintained by **Mohak Mandwani**. Ideas, corrections and hard
 
 ## Licence
 
-**No licence has been chosen yet**, so the code and content are not licensed for reuse (all rights reserved). You are
-welcome to read it and run it to evaluate it. The bundled fonts are under the SIL Open Font License
-([web](web/fonts/licenses/), [prototype](prototype/fonts/licenses/)).
+[Apache License 2.0](LICENSE). Copyright 2026 Mohak Mandwani; see [NOTICE](NOTICE). The bundled fonts are under the SIL
+Open Font License ([web](web/fonts/licenses/), [prototype](prototype/fonts/licenses/)).
