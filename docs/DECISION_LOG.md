@@ -183,3 +183,7 @@ D-21 was drafted in this log on 2026-11-20 and recorded the same day after the o
 - **Effect:** public at `https://thefineprint.web.app` (`fineprint` was taken). This supersedes "public deployment" under "Still not authorised" in D-34, for this address only.
 - **Done without:** the security-specialist review (G0-SEC), the legal and privacy review for India, and accuracy measured on real policies. They are still outstanding. The site says that it is an early version and that no outside specialist has checked its security.
 - **Cost:** the free-trial credit of the owner's Google Cloud account. Paying beyond it is not authorised.
+
+### D-36 · 2026-12-25 · Licence the project under Apache 2.0 · **owner decision**
+- **What the owner directed:** set up a licence on GitHub, and chose the Apache License 2.0.
+- **Effect:** `LICENSE` and `NOTICE` at the root; the code and documentation may be used, changed and redistributed on its terms. This settles the software licence left undecided earlier in this log. The bundled fonts stay under the SIL Open Font License.
