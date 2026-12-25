@@ -8,7 +8,7 @@ buildscript {
     }
     dependencies {
         constraints {
-            classpath("com.google.guava:guava:33.7.2-jre") {
+            classpath("com.google.guava:guava:33.8.0-jre") {
                 because("GHSA-xxph-c9ww-hj94 / CVE-2026-102554 fixed in 33.7.2; pulled in by the CycloneDX plugin")
             }
         }
