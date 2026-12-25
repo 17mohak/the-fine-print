@@ -1,0 +1,14 @@
+name: Something does not work
+description: An error, a layout problem, or anything hard to use
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: "Include the request number if one was shown. No personal documents, please."}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: How to see it}
+  - type: input
+    id: where
+    attributes: {label: Browser and device}

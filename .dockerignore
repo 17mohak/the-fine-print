@@ -1,0 +1,13 @@
+.git
+.github
+.gradle
+.idea
+**/build
+!**/src/**/build
+**/node_modules
+**/.env
+docs
+e2e
+launch-kit
+prototype
+ops
