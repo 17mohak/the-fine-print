@@ -31,6 +31,17 @@ jobs:
           validate-wrappers: true
       - name: Build and test (includes ArchUnit, TestKit boundary tests and verifyBoundaries)
         run: ./gradlew build --console=plain
+      - name: Package the document worker
+        run: ./gradlew :doc-worker:installDist --console=plain
+      # The browser job tests this very package, and does not download every library again.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: application
+          path: |
+            platform/app/build/libs/app-*.jar
+            doc-worker/build/install/doc-worker/lib/
+          if-no-files-found: error
+          retention-days: 3
       - name: Platform runtime classpath contains no lab-* artefacts
         run: |
           ./gradlew :platform:app:dependencies --configuration runtimeClasspath --console=plain -q > runtime-classpath.txt
@@ -52,6 +63,7 @@ jobs:
 
   browser:
     name: Browser tests (journey, keyboard, accessibility)
+    needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -60,11 +72,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          validate-wrappers: true
-      - name: Package the application
-        run: ./gradlew :platform:app:bootJar :doc-worker:installDist --console=plain
+          name: application
       # Chrome and Node come with the runner image.
       - name: Run the tests
         working-directory: e2e
